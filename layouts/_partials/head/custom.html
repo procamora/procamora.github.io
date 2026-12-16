@@ -36,3 +36,14 @@
 {{- else if .IsHome }}
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "WebSite" "name" site.Title "url" .Permalink "inLanguage" .Language.Lang "description" site.Params.sidebar.subtitle "author" $author | jsonify | safeJS }}</script>
 {{- end }}
+
+{{- /* Default sharing image. Stack v4 ignores params.defaultImage, so pages without
+       their own image (home, lists, pages) would be shared with no preview. */ -}}
+{{- if not .Params.image }}
+    {{- $og := printf "img/og-default.%s.png" .Language.Lang | absURL }}
+<meta property="og:image" content="{{ $og }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ $og }}">
+{{- end }}

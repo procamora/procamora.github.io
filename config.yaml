@@ -44,7 +44,7 @@ languages:
       footer:
         customText: '<a href="/en/privacy/">Privacy and cookies</a>'
       sidebar:
-        subtitle: My wiki where I write articles about Linux, Cybersecurity and related topics.
+        subtitle: "From firewall to root: homelab, DevSecOps and security."
 #    sidebar:
 #      #      emoji: 🍥
 #      avatar:
@@ -111,7 +111,7 @@ params:
 
   sidebar:
     #      emoji: 🍥
-    subtitle: Mi wiki donde escribo artículos sobre Linux, Ciberseguridad y temas relacionados.
+    subtitle: "Del firewall al root: homelab, DevSecOps y ciberseguridad."
     # subtitle: My wiki where I write articles about Linux, Cybersecurity and related topics.
     avatar: icons/procamora_30.png
 
@@ -157,11 +157,13 @@ params:
       # Available values: summary, summary_large_image
       card: summary_large_image
 
-  defaultImage:
-    opengraph:
-      enabled: false
-      local: false
-      src:
+  # Not used by Stack v4: the default sharing image is set in
+  # layouts/_partials/head/custom.html (static/img/og-default.<lang>.png).
+  # defaultImage:
+  #   opengraph:
+  #     enabled: false
+  #     local: false
+  #     src:
 
   colorScheme:
     # Display toggle
