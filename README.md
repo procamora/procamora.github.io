@@ -61,11 +61,13 @@ Fuera del módulo, para que actualizar Stack no las pise (revisarlas al subir de
 genera ni se guarda nada. Los PDF antiguos de `static/pdf/` y el script `generate_pdf/` quedan
 solo para no romper enlaces externos que apunten a ellos.
 
-## Preview en Cloudflare
+## Configuración en Cloudflare y GitHub (Terraform, repo `home_iac`)
 
-El proyecto de Pages, el dominio y el DNS se gestionan con Terraform en `home_iac`
-(`terraform/cloudflare/35_pages_web_preview.tf`). En GitHub, entorno `preview` limitado a la
-rama `dev` con:
+- `terraform/cloudflare/35_pages_web_preview.tf`: proyecto de Pages `procamora-web-dev`, dominio
+  `dev.procamora.com` y su DNS.
+- `terraform/github/`: entorno `preview` (solo rama `dev`) con el secreto `CLOUDFLARE_API_TOKEN`
+  (token con solo *Cloudflare Pages › Edit*, desde Vault) y las variables `CLOUDFLARE_ACCOUNT_ID`
+  y `CF_PAGES_PROJECT`; y el ruleset de `main`: solo por PR, con los tres jobs de `checks.yml`
+  en verde, sin force push ni borrado.
 
-- secreto `CLOUDFLARE_API_TOKEN` (solo *Account › Cloudflare Pages › Edit*)
-- variables `CLOUDFLARE_ACCOUNT_ID` y `CF_PAGES_PROJECT` (`procamora-web-dev`)
+Nada de esto se toca a mano en la web de GitHub: el siguiente `apply` lo revertiría.
