@@ -1,8 +1,8 @@
 ---
 title: Tips Git
-description: 
+description: Los pasos que repito con git para trabajar con una rama de desarrollo y otra de trabajo.
 date: 2019-10-08
-lastmod: 2019-10-08
+lastmod: 2026-12-17
 slug: tips-git
 image: "/covers/software.png"
 tags:
@@ -37,10 +37,10 @@ git push origin dev
 Creamos la rama de trabajo
 
 ```bash
-# Crear una rama local de desarrollo y movernos a ella
+# Crear una rama local de trabajo y movernos a ella
 git checkout -b watchdog
 
-# Crear rama remota de desarrollo
+# Crear rama remota de trabajo
 git push origin watchdog
 ```
 

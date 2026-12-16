@@ -2,7 +2,7 @@
 title: Primeros pasos Docker
 description: Primeros pasos en la instalación y uso de docker
 date: 2018-10-26
-lastmod: 2018-10-26
+lastmod: 2026-12-17
 slug: primeros-pasos-docker
 image: "/covers/software.png"
 tags:
@@ -15,8 +15,12 @@ categories:
 
 Primeros pasos en la instalación y uso de docker
 
+> **Nota (2026):** este artículo es de 2018. En Fedora 41 o posterior (dnf5) el repositorio se añade con `dnf config-manager addrepo --from-repofile=https://download.docker.com/linux/fedora/docker-ce.repo`; consulta la [documentación de Docker](https://docs.docker.com/engine/install/fedora/).
+
 
 # Instalación y configuración
+
+Como root:
 
 ```bash
 dnf config-manager --add-repo https://download.docker.com/linux/fedora/docker-ce.repo
@@ -28,6 +32,8 @@ systemctl start docker
 docker run hello-world # Confirmar que esta bien instalado
 ```
 
+> **Cuidado con el grupo `docker`:** quien pertenece a él puede lanzar un contenedor que monte `/` del anfitrión, así que equivale a tener root sin contraseña. Añade solo a usuarios de confianza en equipos personales; en servidores es mejor usar `sudo docker` o [Docker en modo rootless](https://docs.docker.com/engine/security/rootless/).
+
 
 # Buscamos la imagen que necesitemos
 
@@ -38,9 +44,11 @@ docker search cowrie
 
 # Nos descargamos las imágenes que necesitemos
 
+> La imagen `ouspg/cowrie` no se actualiza desde 2016; hoy la oficial es `cowrie/cowrie` (más detalles en [Configuración Cowrie](/p/configuracion-cowrie/)).
+
 ```bash
 docker pull ouspg/cowrie
-docker pull kalilinux/kali-linux-docker
+docker pull kalilinux/kali-rolling
 ```
 
 
@@ -59,7 +67,7 @@ docker run hello-world
 docker run -it -p 2222:2222 -p 2223:2223 cowrie/cowrie
 docker run -it -p 8081:80 httpd # Host anfitrión 8081 , Docker 80
 docker run -it --name="webserver" -p 8081:80 httpd # Asignamos un nombre
-docker run -it kalilinux/kali-linux-docker /bin/bash # También te abre una consola al SO
+docker run -it kalilinux/kali-rolling /bin/bash # También te abre una consola al SO
 docker run -dit -p 2222:2222 -p 2223:2223 -v $(pwd)/dl:/home/cowrie/cowrie/dl -v $(pwd)/log:/home/cowrie/cowrie/log ouspg/cowrie # -d lo lanza como demonio -v para montar los volumenes entre la maquina fisica y el contenedor
 ```
 
