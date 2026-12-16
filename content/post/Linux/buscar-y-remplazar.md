@@ -2,7 +2,7 @@
 title: Buscar y remplazar
 description: Vamos a repasar algunos métodos para buscar y remplazar una palabra o expresion regular.
 date: 2015-12-01
-lastmod: 2015-12-01
+lastmod: 2026-12-17
 slug: buscar-y-remplazar
 image: "/covers/linux.png"
 tags:
@@ -19,15 +19,13 @@ categories:
   - Linux
 ---
 
-[TOC]
-
 ## Introducción:
 
 Vamos a repasar algunos métodos para buscar y remplazar una palabra o expresion regular.
-Las opciones que vamos a considerar son las siguientes:
+Los criterios que vamos a comparar son:
 
-- Sea recursivo
-- Permite usar expresiones regulares
+- Que sea recursivo.
+- Que permita usar expresiones regulares.
 
 
 
@@ -35,8 +33,8 @@ Las opciones que vamos a considerar son las siguientes:
 Las siguientes herramientas son nativas de linux y posiblemente estén instaladas en todas las distribuciones de linux.
 
 
-### Search and replace con egrep
-Muestra los ficheros que contienen el patrón a buscar con `egrep` y con `sed` los remplaza.
+### Search and replace con grep
+Muestra los ficheros que contienen el patrón a buscar con `grep -E` (antes `egrep`, hoy obsoleto) y con `sed` los remplaza.
 
 - Recursivo: &#10004;
 - Regex: &#10004; *(Con matices, sed no acepta caracteres de búsqueda literal como \d, pero si [0-9]+)*
@@ -46,7 +44,7 @@ Muestra los ficheros que contienen el patrón a buscar con `egrep` y con `sed` l
 buscar="uno?"
 remplazar="UNO"
 ruta="/tmp/kk"
-egrep -rl $buscar $ruta | xargs sed -i -E "s/$buscar/$remplazar/g"
+grep -rlEZ -- "$buscar" "$ruta" | xargs -0 sed -i -E "s/$buscar/$remplazar/g"
 ```
 
 ### Search and replace con find
@@ -58,11 +56,11 @@ Funcionalidad:
 
 ```bash
 #!/bin/bash
-buscar="\d"
+buscar="[0-9]+"
 remplazar="uno"
 ruta="/tmp/kk"
 filtro='*'
-find $ruta -type f -name "$filtro" | xargs sed -i -E "s/$buscar/$remplazar/g"
+find "$ruta" -type f -name "$filtro" -exec sed -i -E "s/$buscar/$remplazar/g" {} +
 ```
 
 ## Herramientas externas
@@ -77,7 +75,7 @@ Funcionalidad:
 [Descargar script][python]
 
 ```python
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # Fuente: http://code.activestate.com/recipes/580653-recursive-find-replace-in-files-using-regex/
 
 import os
@@ -92,10 +90,6 @@ def find_replace(cfg):
     search_pattern = re.compile(cfg.search_regex)
     for path, dirs, files in os.walk(os.path.abspath(cfg.dir)):
         for filename in fnmatch.filter(files, cfg.glob):
-            pardir = os.path.normpath(os.path.join(path, '../../../others/content'))
-            pardir = os.path.split(pardir)[-1]
-            print
-            '[%s]' % pardir,
             filepath = os.path.join(path, filename)
 
             # backup orig file
@@ -179,13 +173,13 @@ Parámetros de perl:
 - -e significa ejecutar la siguiente línea de código.
 - -i significa editar en el lugar
 - -w escribe advertencias
-- -p en el archivo de entrada, imprimiendo cada línea después de que se le aplique el script.
+- -p recorre cada línea del fichero, le aplica el script y la escribe.
+
+La lista de ficheros la da `grep -rl`, que es lo que lo hace recursivo.
 
 Funcionalidad:
-- Recursivo: &#10060;
-- Regex: &#10004;
-
-> En Fedora no me funciona
+- Recursivo: &#10004;
+- Regex: &#10004; *(expresiones regulares de Perl, admite \d)*
 
 
 ```bash
@@ -193,19 +187,19 @@ Funcionalidad:
 buscar="v"
 remplazar="12_"
 ruta="/tmp/kk"
-perl -pi -we "s/$buscar/$remplazar/g;" $(grep -rl "$ruta")
+perl -pi -we "s/$buscar/$remplazar/g;" $(grep -rl -- "$buscar" "$ruta")
 ```
 
 ## Tabla resumen
 
-Metodo | Recursivo | Regex
+Método | Recursivo | Regex
 -----|-----|-----
-egrep |  &#10004; | &#10004;*
+grep |  &#10004; | &#10004;*
 find |  &#10004; | &#10004;*
 python |  &#10004; |  &#10004;
-perl |  &#10004; |  &#10060;
+perl |  &#10004; |  &#10004;
 
-> \* sed no acepta caracteres de búsqueda literal como \d, pero si [0-9]+)
+> \* sed no acepta clases como \d, pero sí [0-9]+
 
 
 

@@ -1,24 +1,16 @@
-﻿---
-title: 
-description: 
-date: 
-lastmod: 
-slug: 
+---
+title: Problema al instalar Mdcharm en linux
+description: Al instalar Mdcharm en linux y ejecutarlo obtengo este mensaje.
+date: 2015-12-26
+lastmod: 2015-12-26
+slug: mdcharmlinux
 image: "/covers/software.png"
 tags:
-  - 
+  - consola
+  - mdcharm
 categories:
   - Software
 ---
-
-Title: Problema al instalar Mdcharm en linux
-Date: 2015-12-26 2:15
-Modified: 2015-12-26 20:33
-Category: Software
-Tags: consola, mdcharm
-Slug: mdcharmlinux
-Summary: Al instalar Mdcharm en linux y ejecutarlo obtengo este mensaje.
-Status: published
 
 Al instalar Mdcharm en linux y ejecutarlo obtengo este mensaje.
 

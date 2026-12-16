@@ -1,25 +1,16 @@
 ---
-title: autorun script linux systemd
-description: 
-date: 
-lastmod: 
-slug: 
+title: Uso de apt
+description: Comandos básicos de apt-get para instalar, eliminar y buscar paquetes.
+date: 2015-11-03
+lastmod: 2015-11-03
+slug: comando_apt
 image: "/covers/linux.png"
 tags:
-  - 
+  - linux
+  - apt
 categories:
   - Linux
 ---
-
-
-Title: uso de apt
-Date: 2015-11-3 14:25
-Modified: 2015-11-3 14:25
-Category: Linux
-Tags: linux, apt
-Slug: comando_apt
-Authors: procamora
-Summary:
 
 ## APT-GET
 
