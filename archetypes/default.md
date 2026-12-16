@@ -4,7 +4,7 @@ description:
 date: {{ .Date }}
 lastmod: {{ .Date }}
 slug: "{{ replace .Name " " "_" | lower }}"
-image: /covers/blue.png
+image: /covers/blue.jpg
 draft: true
 tags:
   - a
