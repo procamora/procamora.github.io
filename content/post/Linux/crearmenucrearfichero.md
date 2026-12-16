@@ -4,7 +4,7 @@ description:
 date: 2015-12-08
 lastmod: 2015-12-08
 slug: crearmenucrearfichero
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - gnome shell
 categories:

@@ -4,7 +4,7 @@ description:
 date: 2015-11-30
 lastmod: 2015-11-30
 slug: guiabasicapelican
-image: "covers/draft.png"
+image: "/covers/draft.png"
 tags:
   - pelican
   - python

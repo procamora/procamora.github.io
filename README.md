@@ -1,142 +1,73 @@
+# procamora.github.io
 
+Web personal ([www.procamora.com](https://www.procamora.com)): artículos sobre Linux,
+ciberseguridad y el homelab. Hugo + tema [Stack](https://github.com/CaiJimmy/hugo-theme-stack)
+como módulo de Hugo, publicada en GitHub Pages.
 
-# Wiki-Personal
+## Ramas y entornos
 
+| Rama | Dónde se ve | Workflow |
+|------|-------------|----------|
+| `dev` | https://dev.procamora.com (Cloudflare Pages, con borradores, `noindex`) | `preview.yml` |
+| `main` | https://www.procamora.com (GitHub Pages) | `deploy.yml` |
 
-Blog personal usado por el generador de código estático Pelican, escrito en Python.
+Se trabaja en `dev`; a producción se pasa con un PR `dev` → `main`. Los dos despliegues
+pasan antes por `checks.yml` y no publican nada si falla.
 
+> El repositorio es público: **un push a `dev` ya es publicar**, aunque la web no cambie.
 
-
-## TODO
-
-- [ ] Cambiar imagenes png por svg en fritzing
-- [ ] Actualizar Tipue Search de la version 5 a la 7 si no lo actualizan en el tema
-- [x] Meter un boton en los articulos para descargarse el articulo en formato pdf. (script que meta el hash de todos los ficheros md en una bd sqlite y luego compruebe si ha cambiado alguno, generando el pdf)
-
-
-## Requisitos
-
-Para instalar Pelican con los plugins y el tema utilizado hay que realizar los siguientes comandos:
-
+## Puesta en marcha (una vez por clon)
 
 ```bash
-sudo dnf -y install optipng.x86_64       # OptiPNG (Plugin optimize_images)
-sudo dnf -y install libjpeg-turbo-utils  # jpegtran (Plugin optimize_images)
-sudo dnf -y install librsvg2-tools       # rsvg-convert (generate_pdf, convierte svg a pdf)
-
-pip3 install -r requirements.txt --user
-
-git -C theme/plumage pull  # actualizamos tema
-python3 modify_plumage.py  # modificamos tema con nuestro formato para editar articulos
-
-#git clone --recursive https://github.com/getpelican/pelican-plugins
-git -C pelican-plugins pull --recurse-submodules
+brew install hugo gitleaks lychee zizmor go
+# Dart Sass: https://github.com/sass/dart-sass/releases (brew no lo da en Mac Intel)
+make setup        # activa el hook pre-commit (gitleaks)
 ```
 
+Opcional y solo en local: `~/.config/gitleaks/homelab.toml` con las subredes y dominios
+exactos de casa. El hook lo usa si existe; nunca se sube al repo.
 
-> Cada cierto tiempo descomentar el plugin 'optimize_images' para que optimice las imágenes usadas, ya que tarda tiempo y no merece la pena que se este ejecutando en cada compilación.
+## Uso
 
-
-
-
-## Customizacion del tema plumage
-
-
-
-El tema usado [plumage][plumage], aunque es necesario hacer una modificación en los artículos para que podamos editarlo según mi estructura. Esta modificación manual no es necesaria realizarla, ya que se realiza con el script en python `modify_plumage.py` ejecutando anteriormente.
-
-
-
-En el fichero `theme/plumage/templates/article.html` hay que buscar este bloque:
-
-```html
-    {% if ARTICLE_EDIT_LINK %}
-      <p>Found a typo ? Want to fix it ?</p>
-      <a class="btn btn-info btn-block" href="{{ ARTICLE_EDIT_LINK % {'slug': article.slug} }}"><i class="fa fa-random fa-white fa-fw"></i> Edit article on GitHub</a>
-      <hr/>
-    {% endif %}
+```bash
+make serve          # http://localhost:1313 con borradores
+make check          # lo mismo que el CI: secretos, build, enlaces internos, workflows
+make update-theme   # última versión de Stack (Dependabot también abre PR semanal)
 ```
 
+## Comprobaciones
 
+- **Secretos y datos del homelab** (`.gitleaks.toml`): reglas por defecto de gitleaks más IPs
+  privadas/CGNAT, dominios internos (`.home`, `.consul`, `.lan`, `.internal`), rutas y tokens de
+  Vault. En el hook pre-commit y en el CI (solo los commits nuevos). En los artículos, los
+  ejemplos usan rangos de documentación (`192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`) y
+  `example.com`; una excepción deliberada se marca en su línea con `gitleaks:allow`.
+- **Build** con versiones fijadas de Hugo y Dart Sass (versión + sha256 en
+  `.github/actions/hugo-build/action.yml`).
+- **Enlaces internos** (lychee, bloquea) y **externos** (`links.yml`, semanal, avisa por correo
+  si falla). Los rotos antiguos conocidos están en `.lycheeignore`.
+- **Workflows** con zizmor; actions fijadas por SHA, actualizadas por Dependabot.
 
-Y sustituir por esto:
+## Personalizaciones del tema
 
-```html
-    {% if ARTICLE_EDIT_LINK %}
-      <p>Found a typo ? Want to fix it ?</p>
-      <a class="btn btn-info btn-block" href="{{ ARTICLE_EDIT_LINK % {'category': category.name, 'slug': article.slug} }} " target="_blank" ><i class="fa fa-random fa-white fa-fw"></i> Edit article on GitHub</a>
-      <a class="btn btn-info btn-block" href="{{ ARTICLE_PDF_LINK % {'slug': article.slug} }} " target="_blank" ><i class="fa fa-file-pdf-o"></i> Download article PDF</a>
-      <hr/>
-    {% endif %}
-```
+Fuera del módulo, para que actualizar Stack no las pise (revisarlas al subir de versión mayor):
 
+- `layouts/_partials/article/components/details.html`: copia de la de Stack v4 + los botones.
+- `layouts/_partials/article/components/actions.html`: "Editar en GitHub" y "Descargar PDF".
+- `layouts/404.html`: gif propio.
+- `assets/scss/custom.scss`: estilos de los botones y de impresión.
 
-### Crear nuevos iconos
+**PDF**: el botón usa el "Guardar como PDF" del navegador con estilos de impresión; no se
+genera ni se guarda nada. Los PDF antiguos de `static/pdf/` y el script `generate_pdf/` quedan
+solo para no romper enlaces externos que apunten a ellos.
 
+## Configuración en Cloudflare y GitHub (Terraform, repo `home_iac`)
 
+- `terraform/cloudflare/35_pages_web_preview.tf`: proyecto de Pages `procamora-web-dev`, dominio
+  `dev.procamora.com` y su DNS.
+- `terraform/github/`: entorno `preview` (solo rama `dev`) con el secreto `CLOUDFLARE_API_TOKEN`
+  (token con solo *Cloudflare Pages › Edit*, desde Vault) y las variables `CLOUDFLARE_ACCOUNT_ID`
+  y `CF_PAGES_PROJECT`; y el ruleset de `main`: solo por PR, con los tres jobs de `checks.yml`
+  en verde, sin force push ni borrado.
 
-En el fichero _theme/plumage/templates/macros.html_ hay que añadir la relación entre el nombre y la url (aprox linea 18):
-
-```
-, 'linkedin': ['linkedin.com']
-```
-
-
-
-En el fichero _theme/plumage/templates/projects.html_ hay que modificar dos listas. Primero hay que indicar la relación que hay entre un dominio y el tag que nos proporciona la web [https://fontawesome.com/icons?d=gallery][fontawesome].
-En segundo lugar hay que establecer el label del dominio creado.
-
-```
-# {% set ICONS =
-, 'linkedin.com': 'fa-linkedin'
-
-# {% set LABELS =
-, 'fa-linkedin': 'Social networking service'
-```
-
-
-[fontawesome]: https://fontawesome.com/icons?d=gallery
-
-
-
-
-> Usar Tipue Search 5.0 ya que la version 7 ha cambiado y no funcionan las busquedas sin modificar el tema.
-
-
-
-
-[plumage]: https://github.com/kdeldycke/plumage
-
-
-## Tareas pendientes
-
-
-* [] Averiguar porque no funciona el sitemap en google search
-* https://www.google.com/webmasters/tools/dashboard?utm_source=wnc_376106&utm_medium=gamma&utm_campaign=wnc_376106&utm_content=msg_743502&hl=es&siteUrl=http%3A%2F%2Fprocamora.github.io%2F
-
-
-## Cron
-
-La forma mas fácil de automatizar el sincronizado de los repositorios es creando un Personal access tokens y modificando la ruta del config de git: `vim .git/config` quedando así el fichero:
-
-http://superuser.com/questions/199507/how-do-i-ensure-git-doesnt-ask-me-for-my-github-username-and-password
-
-```
-[core]
-        repositoryformatversion = 0
-        filemode = true
-        bare = false
-        logallrefupdates = true
-[remote "origin"]
-        url = https://procamora:TOKEN@github.com/procamora/Wiki-Pelican.git
-        fetch = +refs/heads/*:refs/remotes/origin/*
-[branch "master"]
-        remote = origin
-        merge = refs/heads/master
-```
-
-Habría que hacer esto en ambos directorios git para que podemos primero actualizar el directorio, generar la nueva pagina y después enviar el hrml de la nueva pagina a github.io para actualizar mi web
-
-El cron se ejecutaría cada 2 horas pero tiene le inconveniente de que por culpa de los Related posts siempre haríamos un commit ya que los artículos son aleatorios.
-
-`* */2   * * *   pi      cd /home/pi/wiki/ && bash pushgit.sh >> /tmp/wiki_cont 2>&1 && cd /home/pi/wiki/output/ && bash pushgit.sh >> /tmp/wiki_out.log 2>&1`
+Nada de esto se toca a mano en la web de GitHub: el siguiente `apply` lo revertiría.

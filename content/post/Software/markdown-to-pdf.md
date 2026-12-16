@@ -4,7 +4,7 @@ description: A la hora de crear un fichero pdf a través de un fichero markdown 
 date: 2017-01-27
 lastmod: 2017-01-27
 slug: markdown-to-pdf
-image: "covers/software.png"
+image: "/covers/software.png"
 tags:
   - markdown
   - pdf

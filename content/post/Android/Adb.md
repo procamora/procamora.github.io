@@ -1,9 +1,9 @@
 ---
 title: Uso de adb
 description: "Uso de adb"
-date: 2015-09-09 11:11
+date: 2015-09-09T11:11:00
 slug: "Uso-de-adb"
-image: "covers/draft.png"
+image: "/covers/draft.png"
 tags:
   - android
   - adb

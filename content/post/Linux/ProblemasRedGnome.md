@@ -4,7 +4,7 @@ description:
 date: 2015-10-05
 lastmod: 2015-10-05
 slug: ProblemasRedGnome
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - network
 categories:

@@ -4,7 +4,7 @@ description:
 date: 2015-11-09
 lastmod: 2015-11-09
 slug: gnome-shell
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - gnome shell
 categories:

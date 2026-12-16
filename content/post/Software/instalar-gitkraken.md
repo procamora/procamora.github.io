@@ -4,7 +4,7 @@ description: Script para instalar gitkraken
 date: 2018-09-14
 lastmod: 2018-09-14
 slug: instalar-gitkraken
-image: "covers/software.png"
+image: "/covers/software.png"
 tags:
   - gitkracken
   - git

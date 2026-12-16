@@ -4,7 +4,7 @@ description:
 date: 2015-10-08
 lastmod: 2015-10-08
 slug: netcat
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - netcat
   - network

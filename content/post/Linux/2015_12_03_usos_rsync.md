@@ -4,7 +4,7 @@ description:
 date: 2015-12-03
 lastmod: 2015-12-03
 slug: 2015_12_03_usorsync
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - rsync
   - command
@@ -133,4 +133,4 @@ http://troy.jdmz.net/rsync/index.html
 Fuente: [0][0] [1][1]
 
 [0]: http://blog.elhacker.net/2014/02/ejemplos-rsync-para-hacer-copias-de-seguridad-remotas-backup.html
-[1]: http://www.vicente-navarro.com/blog/2008/01/13/backups-con-rsync/
+[1]: https://web.archive.org/web/20210731032335/http://www.vicente-navarro.com/blog/2008/01/13/backups-con-rsync/

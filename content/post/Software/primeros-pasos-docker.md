@@ -4,7 +4,7 @@ description: Primeros pasos en la instalación y uso de docker
 date: 2018-10-26
 lastmod: 2018-10-26
 slug: primeros-pasos-docker
-image: "covers/software.png"
+image: "/covers/software.png"
 tags:
   - docker
   - linux

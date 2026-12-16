@@ -4,7 +4,7 @@ description:
 date: 2015-11-13
 lastmod: 2015-11-13
 slug: grub
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - grub
 categories:

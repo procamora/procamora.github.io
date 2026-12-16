@@ -4,7 +4,7 @@ description:
 date: 2015-11-14
 lastmod: 2015-11-14
 slug: nbtscan
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - nbtscan
   - network

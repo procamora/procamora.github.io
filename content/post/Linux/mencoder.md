@@ -4,7 +4,7 @@ description:
 date: 2015-10-22
 lastmod: 2015-10-22
 slug: mencoder
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - mencoder
 categories:

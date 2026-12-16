@@ -4,7 +4,7 @@ description: El comando _curl_ esta diseñado para verificar una url y ademas pe
 date: 2020-03-19
 lastmod: 2020-03-19
 slug: uso_de_curl
-image: "covers/draft.png"
+image: "/covers/draft.png"
 tags:
   - curl
   - http

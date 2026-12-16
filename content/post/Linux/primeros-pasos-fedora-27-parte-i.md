@@ -4,7 +4,7 @@ description: En esta primera parte pondré todos las librerías y programas que 
 date: 2017-03-30
 lastmod: 2017-03-30
 slug: primeros-pasos-fedora-27-parte-i
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - fedora
   - console

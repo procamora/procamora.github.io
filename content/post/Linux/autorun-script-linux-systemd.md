@@ -4,7 +4,7 @@ description: Crear un script que arranque con el sistema.
 date: 2016-03-24
 lastmod: 2016-03-24
 slug: autorun-script-linux-systemd
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - raspberrypi
   - systemd

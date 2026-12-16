@@ -4,7 +4,7 @@ description:
 date: 2015-11-28
 lastmod: 2015-11-28
 slug: usos_gpg
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - gpg
 categories:

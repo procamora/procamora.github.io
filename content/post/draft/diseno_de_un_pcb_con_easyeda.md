@@ -4,7 +4,7 @@ description:
 date: 2019-12-29
 lastmod: 2019-12-29
 slug: diseno_de_un_pcb_con_easyeda
-image: "covers/draft.png"
+image: "/covers/draft.png"
 tags:
   - easyeda
   - pcb

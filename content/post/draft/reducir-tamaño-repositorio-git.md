@@ -4,7 +4,7 @@ description: Para comprimir el tamaño de un repositorio git podemos usar los si
 date: 2019-04-27
 lastmod: 2019-04-27
 slug: reducir-tamano-repositorio-git
-image: "covers/draft.png"
+image: "/covers/draft.png"
 tags:
   - git
 categories:

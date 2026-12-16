@@ -4,7 +4,7 @@ description:
 date: 2015-11-25
 lastmod: 2015-11-25
 slug: PuertoSerie
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - port
   - serial

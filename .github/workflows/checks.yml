@@ -1,0 +1,102 @@
+# Checks that must pass before anything is published:
+#  - secrets: gitleaks over the new commits (secrets and homelab data, .gitleaks.toml)
+#  - build:   the site builds with the pinned Hugo and has no new broken internal links
+#  - workflows: zizmor static analysis of the GitHub Actions themselves
+# Runs on pull requests and is called by deploy.yml (main) and preview.yml (dev).
+name: Checks
+
+on:
+  pull_request:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  secrets:
+    name: Secrets and homelab data
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install gitleaks
+        env:
+          GITLEAKS_VERSION: 8.30.1
+          GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSLo gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+          sudo install -m 0755 gitleaks /usr/local/bin/gitleaks
+
+      # Only the new commits: old articles have example private IPs that predate
+      # these rules (the full history was reviewed by hand on 2026-12-16).
+      - name: Scan new commits
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            range="${PR_BASE}..${PR_HEAD}"
+          elif [ -n "${PUSH_BEFORE:-}" ] && [ "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ] \
+               && git cat-file -e "${PUSH_BEFORE}^{commit}" 2>/dev/null; then
+            range="${PUSH_BEFORE}..${SHA}"
+          else
+            # New branch or force push: everything not yet in main
+            range="$(git merge-base origin/main "$SHA")..${SHA}"
+          fi
+          echo "Scanning ${range}"
+          gitleaks git --redact --no-banner --config .gitleaks.toml --log-opts="${range}" .
+
+  build:
+    name: Build and internal links
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build
+        uses: ./.github/actions/hugo-build
+        with:
+          base-url: https://www.procamora.com/
+          args: --buildDrafts
+
+      # Offline: only links inside the site. External links: links.yml (weekly).
+      # Known broken links of old articles are listed in .lycheeignore.
+      - name: Check internal links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --offline --no-progress --root-dir ${{ github.workspace }}/public --exclude-path public/extra 'public/**/*.html'
+          fail: true
+          jobSummary: true
+
+  workflows:
+    name: Workflow security (zizmor)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run zizmor
+        env:
+          ZIZMOR_VERSION: 1.33.1
+        run: pipx run "zizmor==${ZIZMOR_VERSION}" --persona=regular --min-severity=medium --no-progress .github/

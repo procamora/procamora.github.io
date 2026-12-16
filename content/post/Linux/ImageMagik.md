@@ -4,7 +4,7 @@ description:
 date: 2015-11-11
 lastmod: 2015-11-11
 slug: ImageMagik
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - imagemagik
   - console

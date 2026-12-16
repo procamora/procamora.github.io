@@ -4,7 +4,7 @@ description:
 date: 2016-04-19
 lastmod: 2016-04-19
 slug: usar-tecla-windows-como-para-abrir-menu
-image: "covers/draft.png"
+image: "/covers/draft.png"
 tags:
   - fedora
 categories:

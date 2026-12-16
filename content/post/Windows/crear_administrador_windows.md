@@ -4,7 +4,7 @@ description:
 date: 2015-09-10
 lastmod: 2015-09-10
 slug: crear_administrador_windows
-image: "covers/windows.png"
+image: "/covers/windows.png"
 tags:
   - windows
   - consola

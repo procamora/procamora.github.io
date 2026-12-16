@@ -4,7 +4,7 @@ description: Vamos a repasar algunos métodos para buscar y remplazar una palabr
 date: 2015-12-01
 lastmod: 2015-12-01
 slug: buscar-y-remplazar
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - console
   - egrep

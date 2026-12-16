@@ -4,7 +4,7 @@ description: Cuando tienes varios monitores, guake por defecto arranca en el mon
 date: 2016-01-09
 lastmod: 2016-01-09
 slug: 2016_01_09_cambiar-monitor-guake
-image: "covers/software.png"
+image: "/covers/software.png"
 tags:
   - guake
 categories:

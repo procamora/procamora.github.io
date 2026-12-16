@@ -1,0 +1,26 @@
+# Weekly update PRs against dev for GitHub Actions and the Hugo theme (go.mod).
+# Each PR runs checks.yml, so a theme update that breaks the build is visible
+# before merging. Hugo, Dart Sass and gitleaks are pinned by version + sha256
+# in .github/actions/hugo-build and checks.yml and are updated by hand.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /.github/actions/hugo-build
+    target-branch: dev
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: gomod
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7

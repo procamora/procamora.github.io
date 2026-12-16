@@ -4,7 +4,7 @@ description: Netplan es la nueva utilidad de Linux para la configuración de red
 date: 2020-03-15
 lastmod: 2020-03-15
 slug: netplan
-image: "covers/draft.png"
+image: "/covers/draft.png"
 tags:
   - netplan
   - network
@@ -274,4 +274,4 @@ Fuentes: [1][netplan], [2][netplan_examples], [3][mytcpip]
 
 [netplan_examples]: https://netplan.io/examples
 
-[mytcpip]:  https://mytcpip.com/2019/05/05/ubuntu-18-04-y-netplan-tutorial-rapido-de-los-cambios-de-networking/
+[mytcpip]:  https://web.archive.org/web/20191121062317/https://mytcpip.com/2019/05/05/ubuntu-18-04-y-netplan-tutorial-rapido-de-los-cambios-de-networking/

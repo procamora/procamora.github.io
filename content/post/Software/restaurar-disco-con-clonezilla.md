@@ -4,7 +4,7 @@ description: En este ejemplo queremos restaurar la imagen del disco  **sda**  qu
 date: 2018-02-16
 lastmod: 2018-02-16
 slug: restaurar-disco-con-clonezilla
-image: "covers/software.png"
+image: "/covers/software.png"
 tags:
   - clonezilla
   - linux

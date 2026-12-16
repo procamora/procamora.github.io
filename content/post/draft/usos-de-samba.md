@@ -4,7 +4,7 @@ description:
 date: 2016-04-22
 lastmod: 2016-04-22
 slug: usos-de-samba
-image: "covers/draft.png"
+image: "/covers/draft.png"
 tags:
   - samba
 categories:

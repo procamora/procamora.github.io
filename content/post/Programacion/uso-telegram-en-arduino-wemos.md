@@ -4,7 +4,7 @@ description: Instalar la tarjeta *esp8266* en el IDE de arduino para poder confi
 date: 2016-09-06
 lastmod: 2016-09-06
 slug: uso-telegram-en-arduino-wemos
-image: "covers/programming.png"
+image: "/covers/programming.png"
 tags:
   - wemos
   - arduino

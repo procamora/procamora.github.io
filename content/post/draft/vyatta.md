@@ -4,7 +4,7 @@ description:
 date: 2019-12-05
 lastmod: 2019-12-05
 slug: vyatta
-image: "covers/draft.png"
+image: "/covers/draft.png"
 tags:
   - vyatta
   - networking

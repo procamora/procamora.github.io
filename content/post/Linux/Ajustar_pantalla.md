@@ -4,7 +4,7 @@ description:
 date: 2015-11-05
 lastmod: 2015-11-05
 slug: Ajustar_pantalla
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - linux
   - virtualbox

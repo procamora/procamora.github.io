@@ -3,7 +3,7 @@ title: Instalar Phoenix OS en nexus 9
 description: "Uso de adb"
 date: 2016-01-19
 slug: instalar-phoenix-os
-image: "covers/android.png"
+image: "/covers/android.png"
 tags:
   - phoenixos
   - nexus9
@@ -54,7 +54,7 @@ instalar gaps. lo anterior no me funciona
 http://opengapps.org/
 
 
-http://www.xda-developers.com/download-google-apps-gapps/
+https://web.archive.org/web/20230807154803/https://www.xda-developers.com/download-google-apps-gapps/
 
 
 

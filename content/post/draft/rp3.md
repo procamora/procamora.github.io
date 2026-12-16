@@ -4,7 +4,7 @@ description:
 date: 2020-09-11
 lastmod: 2020-09-11
 slug: configuracion_de_la_raspberry_pi_4
-image: "covers/draft.png"
+image: "/covers/draft.png"
 tags:
   - debian
   - raspbian
@@ -566,7 +566,7 @@ tmux
 
 Usar el articulo: [add-count-insync-portable-cli][insync]
 
-[insync]: https://procamora.github.io/2016/06/add-count-insync-portable-cli/
+[insync]: /p/add-count-insync-portable-cli/
 
 
 ```bash

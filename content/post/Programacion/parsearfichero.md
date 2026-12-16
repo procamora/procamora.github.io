@@ -4,7 +4,7 @@ description: Para parsear un fichero con python y remplazar ciertos ficheros el 
 date: 2015-12-13
 lastmod: 2015-12-13
 slug: parsearfichero
-image: "covers/programming.png"
+image: "/covers/programming.png"
 tags:
   - code
   - python

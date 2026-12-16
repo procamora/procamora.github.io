@@ -4,7 +4,7 @@ description: "Para instalar los Guest Additions en VirtualBox desde la ISO que p
 date: 2020-04-07
 lastmod: 2020-04-07
 slug: virtualbox_guest_additions
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - virtualbox
   - ubuntu

@@ -4,7 +4,7 @@ description: En esta entrada veremos como configurar Sublime Text 2 para que al 
 date: 2015-12-23
 lastmod: 2015-12-23
 slug: compilar_c++_sublimetext
-image: "covers/software.png"
+image: "/covers/software.png"
 tags:
   - sublimetext
   - c++

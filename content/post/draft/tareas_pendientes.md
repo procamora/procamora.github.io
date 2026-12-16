@@ -4,7 +4,7 @@ description:
 date: 2020-03-31
 lastmod: 2020-03-31
 slug: tareas_pendientes
-image: "covers/draft.png"
+image: "/covers/draft.png"
 tags:
   - todo
 categories:
@@ -39,8 +39,8 @@ categories:
 - [x] Proxmox probar health 
 - [ ] https://docs.ansible.com/ansible/latest/user_guide/playbooks_intro.html
 - [x] Crear script inserte cumpleaños telegram
-- [x] Invertigar mount sshfs (https://wiki.archlinux.org/index.php/SSHFS_(Espa%C3%B1ol))
-- [ ] https://likegeeks.com/es/servidor-de-correo-linux-postfix/
+- [x] Invertigar mount sshfs (https://wiki.archlinux.org/title/SSHFS_(Espa%C3%B1ol))
+- [ ] https://web.archive.org/web/20211027135150/https://likegeeks.com/es/servidor-de-correo-linux-postfix/
 - [ ] https://munahack.github.io/download.html
 
 

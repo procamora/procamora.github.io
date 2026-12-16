@@ -4,7 +4,7 @@ description:
 date: 2015-08-02
 lastmod: 2015-08-02
 slug: popcorn_time
-image: "covers/software.png"
+image: "/covers/software.png"
 tags:
   - popcorn
   - linunx

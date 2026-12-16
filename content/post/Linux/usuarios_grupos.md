@@ -4,7 +4,7 @@ description:
 date: 2015-11-01
 lastmod: 2015-11-01 
 slug: usuarios_grupos
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - ftp
 categories:

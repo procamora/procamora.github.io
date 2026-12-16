@@ -4,7 +4,7 @@ description: En esta primera parte pondré todos las librerías y programas que 
 date: 2017-07-06
 lastmod: 2017-07-06
 slug: primeros-pasos-osmc
-image: "covers/draft.png"
+image: "/covers/draft.png"
 tags:
   - osmc
   - raspberry

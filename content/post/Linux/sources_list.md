@@ -4,7 +4,7 @@ description:
 date: 2015-10-02
 lastmod: 2015-10-02
 slug: sources_list
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - repository
 categories:

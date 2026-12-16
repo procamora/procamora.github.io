@@ -4,7 +4,7 @@ description:
 date: 2015-10-10
 lastmod: 2015-10-10
 slug: localizacion_programas
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - console
   - binary

@@ -4,7 +4,7 @@ description:
 date: 2015-09-11
 lastmod: 2015-09-11
 slug: arranque_dual_windows
-image: "covers/windows.png"
+image: "/covers/windows.png"
 tags:
   - windows
 categories:

@@ -1,0 +1,46 @@
+// Custom styles (not part of Stack). The theme imports this file last.
+
+.article-actions a {
+    background-color: #5bc0de;
+    color: #fff;
+}
+
+// "Download PDF" button: window.print() + these rules = only the article.
+@media print {
+    .left-sidebar,
+    .right-sidebar,
+    .article-actions,
+    .article-toc,
+    .related-content,
+    .disqus-container,
+    #disqus_thread,
+    .site-footer,
+    .article-header .article-image {
+        display: none !important;
+    }
+
+    .main-container,
+    .container {
+        display: block;
+        max-width: 100% !important;
+        padding: 0 !important;
+    }
+
+    .article-page .main-article,
+    .main-article {
+        box-shadow: none;
+    }
+
+    pre,
+    figure,
+    table,
+    img {
+        break-inside: avoid;
+    }
+
+    // Long lines in code blocks wrap instead of being cut off.
+    pre code {
+        white-space: pre-wrap;
+        word-break: break-word;
+    }
+}

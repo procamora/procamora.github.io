@@ -4,7 +4,7 @@ description: Git es un software de control de versiones diseñado por Linus Torv
 date: 2016-02-19
 lastmod: 2016-02-19
 slug: guia-git
-image: "covers/software.png"
+image: "/covers/software.png"
 tags:
   - git
   - linux
@@ -721,7 +721,7 @@ Switched to a new branch 'nueva_rama'
 
 Fuente [1][delete]
 
-[delete]: http://www.iteramos.com/pregunta/3785/cambiar-la-uri-url-para-un-repositorio-git-remoto
+[delete]: https://web.archive.org/web/20160322042417/http://www.iteramos.com:80/pregunta/3785/cambiar-la-uri-url-para-un-repositorio-git-remoto
 
 
 
@@ -771,5 +771,5 @@ Fuentes usadas: [wikipedia][wikipedia], [librosweb][librosweb], [codehero][codeh
 
 
 [wikipedia]: https://es.wikipedia.org/wiki/Git
-[librosweb]: http://librosweb.es/libro/pro_git/
-[codehero]: http://codehero.co/series/git-desde-cero.html
+[librosweb]: https://web.archive.org/web/20180829024800/http://librosweb.es:80/libro/pro_git/
+[codehero]: https://web.archive.org/web/20161214120224/http://codehero.co/series/git-desde-cero.html

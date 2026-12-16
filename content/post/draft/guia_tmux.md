@@ -4,7 +4,7 @@ description:
 date: 2022-09-25T15:13:17+02:00
 lastmod: 2022-09-25T15:13:17+02:00
 slug: "Guia_tmux"
-image: covers/blue.jpg
+image: /covers/blue.jpg
 hidden: false
 draft: true
 tags:

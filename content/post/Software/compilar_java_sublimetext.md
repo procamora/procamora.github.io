@@ -4,7 +4,7 @@ description: En esta entrada veremos como configurar Sublime Text 2 para que al 
 date: 2015-12-14
 lastmod: 2015-12-14
 slug: compilar_java_sublimetext
-image: "covers/software.png"
+image: "/covers/software.png"
 tags:
   - software
   - sublimetext
@@ -27,7 +27,7 @@ description:
 date: 
 lastmod: 
 slug: 
-image: "covers/software.png"
+image: "/covers/software.png"
 tags:
   - arduino
 categories:

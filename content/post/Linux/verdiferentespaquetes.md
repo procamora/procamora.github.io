@@ -4,7 +4,7 @@ description:
 date: 2015-12-06
 lastmod: 2015-12-06
 slug: verdiferentespaquetes
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - fedora
   - dnf

@@ -4,7 +4,7 @@ description: En ocasiones es necesario instalar un bootloader o actualizarlo en 
 date: 2019-10-08
 lastmod: 2019-10-08
 slug: arduino-bootloader
-image: "covers/software.png"
+image: "/covers/software.png"
 tags:
   - arduino
   - bootloader

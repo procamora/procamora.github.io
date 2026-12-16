@@ -4,7 +4,7 @@ description: "Para encriptar un post solo es necesario escribir en la cabecera m
 date: 2019-10-31
 lastmod: 2019-10-31
 slug: test-secret-post
-image: "covers/software.png"
+image: "/covers/software.png"
 tags:
   - secret
 categories:

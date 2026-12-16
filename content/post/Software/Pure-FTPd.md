@@ -4,7 +4,7 @@ description:
 date: 2015-08-03
 lastmod: 2015-08-03
 slug: pure_ftpd
-image: "covers/software.png"
+image: "/covers/software.png"
 tags:
   - linux
   - ftp

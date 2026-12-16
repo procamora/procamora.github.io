@@ -4,7 +4,7 @@ description:
 date: 2015-08-01
 lastmod: 2015-08-01
 slug: tips_vim
-image: "covers/software.png"
+image: "/covers/software.png"
 tags:
   - linunx
   - vim

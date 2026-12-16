@@ -4,7 +4,7 @@ description:
 date: 2019-10-17
 lastmod: 2019-10-17
 slug: virtualbox-cli
-image: "covers/software.png"
+image: "/covers/software.png"
 tags:
   - virtualbox
   - console
