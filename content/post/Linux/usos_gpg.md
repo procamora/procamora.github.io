@@ -1,8 +1,8 @@
 ---
 title: Uso de gpg
-description: 
+description: Comandos básicos de GnuPG para crear claves, intercambiarlas, cifrar, firmar y descifrar ficheros.
 date: 2015-11-28
-lastmod: 2015-11-28
+lastmod: 2026-12-17
 slug: usos_gpg
 image: "/covers/linux.png"
 tags:
@@ -12,50 +12,98 @@ categories:
 ---
 
 
-## Creación de un nuevo key-pair
-###### Generaremos nuestra pareja de llaves (pública y privada), que posteriormente utilizaremos para la encriptación de ficheros, utilizaremos el siguiente comando:
-`sudo gpg --gen-key`
+Comandos básicos de GnuPG (`gpg`) para crear un par de claves, intercambiarlas con otras personas y cifrar, firmar y descifrar ficheros.
+
+> Este artículo es de 2015 y lo he revisado en 2026. Todos los comandos van **sin `sudo`**: cada usuario tiene su propio llavero en `~/.gnupg`, y con `sudo` estarías usando el de root.
 
 
-## Importar y exportar keys
-###### Tras crear nuestra llave, podemos importarla o exportarla en distintos equipos, desde los que tenemos intención de compartir ficheros encriptados, para importar una llave ejecutamos:
-`sudo gpg --import Public-key.asc`
+## Crear un par de claves
+
+Generamos nuestro par de claves (pública y privada):
+
+```bash
+gpg --full-generate-key
+```
+
+Las versiones actuales de GnuPG proponen por defecto claves de curva elíptica (ed25519/cv25519), que son una buena elección. Pide nombre, correo, caducidad y una frase de paso para proteger la clave privada.
+
+Al crearla, GnuPG genera también un certificado de revocación en `~/.gnupg/openpgp-revocs.d/`. Guárdalo aparte: sirve para invalidar la clave si la pierdes o te la roban.
 
 
-###### Podemos exportar nuestra key del siguiente modo (ascii), luego podríamos utilizar el comando anterior para importarla en otro equipo. –ascii crea una salida ascii con armadura.:
-`sudo gpg --armor --export UID > Public-key.asc`
+## Exportar e importar claves
+
+Exportamos nuestra clave pública en formato texto (`--armor`) para dársela a quien vaya a cifrarnos ficheros:
+
+```bash
+gpg --armor --export UID > public-key.asc
+```
+
+`UID` puede ser el correo, el nombre o el identificador de la clave.
+
+Para importar la clave pública de otra persona:
+
+```bash
+gpg --import public-key.asc
+```
+
+Antes de fiarnos de una clave importada, comprobamos su huella con su dueño por otro canal (en persona, por teléfono…):
+
+```bash
+gpg --fingerprint UID
+```
+
+Si coincide, la firmamos para indicar que la hemos verificado:
+
+```bash
+gpg --sign-key UID
+```
+
+Para hacer una copia de seguridad de nuestra clave privada:
+
+```bash
+gpg --armor --export-secret-keys UID > private-key.asc
+```
+
+Este fichero es la clave privada: guárdalo cifrado y fuera del equipo, nunca junto a los datos que protege.
 
 
-###### Una vez importada la key en nuestro sistema, conviene firmarla para verificar la veracidad de la llave, utilizaremos el siguiente comando, donde UID es el ID/nombre de la llave.:
-`sudo gpg --sign-key 'UID'`
+## Cifrar y descifrar
+
+Para firmar (`--sign`) y cifrar (`--encrypt`) un fichero para un destinatario (`-r`), con salida en texto (`--armor`):
+
+```bash
+gpg --sign --encrypt --armor -r UID test.txt
+```
+
+Genera `test.txt.asc`. Pide la frase de paso de nuestra clave privada, que hace falta para firmar.
+
+Para descifrarlo:
+
+```bash
+gpg --output salida.txt --decrypt test.txt.asc
+```
+
+Podemos descifrar cualquier fichero cifrado con nuestra clave pública, venga del equipo que venga: solo hace falta nuestra clave privada.
+
+Si solo queremos proteger un fichero con una contraseña, sin claves, existe el cifrado simétrico:
+
+```bash
+gpg --symmetric test.txt
+```
 
 
-###### para exportar clave privada:
-`sudo gpg --armor --export-secret-key UID > Private-key.asc`
+## Gestión de claves
 
+Listar las claves públicas y privadas del llavero:
 
+```bash
+gpg --list-keys
+gpg --list-secret-keys
+```
 
+Borrar una clave del llavero (si es nuestra, primero hay que borrar la privada):
 
-
-##Encriptar y desencriptar
-######Una vez que tenemos la llave creada, instalada y firmada en el sistema, ya podemos empezar a encriptar y desencriptar ficheros. En el siguiente ejemplo vamos a encriptar un fichero de texto, los parámetros indican que se firma y cifra (-ser) para el usuario con su determinado UID/nombre creando una salida ascii con armadura (-a). tendremos que escribir la frase contraseña de la llave para hacer efectivo el cifrado:
-`sudo gpg -sear 'UID' test2.txt`
-
-Necesita una frase contraseña para desbloquear la clave secreta del usuario. "xxxx xxxx (xxx xxx) " clave DSA de 2048 bits, ID 7EEECF36, creada el 2010-11-08:
-
-gpg el agente gpg no esta disponible en esta sesión Introduzca frase contraseña:
-
-######Para hacer el proceso inverso de descifrado, utilizaríamos el siguiente comando, donde -d indica desencriptar y mensaje-cifrado.asc es el fichero generado en el anterior comando, que guardaremos en salida.txt:
-`sudo gpg --output salida.txt -d mensaje-cifrado.asc`
-
-
-El proceso de desencriptar ficheros de equipos remotos es el mismo siempre que haya sido encriptado utilizando tu misma llave pública.:
-
-La gestión básica de llaves resumiría los siguientes comandos:
-
-######Listar las llaves instaladas en el sistema:
-`sudo gpg --list-keys`
-
-
-######Borrar llave "test@test.com" instalada en nuestro sistema:
-`sudo gpg --delete-key 'test@test.com'`
+```bash
+gpg --delete-secret-keys 'test@test.com'
+gpg --delete-keys 'test@test.com'
+```
