@@ -566,7 +566,7 @@ tmux
 
 Usar el articulo: [add-count-insync-portable-cli][insync]
 
-[insync]: https://procamora.github.io/2016/06/add-count-insync-portable-cli/
+[insync]: /p/add-count-insync-portable-cli/
 
 
 ```bash

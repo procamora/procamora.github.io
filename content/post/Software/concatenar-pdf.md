@@ -92,7 +92,7 @@ convert -density 300x300 -quality 100 pdf1.pdf pdf2.pdf output.pdf
 [Pdfjam][pdfjam] es un conjunto de pequeños script para hacer modificaciones a pdf, pero a nosotros la única herramienta que nos interesa ahora mismo es pdfjam que es la principal, ya que es la que usaremos para unir los pdf.
 
 
-[pdfjam]: http://www2.warwick.ac.uk/fac/sci/statistics/staff/academic-research/firth/software/pdfjam/
+[pdfjam]: https://web.archive.org/web/20200930133209/https://warwick.ac.uk/fac/sci/statistics/staff/academic-research/firth/software/pdfjam/
 
 ### Instalación.
 
@@ -238,5 +238,5 @@ Fuente: [0][0], [1][1]
 
 
 
-[0]: http://jamesmcdonald.id.au/it-tips/alternative-to-pdftk-under-fedora-21
+[0]: https://web.archive.org/web/20170317103439/https://jamesmcdonald.id.au/it-tips/alternative-to-pdftk-under-fedora-21
 [1]: https://blog.dbrgn.ch/2013/8/14/merge-multiple-pdfs/

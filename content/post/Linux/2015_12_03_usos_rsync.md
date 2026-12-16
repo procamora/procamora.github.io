@@ -133,4 +133,4 @@ http://troy.jdmz.net/rsync/index.html
 Fuente: [0][0] [1][1]
 
 [0]: http://blog.elhacker.net/2014/02/ejemplos-rsync-para-hacer-copias-de-seguridad-remotas-backup.html
-[1]: http://www.vicente-navarro.com/blog/2008/01/13/backups-con-rsync/
+[1]: https://web.archive.org/web/20210731032335/http://www.vicente-navarro.com/blog/2008/01/13/backups-con-rsync/

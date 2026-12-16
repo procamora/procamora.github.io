@@ -123,4 +123,4 @@ Y el resultado:
 
 
 
-http://hipertextual.com/archivo/2010/04/comando-linux-split/
+https://web.archive.org/web/20160613031039/http://hipertextual.com:80/archivo/2010/04/comando-linux-split

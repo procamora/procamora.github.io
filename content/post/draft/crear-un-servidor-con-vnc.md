@@ -13,4 +13,4 @@ categories:
 
 
 http://www.redeszone.net/gnu-linux/vnc-server/
-http://www.ajpdsoft.com/modules.php?name=News&file=article&sid=406
+https://web.archive.org/web/20210417184140/https://www.ajpdsoft.com/modules.php?name=News&file=article&sid=406

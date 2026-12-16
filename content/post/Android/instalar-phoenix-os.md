@@ -54,7 +54,7 @@ instalar gaps. lo anterior no me funciona
 http://opengapps.org/
 
 
-http://www.xda-developers.com/download-google-apps-gapps/
+https://web.archive.org/web/20230807154803/https://www.xda-developers.com/download-google-apps-gapps/
 
 
 

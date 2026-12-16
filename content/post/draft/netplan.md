@@ -274,4 +274,4 @@ Fuentes: [1][netplan], [2][netplan_examples], [3][mytcpip]
 
 [netplan_examples]: https://netplan.io/examples
 
-[mytcpip]:  https://mytcpip.com/2019/05/05/ubuntu-18-04-y-netplan-tutorial-rapido-de-los-cambios-de-networking/
+[mytcpip]:  https://web.archive.org/web/20191121062317/https://mytcpip.com/2019/05/05/ubuntu-18-04-y-netplan-tutorial-rapido-de-los-cambios-de-networking/

@@ -60,16 +60,16 @@ Nexus 9: [Pagina][n9] [url][url9]
 
 Nexus 5X: [Pagina][n5x] [url][url5x]
 
-[n4]: https://twrp.me/devices/lgnexus4.html
+[n4]: https://web.archive.org/web/20170710102431/https://twrp.me/devices/lgnexus4.html
 [url4]: https://dl.twrp.me/mako/
-[n9]: https://twrp.me/devices/htcnexus9.html
+[n9]: https://web.archive.org/web/20170710090549/https://twrp.me/devices/htcnexus9.html
 [url9]: https://dl.twrp.me/flounder/
-[n5x]: https://twrp.me/devices/lgnexus5x.html
+[n5x]: https://web.archive.org/web/20170710113402/https://twrp.me/devices/lgnexus5x.html
 [url5x]: https://dl.twrp.me/bullhead/
 
 
 
 Fuentes: [0][0] [1][1]
 
-[0]: http://androiding.how/how-to-install-twrp-recovery-via-fastboot/
+[0]: https://web.archive.org/web/20191016002252/https://androiding.how/how-to-install-twrp-recovery-via-fastboot/
 [1]: https://getmovil.com/nexus/instalar-android-4-4-4/

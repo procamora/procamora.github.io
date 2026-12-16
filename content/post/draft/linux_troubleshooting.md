@@ -196,7 +196,7 @@ Fuentes: [0][eltallerdelbit], [1][rmrf]
 
 [eltallerdelbit]: https://eltallerdelbit.com/rtnetlink-answers-file-exists/
 
-[rmrf]: https://rm-rf.es/control-de-tablas-arp-con-el-comando-ip/
+[rmrf]: https://web.archive.org/web/20260520032954/https://rm-rf.es/control-de-tablas-arp-con-el-comando-ip/
 
 
 
@@ -337,7 +337,7 @@ sudo systemctl restart NetworkManager
 
 Fuentes: [0][mytcpip], [1][linuxtechi]
 
-[mytcpip]: https://mytcpip.com/2019/05/05/ubuntu-18-04-y-netplan-tutorial-rapido-de-los-cambios-de-networking/
+[mytcpip]: https://web.archive.org/web/20191121062317/https://mytcpip.com/2019/05/05/ubuntu-18-04-y-netplan-tutorial-rapido-de-los-cambios-de-networking/
 
 [linuxtechi]: https://www.linuxtechi.com/add-delete-static-route-linux-ip-command/
 
@@ -391,7 +391,7 @@ systemd-resolve --statistics
 POSIBLEMENTE LA PARTE DE CONFIGURACION DE DNS VAYA EN NETPLAN
 
 
-https://wiki.archlinux.org/index.php/Systemd-resolved_(Espa%C3%B1ol)
+https://wiki.archlinux.org/title/Systemd-resolved_(Espa%C3%B1ol)
 
 
 
@@ -403,7 +403,7 @@ https://www.systeminside.net/como-soluciono-resolucion-dns-ubuntu/
 
 
 
-https://moss.sh/es/configuracion-problematica-systemd-resolved/
+https://web.archive.org/web/20250525222616/https://moss.sh/es/configuracion-problematica-systemd-resolved/
 
 
 

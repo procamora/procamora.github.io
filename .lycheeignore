@@ -7,3 +7,10 @@
 /downloads/easyeda/
 /downloads/rh_ip_command_cheatsheet_1214_jcs_print\.pdf
 /static/images/crearmenucrearfichero\.jpeg
+
+# External links that are dead and have no copy in web.archive.org (2026-12-16).
+^https?://docker\.hackthebox\.eu
+^https?://(www\.)?marcogiordanotd\.com/
+^https?://backuppc\.procamora\.com
+^https?://creadpag\.wordpress\.com/2015/08/25/
+^https://github\.com/jgm/pandoc-templates/issues/221

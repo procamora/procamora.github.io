@@ -96,6 +96,6 @@ También se puede gestionar la cuenta para descargar solo las carpetas deseadas 
 Fuentes: [0][help], [1][forums], [2][sneakykoder]
 
 
-[help]: https://help.insynchq.com/en/articles/112904-linux-insync-on-raspberry-pi
+[help]: https://web.archive.org/web/20260616161617/https://help.insynchq.com/en/articles/112904-linux-insync-on-raspberry-pi
 [forums]: https://forums.insynchq.com/t/how-to-test-insync-on-raspberry-pi/36
-[sneakykoder]: https://sneakykoder.wordpress.com/2013/09/24/insync-google-drive-in-linux/
+[sneakykoder]: https://web.archive.org/web/20141013043416/http://sneakykoder.wordpress.com:80/2013/09/24/insync-google-drive-in-linux/

@@ -64,7 +64,7 @@ ytdl -n2 cyMHZVT91Dw
 
 Fuente: [pafy][pafy]
 
-[pafy]: http://np1.github.io/pafy/
+[pafy]: https://web.archive.org/web/20180531030700/http://np1.github.io:80/pafy/
 
 Pd: No permite descargar vídeos a 1080 a fecha de hoy 22/01/2016
 

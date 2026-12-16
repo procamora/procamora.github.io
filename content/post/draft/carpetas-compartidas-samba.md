@@ -17,4 +17,4 @@ mount -t cifs //192.168.1.58/G/DescargasPi /mnt/DescargasPi -o username=procamor
 
 
 
-https://wiki.ubuntu.com/MountWindowsSharesPermanently
+https://web.archive.org/web/20260904091815/https://wiki.ubuntu.com/MountWindowsSharesPermanently
