@@ -57,14 +57,18 @@ conseguir. Aquí escribo sobre todo lo que hay en medio.
 
 ## Fuera de la pantalla
 
-De pequeño desmontaba todo para entender cómo funcionaba. Entonces no siempre conseguía
-volver a montarlo; ahora casi siempre. Sigo igual, solo que ahora con herramientas: si algo me
-interesa, aprendo a hacerlo yo. Si algo me define es la cultura *DIY* (*Do it yourself*).
+De pequeño desmontaba todo para entender cómo funcionaba, aunque no siempre conseguía volver a
+montarlo. Eso no ha cambiado mucho; la diferencia es que ahora casi siempre vuelve a funcionar.
 
-- Diseño PCB y sueldo mis propios circuitos.
-- Fabrico mis muebles y he construido mi barbacoa.
-- Obra en casa: la solera de hormigón y el enlucido de paredes también son míos.
-- Cuido un huerto y, cuando puedo, me voy a escalar.
+Me cuesta pagar por algo que puedo aprender a hacer yo. Así he acabado diseñando mis propias
+PCB, haciendo mis muebles, construyendo mi barbacoa, echando una solera de hormigón y
+enluciendo paredes. Y cuando quiero desconectar de verdad, me voy al huerto o a escalar.
+
+Todo eso tiene más que ver con mi trabajo de lo que parece. La solera es lo que nadie ve y lo que
+lo sostiene todo, como la red o el almacenamiento de un clúster: si la haces mal, lo pagas
+durante años. *Medir dos veces y cortar una* es la mejor política de cambios que conozco. Y
+escalar te enseña a revisar el nudo y el arnés antes de subir, que viene a ser comprobar el backup
+antes de actualizar.
 
 ## Contacto
 
@@ -72,3 +76,9 @@ interesa, aprendo a hacerlo yo. Si algo me define es la cultura *DIY* (*Do it yo
 - [GitHub](https://github.com/procamora) y [LinkedIn](https://es.linkedin.com/in/pablo-rocamora)
 - Los comentarios de cada artículo están abiertos (con tu cuenta de GitHub) para dudas o
   correcciones.
+
+## Aviso
+
+Todo lo que escribo aquí es a título personal: son mis opiniones y mis pruebas, no las de mi
+empresa ni las de ningún cliente. El código y las configuraciones se comparten tal cual;
+revísalos antes de llevarlos a producción.

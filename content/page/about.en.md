@@ -57,18 +57,28 @@ they want to get. Here I write about everything in between.
 
 ## Away from the screen
 
-As a child I took everything apart to understand how it worked. Back then I could not always
-put it back together; now I usually can. I am still the same, just with better tools: if
-something interests me, I learn to do it myself. If anything defines me, it is the *DIY* (*Do
-it yourself*) culture.
+As a child I took everything apart to understand how it worked, although I could not always
+put it back together. Not much has changed; the difference is that now it almost always works
+again.
 
-- I design PCBs and solder my own circuits.
-- I make my own furniture and built my barbecue.
-- Building work at home: the concrete floor slab and the wall plastering are mine too.
-- I tend a vegetable garden and go climbing whenever I can.
+I find it hard to pay for something I can learn to do myself. That is how I ended up designing
+my own PCBs, making my furniture, building my barbecue, pouring a concrete slab and plastering
+walls. And when I really want to switch off, I go to my vegetable garden or climbing.
+
+All of that is closer to my job than it looks. The slab is what nobody sees and what holds
+everything up, like the network or the storage of a cluster: get it wrong and you pay for it
+for years. *Measure twice, cut once* is the best change policy I know. And climbing teaches you
+to check your knot and harness before you go up, which is pretty much checking the backup before an
+upgrade.
 
 ## Contact
 
 - Email: [contact@procamora.com](mailto:contact@procamora.com)
 - [GitHub](https://github.com/procamora) and [LinkedIn](https://es.linkedin.com/in/pablo-rocamora)
 - Comments on every post are open (with your GitHub account) for questions or corrections.
+
+## Disclaimer
+
+Everything I write here is personal: my own opinions and experiments, not those of my employer
+or any client. Code and configuration are shared as is; review them before taking them to
+production.
