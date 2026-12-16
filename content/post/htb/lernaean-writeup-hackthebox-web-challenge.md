@@ -1,10 +1,10 @@
 ---
 title: Lernaean Writeup HackTheBox Web Challenge
-description: 
+description: Reto de HTB Web
 date: 2019-11-28
 lastmod: 2019-11-28
 slug: lernaean-writeup-hackthebox-web-challenge
-image: "/covers/draft.png"
+image: "/covers/htb.png"
 tags:
   - hackthebox
   - writeup
@@ -27,7 +27,7 @@ Con esta descripción podemos entender que podemos adivinar la contraseña, por 
 
 
 
-![Login](/images/2019/lernaean_login.png){:height="auto" width="100%"}
+![Login](/images/2019/lernaean_login.png)
 
 Si analizamos la web se puede ver que solo es necesario introducir la contraseña, lo que hará que el ataque por fuerza bruta menos costoso en tiempo de ejecución. Si analizamos la petición que se realiza con el login, ya sea con Burp, Wireshark o el propio navegador vemos que unicamente se envía el campo _password_ y como respuesta recibimos la misma web pero con un _Invalid password!_.
 
@@ -79,14 +79,14 @@ Se obtendría la siguiente salida:
 
 Si introducimos como contraseña _leonardo_ en el login vemos que nos muestra la siguiente pantalla:
 
-![Correct](/images/2019/lernaean_correct.png){:height="auto" width="100%"}
+![Correct](/images/2019/lernaean_correct.png)
 
 
 Parece que algo no estamos viendo, por eso volvemos a realizar el proceso de login pero en esta ocasión capturamos todos los paquetes que recibimos, ya sea con Burp, Wireshark o el navegador, y veríamos que en la respuesta el POST con el login viene el flag que buscamos, como podemos ver a continuación:
 
 
 
-![Response](/images/2019/lernaean_response.png){:height="auto" width="100%"}
+![Response](/images/2019/lernaean_response.png)
 
 
 

@@ -25,19 +25,19 @@ La descripción del reto es la siguiente:
 Can you encrypt fast enough? 
 ```
 
-Al acceder a la web vemos que nos da un string y nos pide que lo cifremos en MD5 y lo enviemos. 
+Al acceder a la web vemos que nos da un string y nos pide que calculemos su hash MD5 y lo enviemos. 
 
 
 
-![Login](/images/2019/Emdee_login.png){:height="auto" width="100%"}
+![Login](/images/2019/Emdee_login.png)
 
 
 Si lo enviamos con el navegador vemos que nos dice _Too slow!_, por lo que se puede suponer que es necesario realizar un script que haga esta acción para realizarlo de forma mas rápida.
 
-Si analizamos el trafico vemos que unicamente se envía un POST en el que el form contiene el hash del string proporcionado, por lo que en principio solo sera necesario realizar un GET a la web para obtener el string, calcular el hash y realizar un POST para capturar la respuesta y obtener el flag, pero esta primera prueba no ha funcionado, por lo que se ha realizado un análisis mas detallado del tráfico.
+Si analizamos el trafico vemos que unicamente se envía un POST en el que el formulario contiene el hash del string proporcionado, por lo que en principio solo sera necesario realizar un GET a la web para obtener el string, calcular el hash y realizar un POST para capturar la respuesta y obtener el flag, pero esta primera prueba no ha funcionado, por lo que se ha realizado un análisis mas detallado del tráfico.
 
 
-![Login](/images/2019/Emdee_fail.png){:height="auto" width="100%"}
+![Login](/images/2019/Emdee_fail.png)
 
 
 
