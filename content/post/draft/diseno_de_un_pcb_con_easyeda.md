@@ -81,7 +81,7 @@ Como recomendación esta en usar como motor el ordenador local, haciendo que tar
 
 A continuación podemos ver una imagen de la ventana de exportación:
 
-![easy](/images/2019/export_easueda.png){:height="auto" width="100%"}
+![easy](/images/2019/export_easueda.png)
 
 
 

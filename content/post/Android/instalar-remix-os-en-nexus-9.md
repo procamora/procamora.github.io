@@ -33,7 +33,7 @@ Instrucciones para instalar la rom de Remix OS 1.5 en una Nexus 9
     * Data
     * Cache
 
-    ![wipe.jpg](/images/wipe.jpg){:height="auto" width="100%"}
+    ![wipe.jpg](/images/wipe.jpg)
 
 
 3. Poner el zip de la rom en la memoria interna del dispositivo
@@ -41,8 +41,8 @@ Instrucciones para instalar la rom de Remix OS 1.5 en una Nexus 9
     `mv chroma_mako-2016-01-18.zip /media/nexus9/Internal Storage/`
 
 4. instalar la zip con twrp
-    ![installrom.jpg](/images/installrom.jpg){:height="auto" width="100%"}
-    ![install_rom.jpg](/images/install_rom.jpg){:height="auto" width="100%"}
+    ![installrom.jpg](/images/installrom.jpg)
+    ![install_rom.jpg](/images/install_rom.jpg)
 
 5. Instalar gaps
 

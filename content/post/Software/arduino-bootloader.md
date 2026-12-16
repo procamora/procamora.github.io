@@ -83,7 +83,7 @@ GND,GND
 Podemos ver la imagen de las conexiones realizadas a continuación:
 
 
-![Conexiones](/images/2019/burn_bootloader.svg){:height="auto" width="100%"}
+![Conexiones](/images/2019/burn_bootloader.svg)
 
 
 
@@ -125,9 +125,9 @@ Veremos como parpadean las luces de la Arduino master durante unos segundos y de
 En el caso de querer quemar el bootloader en una placa microcontroladora ATmega328P, podremos hacerlo siguiendo el siguiente esquema:
 
 
-![Conexiones](/images/2019/BurnBootloaderEsquematic.svg){:height="auto" width="100%"}
+![Conexiones](/images/2019/BurnBootloaderEsquematic.svg)
 
-![Conexiones](/images/2019/BurnBootloaderPCB.png){:height="auto" width="100%"}
+![Conexiones](/images/2019/BurnBootloaderPCB.png)
 
 
 Podemos descargar el esquemático y el PCB de EasyEDA desde aquí: [Esquemático][BurnBootloaderArduino], [PCB][BurnBootloaderArduinoPCB]
