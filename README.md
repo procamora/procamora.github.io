@@ -55,7 +55,9 @@ Fuera del módulo, para que actualizar Stack no las pise (revisarlas al subir de
 - `layouts/_partials/article/components/details.html`: copia de la de Stack v4 + los botones.
 - `layouts/_partials/article/components/actions.html`: "Editar en GitHub" y "Descargar PDF".
 - `layouts/404.html`: gif propio.
-- `assets/scss/custom.scss`: estilos de los botones y de impresión.
+- `assets/scss/custom.scss`: Lato servida desde la web (`static/fonts/lato/`, licencia OFL),
+  estilos de los botones y de impresión.
+- `layouts/_partials/head/custom-font.html`: sustituye la carga desde Google Fonts.
 - `layouts/_partials/sidebar/left.html`: copia de la de Stack v4.0.4; cada parte del título
   separada por ` · ` va en su línea.
 - `layouts/_partials/head/custom.html`: hreflang, Cloudflare Web Analytics, JSON-LD, imagen

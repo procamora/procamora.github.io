@@ -1,0 +1,3 @@
+{{- /* Custom: Lato is self-hosted (@font-face in assets/scss/custom.scss) instead of
+       Google Fonts, so visits send no IP to Google. Preload only the body weight. */ -}}
+<link rel="preload" as="font" type="font/woff2" href="{{ "fonts/lato/lato-400-latin.woff2" | relURL }}" crossorigin>
