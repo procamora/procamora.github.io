@@ -2,7 +2,7 @@
 title: "Qnap con certificado ECDSA"
 description: Actualmente, Let's Encrypt genera los certificados usando el algoritmo ECDSA (Elliptic Curve Digital Signature Algorithm), en vez de usar RSA (Rivest, Shamir y Adleman).
 date: 2023-04-06T17:23:26+02:00
-lastmod: 2023-04-06T17:23:26+02:00
+lastmod: 2026-12-16T10:00:00+01:00
 slug: "qnap_keys_ecdsa"
 image: /covers/security.png
 hidden: false
@@ -31,18 +31,17 @@ Esto genera un problema, ya que la interfaz web de QNAP no soporta ECDSA ni RSA 
 
 ## Ansible
 
-Para poder usar nuestro certificado generado por Let's Encrypt, tendremos que cargarlos manualmente. Esta acción la automatizaremos gracias a Ansible.
+Para poder usar nuestro certificado generado por Let's Encrypt, tendremos que cargarlo a mano. Lo automatizaremos con Ansible.
 
 
 Fichero `inventory`:
 
 ```
 [all:vars]
-ansible_ssh_common_args='-o StrictHostKeyChecking=no'
-ansible_ssh_private_key_file=/Users/pablojoserocamora/.ssh/id_ed25519
+ansible_ssh_private_key_file=~/.ssh/id_ed25519
 
 [test]
-qnap.procamora.com
+nas.example.com
 ```
 
 Fichero `main.yml`:
@@ -87,7 +86,7 @@ Fichero `main.yml`:
     # 4) replace stunnel.pem with your private key+certificate (PEM format, no human readable content)
     - name: create stunnel.pem (key+certificate)
       ansible.builtin.copy:
-        content: "{{ lookup('file', '{{ MY_HOME }}/privkey.pem') }}\n{{ lookup('file', '{{ MY_HOME }}/cert.pem') }}"
+        content: "{{ lookup('file', MY_HOME ~ '/privkey.pem') }}\n{{ lookup('file', MY_HOME ~ '/cert.pem') }}"
         dest: /etc/stunnel/stunnel.pem
         mode: 0600
         owner: admin
@@ -107,18 +106,21 @@ Fichero `main.yml`:
         - Qthttpd.sh
 ```
 
-Podemos ejecutar el playbook con el siguiente comando (-K lo usamos para indicar la contraseña de escalado a admin)
+Antes de la primera ejecución, conéctate una vez por SSH al NAS y comprueba la huella de la clave del host, para que quede en `known_hosts`. No desactives la comprobación con `StrictHostKeyChecking=no`: sin ella, nada te avisa si alguien suplanta al NAS y le acabas entregando la clave privada del certificado.
+
+Podemos ejecutar el playbook con el siguiente comando (`-K` pide la contraseña para escalar a `admin`):
 
 ```bash
 ansible-playbook -i inventory main.yml -v -K
 ```
 
-Los valores que pueden cambiar del playbook son:
+Los valores que probablemente tengas que cambiar son:
 
- - `ansible_user: procamora`. Que es nuestro usuario de qnap.
+ - `ansible_user: procamora`. Nuestro usuario del QNAP.
  - `ansible_python_interpreter: /share/CACHEDEV1_DATA/.qpkg/Python3/python3/bin/python3`. Ruta del binario de python3 que necesita ansible.
  - `MY_HOME: "{{ lookup('env', 'HOME') }}/procamora.com/letsencrypt/live/procamora.com"`. Ruta donde letsencrypt ha generado el certificado.
- - `ansible_ssh_private_key_file=/Users/pablojoserocamora/.ssh/id_ed25519`. Ruta de nuestra clave privada para conectarnos por SSH.
+ - `ansible_ssh_private_key_file=~/.ssh/id_ed25519`. Ruta de nuestra clave privada para conectarnos por SSH.
+ - `nas.example.com`. Nombre o IP de nuestro NAS.
 
 
 ## Verificación
@@ -127,12 +129,13 @@ Los valores que pueden cambiar del playbook son:
 Una vez ejecutado el playbook, podemos acceder con el navegador y verificar:
 
  - El navegador considera que el certificado es válido.
- - QNAP reconoce nuestro certificado generado con wilcard como válido.
+ - QNAP reconoce nuestro certificado wildcard como válido.
 
 
 ![qnap_ecdsa](/images/2023/qnap_ecdsa.png)
 
 
 
-Fuentes: [0][fuente0]
+Fuentes: [hilo del foro de QNAP][fuente0]
+
 [fuente0]: https://forum.qnap.com/viewtopic.php?t=110557
