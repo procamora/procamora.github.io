@@ -19,9 +19,9 @@ pasan antes por `checks.yml` y no publican nada si falla.
 ## Puesta en marcha (una vez por clon)
 
 ```bash
-brew install hugo gitleaks lychee zizmor go
+brew install hugo gitleaks lychee zizmor go exiftool
 # Dart Sass: https://github.com/sass/dart-sass/releases (brew no lo da en Mac Intel)
-make setup        # activa el hook pre-commit (gitleaks)
+make setup        # activa el hook pre-commit (gitleaks + metadatos de imágenes)
 ```
 
 Opcional y solo en local: `~/.config/gitleaks/homelab.toml` con las subredes y dominios
@@ -42,6 +42,10 @@ make update-theme   # última versión de Stack (Dependabot también abre PR sem
   Vault. En el hook pre-commit y en el CI (solo los commits nuevos). En los artículos, los
   ejemplos usan rangos de documentación (`192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`) y
   `example.com`; una excepción deliberada se marca en su línea con `gitleaks:allow`.
+- **Imágenes sin metadatos** (`scripts/check-image-metadata.py`, exiftool): ni GPS, ni cámara,
+  ni fechas, ni autor, ni programa, ni XMP/IPTC; solo los datos técnicos para dibujarla. En el
+  hook (imágenes añadidas) y en el CI (todas). Para limpiar una:
+  `exiftool -all= -tagsfromfile @ -icc_profile -orientation -overwrite_original <img>`.
 - **Build** con versiones fijadas de Hugo y Dart Sass (versión + sha256 en
   `.github/actions/hugo-build/action.yml`).
 - **Enlaces internos** (lychee, bloquea) y **externos** (`links.yml`, semanal, avisa por correo

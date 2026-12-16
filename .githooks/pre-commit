@@ -1,5 +1,5 @@
 #!/bin/sh
-# Blocks commits that add secrets or homelab data (this repository is public).
+# Blocks commits that add secrets, homelab data or images with metadata (this repository is public).
 # Enable once per clone: git config core.hooksPath .githooks  (or: make setup)
 set -eu
 
@@ -14,4 +14,14 @@ gitleaks git --pre-commit --staged --redact --no-banner --config .gitleaks.toml
 extra="${GITLEAKS_HOMELAB_CONFIG:-$HOME/.config/gitleaks/homelab.toml}"
 if [ -f "$extra" ]; then
     gitleaks git --pre-commit --staged --redact --no-banner --config "$extra"
+fi
+
+# Staged images (added, copied or modified) must carry no metadata (GPS, camera, dates...).
+images=$(git diff --cached --name-only --diff-filter=ACM -z | tr '\0' '\n' | grep -iE '\.(jpe?g|png|gif|webp|tiff?|heic|avif)$' || true)
+if [ -n "$images" ]; then
+    if ! command -v exiftool >/dev/null 2>&1; then
+        echo "pre-commit: exiftool is not installed (brew install exiftool)" >&2
+        exit 1
+    fi
+    echo "$images" | tr '\n' '\0' | xargs -0 python3 -I scripts/check-image-metadata.py
 fi
