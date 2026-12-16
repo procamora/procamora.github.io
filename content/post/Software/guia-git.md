@@ -4,7 +4,7 @@ description: Git es un software de control de versiones diseñado por Linus Torv
 date: 2016-02-19
 lastmod: 2016-02-19
 slug: guia-git
-image: "covers/software.png"
+image: "/covers/software.png"
 tags:
   - git
   - linux

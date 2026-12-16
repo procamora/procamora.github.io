@@ -4,7 +4,7 @@ description: El objetivo es modificar el path del sistema operativo. El PATH es 
 date: 2015-12-16
 lastmod: 2015-12-16
 slug: actualizar-variables-entorno
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - windows
   - linux

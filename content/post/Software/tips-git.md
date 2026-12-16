@@ -4,7 +4,7 @@ description:
 date: 2019-10-08
 lastmod: 2019-10-08
 slug: tips-git
-image: "covers/software.png"
+image: "/covers/software.png"
 tags:
   - git
   - linux

@@ -4,7 +4,7 @@ description:
 date: 2015-11-20
 lastmod: 2015-11-20
 slug: man_español
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - man
   - manpages

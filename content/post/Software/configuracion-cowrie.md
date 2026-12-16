@@ -4,7 +4,7 @@ description: Configuración básica de cowrie en docker
 date: 2018-10-29
 lastmod: 2018-10-29
 slug: configuracion-cowrie
-image: "covers/software.png"
+image: "/covers/software.png"
 tags:
   - docker
   - cowrie

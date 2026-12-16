@@ -3,7 +3,7 @@ title: Android cast screen to Linux
 description: La aplicación_ scrcpy_ proporciona la visualización y control de dispositivos Android conectado por USB, aunque también tiene compatibilidad con el control por TCP/IP. No requiere acceso root y es multiplataforma, funcionando sobre Windows, Linux Y macOS.
 date: 2020-05-10
 slug: "android_cast_screen_to_linux"
-image: "covers/android.png"
+image: "/covers/android.png"
 tags:
   - android
   - cast

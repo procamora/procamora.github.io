@@ -4,7 +4,7 @@ description: Cuando ejecutas linux como root obtienes el siguiente resultado
 date: 2016-01-29
 lastmod: 2016-01-29
 slug: 2016_01_09_usar-vlc-como-root
-image: "covers/software.png"
+image: "/covers/software.png"
 tags:
   - vlc
   - linux

@@ -4,7 +4,7 @@ description: "Parece ser que la combinación en las versiones de GNOME Shell a u
 date: 2015-12-27
 lastmod: 2015-12-27
 slug: activarteclasuprimir
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - linux
   - gnome shell

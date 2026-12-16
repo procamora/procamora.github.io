@@ -4,7 +4,7 @@ description:
 date: 2015-10-06
 lastmod: 2015-10-06
 slug: permisos
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - permission
 categories:

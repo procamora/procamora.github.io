@@ -4,7 +4,7 @@ description:
 date: 2016-02-11
 lastmod: 2016-02-11
 slug: cant-mount-ntfs-drive
-image: "covers/draft.png"
+image: "/covers/draft.png"
 tags:
   - ntfs
   - linux

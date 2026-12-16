@@ -4,7 +4,7 @@ description: Debajo de */etc* se encuentra el directorio **rc.d** que a la vez c
 date: 2015-11-02
 lastmod: 2015-11-02
 slug: rc_local
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - console
   - init.d

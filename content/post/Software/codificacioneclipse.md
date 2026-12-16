@@ -4,7 +4,7 @@ description: Eclipse codifica los ficheros por defecto con ANSI, para cambiar la
 date: 2015-12-18
 lastmod: 2015-12-18
 slug: cambiarcodificacioneclipse
-image: "covers/software.png"
+image: "/covers/software.png"
 tags:
   - eclipse
 categories:

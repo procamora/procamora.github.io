@@ -4,7 +4,7 @@ description: Para crear accesos directos en el menu de gnome shell tienes que te
 date: 2015-12-06
 lastmod: 2015-12-06
 slug: crearlanzadorgnomeshell
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - gnome shell
 categories:

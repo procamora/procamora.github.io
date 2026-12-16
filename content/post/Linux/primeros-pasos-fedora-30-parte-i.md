@@ -4,7 +4,7 @@ description: En esta primera parte pondré todos las librerías y programas que 
 date: 2019-04-14
 lastmod: 2019-04-14
 slug: primeros-pasos-fedora-30-parte-i
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - fedora
   - console

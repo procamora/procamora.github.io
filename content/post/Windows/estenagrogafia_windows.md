@@ -4,7 +4,7 @@ description:
 date: 2015-09-12
 lastmod: 2015-09-12
 slug: estenagrogafia_windows
-image: "covers/windows.png"
+image: "/covers/windows.png"
 tags:
   - windows
   - estenagrogafia

@@ -4,7 +4,7 @@ description: El comando ip se utiliza para asignar una dirección a una interfaz
 date: 2020-03-15
 lastmod: 2020-03-15
 slug: linux_troubleshooting
-image: "covers/draft.png"
+image: "/covers/draft.png"
 tags:
   - ip
   - arp

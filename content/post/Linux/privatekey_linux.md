@@ -4,7 +4,7 @@ description:
 date: 2015-12-19
 lastmod: 2015-12-19
 slug: privatekey_linux
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - ssh
   - github

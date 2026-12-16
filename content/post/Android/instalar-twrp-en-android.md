@@ -3,7 +3,7 @@ title: Instalar TWRP en android
 description: Proceso para instalar el recovery de TWRP en Android debemos hacer lo siguiente
 date: 2016-01-26
 slug: instalar-twrp-en-android
-image: "covers/android.png"
+image: "/covers/android.png"
 tags:
   - android
   - twrp

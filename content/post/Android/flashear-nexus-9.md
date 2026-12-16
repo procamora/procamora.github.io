@@ -2,7 +2,7 @@
 title: Flashear Nexus 9
 description: Vamos a explicar el proceso para flashear la Nexus 9 LTE con distintas ROMs mediante adb sideload. Este es un proceso bastante mas simple y rápido que los que se realizaban antiguamente. Se puede realizar en cualquier dispositivo. Este procedimiento ha sido probado con las ROMs de LineageOS y SlimRoms.
 date: 2019-10-03
-image: "covers/android.png"
+image: "/covers/android.png"
 slug: "flashear-nexus-9"
 tags:
   - nexus9

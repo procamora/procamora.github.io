@@ -4,7 +4,7 @@ description:
 date: 2015-11-16
 lastmod: 2015-11-16
 slug: 16_magnificos_comandos
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - linux
 categories:

@@ -4,7 +4,7 @@ description: El programa split es una utilidad de los sistemas operativos tipo U
 date: 2015-12-21
 lastmod: 2015-12-21
 slug: comando_split
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - commands
   - split

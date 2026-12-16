@@ -4,7 +4,7 @@ description: "En esta segunda parte, haré una configuración del entorno de tra
 date: 2017-03-30
 lastmod: 2017-03-30
 slug: primeros-pasos-fedora-27-parte-ii
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - fedora
   - console

@@ -4,7 +4,7 @@ description:
 date: 2015-10-04
 lastmod: 2015-10-04
 slug: procesos
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - process
   - ps

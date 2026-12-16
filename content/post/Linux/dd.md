@@ -4,7 +4,7 @@ description:
 date: 2015-11-08
 lastmod: 2015-11-08
 slug: dd
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - dd
 categories:

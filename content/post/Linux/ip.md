@@ -4,7 +4,7 @@ description:
 date: 2015-10-09
 lastmod: 2015-10-09
 slug: ip
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - console
   - network

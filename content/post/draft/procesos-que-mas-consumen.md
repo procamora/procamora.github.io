@@ -4,7 +4,7 @@ description:
 date: 2015-12-15
 lastmod: 2015-12-15
 slug: procesos-que-mas-consumen
-image: "covers/draft.png"
+image: "/covers/draft.png"
 tags:
   - ps
   - console

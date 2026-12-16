@@ -4,7 +4,7 @@ description: Netplan es la nueva utilidad de Linux para la configuración de red
 date: 2020-03-15
 lastmod: 2020-03-15
 slug: netplan
-image: "covers/draft.png"
+image: "/covers/draft.png"
 tags:
   - netplan
   - network

@@ -4,7 +4,7 @@ description:
 date: 2015-11-27
 lastmod: 2015-11-27
 slug: volumen
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - console
   - amixer

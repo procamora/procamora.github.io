@@ -4,7 +4,7 @@ description: El objetivo es concatenar múltiples pdf en un único pdf, intentan
 date: 2016-05-11
 lastmod: 2016-05-11
 slug: concatenar-pdf
-image: "covers/software.png"
+image: "/covers/software.png"
 tags:
   - markdown
   - pdf

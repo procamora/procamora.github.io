@@ -4,7 +4,7 @@ description: Aquí se va a explicar como exportar el esquemático y el PCB como 
 date: 2019-10-30
 lastmod: 2019-10-30
 slug: export-easyeda
-image: "covers/software.png"
+image: "/covers/software.png"
 tags:
   - easyeda
   - svg

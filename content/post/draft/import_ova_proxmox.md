@@ -4,7 +4,7 @@ description: Para convertir una ova generada por Virtualbox o equivalentes en un
 date: 2020-03-08
 lastmod: 2020-03-08
 slug: import_ova_proxmox
-image: "covers/htb.png"
+image: "/covers/htb.png"
 tags:
   - proxmox
   - virtualbox

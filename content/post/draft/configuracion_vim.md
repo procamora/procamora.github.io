@@ -4,7 +4,7 @@ description: En ocasiones en las que hay que trabajar con ficheros yaml o simila
 date: 2020-03-15
 lastmod: 2020-03-15
 slug: configuracion_vim
-image: "covers/htb.png"
+image: "/covers/htb.png"
 tags:
   - linux
   - vim

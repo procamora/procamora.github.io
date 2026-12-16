@@ -1,10 +1,10 @@
 ---
 title: Primeros pasos Fedora 32 KDE Parte II
 description: En esta segunda parte, haré una configuración del entorno de trabajo (fstab, crontab, .ssh, etc) y del entorno gráfico.
-date: 2020-06-21 1:07
-lastmod: 2020-06-21 1:07
+date: 2020-06-21T01:07:00
+lastmod: 2020-06-21T01:07:00
 slug: primeros-pasos-fedora-32-parte-ii
-image: "covers/draft.png"
+image: "/covers/draft.png"
 tags:
   - fedora
   - consola

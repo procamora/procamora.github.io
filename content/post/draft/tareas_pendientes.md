@@ -4,7 +4,7 @@ description:
 date: 2020-03-31
 lastmod: 2020-03-31
 slug: tareas_pendientes
-image: "covers/draft.png"
+image: "/covers/draft.png"
 tags:
   - todo
 categories:

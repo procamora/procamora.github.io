@@ -4,7 +4,7 @@ description:
 date: 2015-12-20
 lastmod: 2015-12-20
 slug: ssh_configfile
-image: "covers/draft.png"
+image: "/covers/draft.png"
 tags:
   - ssh
 categories:

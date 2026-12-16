@@ -4,7 +4,7 @@ description:
 date: 2015-10-03
 lastmod: 2015-10-03
 slug: puertos
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - nmap
   - ps

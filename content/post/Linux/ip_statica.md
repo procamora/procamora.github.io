@@ -4,7 +4,7 @@ description:
 date: 2015-11-10
 lastmod: 2015-11-10
 slug: ip_statica
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - ip
   - network

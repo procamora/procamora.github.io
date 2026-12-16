@@ -4,7 +4,7 @@ description:
 date: 2019-11-28
 lastmod: 2019-11-28
 slug: lernaean-writeup-hackthebox-web-challenge
-image: "covers/draft.png"
+image: "/covers/draft.png"
 tags:
   - hackthebox
   - writeup

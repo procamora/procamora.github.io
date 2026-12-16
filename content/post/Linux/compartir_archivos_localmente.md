@@ -4,7 +4,7 @@ description:
 date: 2015-11-17
 lastmod: 2015-11-17
 slug: compartir_archivos_localmente
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - python
   - network

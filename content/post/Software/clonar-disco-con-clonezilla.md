@@ -4,7 +4,7 @@ description: En este ejemplo queremos hacer una copia del disco **sda** en el di
 date: 2018-02-16
 lastmod: 2018-02-16
 slug: clonar-disco-con-clonezilla
-image: "covers/software.png"
+image: "/covers/software.png"
 tags:
   - clonezilla
   - linux

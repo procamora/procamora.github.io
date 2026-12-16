@@ -4,7 +4,7 @@ description: Cuando queremos descargar un video de youtube tenemos multiples opc
 date: 2016-01-25
 lastmod: 2016-01-25
 slug: descargar-video-youtube-con-python
-image: "covers/software.png"
+image: "/covers/software.png"
 tags:
   - python
   - youtube

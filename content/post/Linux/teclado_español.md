@@ -4,7 +4,7 @@ description:
 date: 2015-10-01
 lastmod: 2015-10-01
 slug: teclado_español
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - keyboard
   - spanish

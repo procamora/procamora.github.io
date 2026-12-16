@@ -4,7 +4,7 @@ description: Reto de HTB Web
 date: 2019-12-01
 lastmod: 2019-12-01
 slug: ecartographer-writeup-hackthebox-web-challenge
-image: "covers/htb.png"
+image: "/covers/htb.png"
 tags:
   - hackthebox
   - writeup

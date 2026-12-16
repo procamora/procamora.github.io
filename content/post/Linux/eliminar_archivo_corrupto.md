@@ -4,7 +4,7 @@ description: Se usaba para reparar una unidad con archivos corruptos que no se p
 date: 2015-11-07
 lastmod: 2015-11-07
 slug: eliminar_archivo_corrupto
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - console
   - fsck

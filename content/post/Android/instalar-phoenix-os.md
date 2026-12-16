@@ -3,7 +3,7 @@ title: Instalar Phoenix OS en nexus 9
 description: "Uso de adb"
 date: 2016-01-19
 slug: instalar-phoenix-os
-image: "covers/android.png"
+image: "/covers/android.png"
 tags:
   - phoenixos
   - nexus9

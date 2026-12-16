@@ -4,7 +4,7 @@ description: Instrucciones para instalar la rom de Remix OS 1.5 en una Nexus 9
 date: 2016-01-27
 lastmod: 2016-01-27
 slug: instalar-remix-os-en-nexus-9
-image: "covers/android.png"
+image: "/covers/android.png"
 tags:
   - nexus9
   - remix

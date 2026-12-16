@@ -4,7 +4,7 @@ description: Para optimizar un pdf usaremos la herramienta _Ghostscript_ tenemos
 date: 2018-01-30
 lastmod: 2018-01-30
 slug: optimizar-pdf
-image: "covers/software.png"
+image: "/covers/software.png"
 tags:
   - pdf
   - optimizar

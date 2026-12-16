@@ -4,7 +4,7 @@ description: Uso basico de screen en linux
 date: 2015-12-06
 lastmod: 2015-12-06
 slug: comando_screen
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - screen
   - console

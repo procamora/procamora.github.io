@@ -4,7 +4,7 @@ description:
 date: 2016-06-21
 lastmod: 2016-06-21
 slug: add-count-insync-portable-cli
-image: "covers/draft.png"
+image: "/covers/draft.png"
 tags:
   - insync
   - raspberrypi

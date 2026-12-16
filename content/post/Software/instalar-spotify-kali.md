@@ -4,7 +4,7 @@ description: Descargar paquete de spotify de su repositorio oficial, o del direc
 date: 2016-01-31
 lastmod: 2016-01-31
 slug: instalar-spotify-kali
-image: "covers/software.png"
+image: "/covers/software.png"
 tags:
   - spotify
   - kali

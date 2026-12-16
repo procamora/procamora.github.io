@@ -4,7 +4,7 @@ description:
 date: 
 lastmod: 
 slug: 
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - 
 categories:

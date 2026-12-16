@@ -4,7 +4,7 @@ description:
 date: 2016-04-20
 lastmod: 2016-04-20
 slug: permitir-ciertos-comandos-sudo-como-usuario-normal
-image: "covers/draft.png"
+image: "/covers/draft.png"
 tags:
   - SUDO
 categories:

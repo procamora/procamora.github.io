@@ -3,7 +3,7 @@ title: Instalar Chroma en Nexus 4
 description: Instrucciones para instalar la rom de Chroma en un Nexus 4
 date: 2016-01-28
 slug: "Uso-de-adb"
-image: "covers/android.png"
+image: "/covers/android.png"
 tags:
   - chroma
   - nexus4

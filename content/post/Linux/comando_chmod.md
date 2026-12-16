@@ -4,7 +4,7 @@ description:
 date: 2015-11-04
 lastmod: 2015-11-04
 slug: comando_chmod
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - chmod
   - permissions

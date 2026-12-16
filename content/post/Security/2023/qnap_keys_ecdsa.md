@@ -4,7 +4,7 @@ description: Actualmente, Let's Encrypt genera los certificados usando el algori
 date: 2023-04-06T17:23:26+02:00
 lastmod: 2023-04-06T17:23:26+02:00
 slug: "qnap_keys_ecdsa"
-image: covers/security.png
+image: /covers/security.png
 hidden: false
 draft: false
 tags:

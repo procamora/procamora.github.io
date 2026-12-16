@@ -4,7 +4,7 @@ description:
 date: 2015-11-15
 lastmod: 2015-11-15
 slug: comandos_basicos
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - commands
   - apt

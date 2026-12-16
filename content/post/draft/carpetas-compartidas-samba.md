@@ -4,7 +4,7 @@ description:
 date: 2015-12-22
 lastmod: 2015-12-22
 slug: carpetas-compartidas-samba
-image: "covers/draft.png"
+image: "/covers/draft.png"
 tags:
   - samba
 categories:

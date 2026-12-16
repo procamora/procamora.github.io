@@ -1,0 +1,12 @@
+{{- /*
+  Custom buttons under the article header (not part of Stack).
+  - Edit: links to the source file on GitHub (params.GithubEdit + path under content/).
+  - PDF: the browser's "Save as PDF" through window.print(); the print styles
+    live in assets/scss/custom.scss. Nothing is generated or stored.
+*/ -}}
+<div class="article-category article-actions">
+    {{ with and .File .Site.Params.GithubEdit }}
+        <a href="{{ $.Site.Params.GithubEdit }}{{ $.File.Path }}" target="_blank" rel="noopener">{{ T "article.editOnGitHub" | default "Edit this page on GitHub" }}</a>
+    {{ end }}
+    <a href="#" onclick="window.print(); return false;">{{ T "article.downloadPDF" | default "Download PDF" }}</a>
+</div>

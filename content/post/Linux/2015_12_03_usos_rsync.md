@@ -4,7 +4,7 @@ description:
 date: 2015-12-03
 lastmod: 2015-12-03
 slug: 2015_12_03_usorsync
-image: "covers/linux.png"
+image: "/covers/linux.png"
 tags:
   - rsync
   - command
