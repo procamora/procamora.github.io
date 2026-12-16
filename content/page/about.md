@@ -38,7 +38,7 @@ quedan entradas más antiguas de Linux, pentesting y Hack The Box.
 
 ## El homelab en resumen
 
-<!-- TODO: rack photo (EXIF removed, no visible labels, IPs or serial numbers) -->
+![Rack del homelab: mini PC y placas en las bandejas, dos NAS encima y dos SAI al lado](/img/homelab-rack.jpg)
 
 - **Virtualización**: clúster de Proxmox VE con contenedores LXC, máquinas KVM y SDN.
 - **Plataforma**: Consul, Vault y Nomad, con unos 70 servicios desplegados como jobs.

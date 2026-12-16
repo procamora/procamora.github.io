@@ -11,6 +11,10 @@ Web personal en Hugo + Stack v4 (módulo de Hugo). Cómo está montada, ramas y 
 - Ejemplos: `192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24` (RFC 5737), `example.com`,
   `nas01`, `node1`… El diseño sí se cuenta (tiers, VXLAN, Vault como fuente de secretos); los
   identificadores reales no.
+- Excepción: los nombres de los nodos de Proxmox (`xx0N`) se dejan tal cual en ejemplos y fotos
+  (decisión del usuario, no son secretos). Al publicar fotos: fuera pizarras, papeles y lo
+  personal, tapado de forma irreversible (mosaico + difuminado + ruido, no solo difuminado) y
+  sin metadatos.
 - El hook pre-commit (gitleaks) es la red de seguridad, no el control principal: anonimizar al
   escribir. Si salta, se corrige el dato; `gitleaks:allow` solo para una excepción deliberada.
 - Un push a `dev` ya es publicar. Claude prepara commits en `dev`; **el push y el PR a `main`
@@ -47,7 +51,8 @@ anonimizado, nunca se enlaza a `home_iac`.
 
 1. `make serve` y revisar el artículo en es y en (portada, imágenes, código, TOC).
 2. `make check` sin errores.
-3. Releer buscando datos reales que gitleaks no conoce (nombres de hosts, servicios, usuarios).
+3. Releer buscando datos reales que gitleaks no conoce (nombres de hosts salvo los nodos de
+   Proxmox, servicios, usuarios).
 
 ## Mantenimiento
 
