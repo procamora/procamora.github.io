@@ -7,6 +7,7 @@ aliases:
   - contact-en
 license: CC BY-NC-ND
 lastmod: '2026-12-16'
+hideMeta: true
 menu:
   main:
     weight: -60
@@ -15,37 +16,56 @@ menu:
 comments: false
 ---
 
-I'm Pablo, a **cybersecurity architect** focused on infrastructure security.
+I'm Pablo, a **Cyber Security Architect** focused on infrastructure security.
 
-Since 2020 I have been securing platforms on AWS, OpenStack and on-premise. I started as an
-engineer: Red Hat hardening based on CIS, vulnerability analysis and security automation with
-Terraform, Ansible, Python and Jenkins. Since 2022 I design security architectures and use data
-to measure control compliance and the state of vulnerabilities.
+Since 2020 I have been securing cloud and on-premise platforms, mainly AWS and OpenStack. I
+started as an engineer: Red Hat hardening based on the CIS Benchmarks, vulnerability management
+and security automation with Terraform, Ansible, Python and Jenkins. Since 2022 I design
+security architectures and use data to measure control compliance and the state of
+vulnerabilities.
 
 ## What you will find here
 
 This blog is my lab notebook. At home I run a **homelab that I treat as if it were
-production**: Proxmox as the hypervisor; Consul, Vault and Nomad to orchestrate services; and
-everything defined as code with Terraform and Ansible.
+production**, and here I write about what I build, what breaks and how I fix it, with the real
+configuration (without sensitive data).
 
-I build it with a DevSecOps mindset: secrets in Vault, least privilege, nothing exposed to the
-Internet that does not need to be, and every security trade-off decided and documented.
+I build it with a DevSecOps mindset: secrets in Vault, least privilege, minimal attack surface
+exposed to the Internet, and every security trade-off decided and documented.
 
-I write about what I build, what breaks and how I fix it, with the real configuration (without
-sensitive data). If you want a place to start, see the [Homelab](/en/categories/homelab/)
-category. There are also older posts about Linux, pentesting and Hack The Box.
+If you want a place to start, see the [Homelab](/en/categories/homelab/) category. There are
+also older posts about Linux, pentesting and Hack The Box.
+
+## The homelab in short
+
+<!-- TODO: rack photo (EXIF removed, no visible labels, IPs or serial numbers) -->
+
+- **Virtualisation**: Proxmox VE cluster with LXC containers, KVM machines and SDN.
+- **Platform**: Consul, Vault and Nomad, with around 70 services deployed as jobs.
+- **Data**: highly available MariaDB Galera and PostgreSQL with Patroni, and GlusterFS as
+  shared storage.
+- **Access**: no open ports; whatever is published goes through Cloudflare Tunnel and Access,
+  with SSO in Authentik and MFA. Site-to-site VPN with NetBird.
+- **Observability and security**: Prometheus and Alertmanager, Wazuh as SIEM and alerts about
+  new vulnerabilities in what I run.
+- **Everything as code**: OpenTofu with Terragrunt, Ansible and CI on GitHub Actions.
 
 ## Why *fireroot*
 
-*From firewall to root*: the name joins both ends of what I enjoy, from the perimeter where
-defence begins to the deepest corner of the system.
+The *firewall* and *root*: the first thing an attacker tries to get past and the last thing
+they want to get. Here I write about everything in between.
 
-## Who I am
+## Away from the screen
 
 As a child I took everything apart to understand how it worked. Back then I could not always
-put it back together; now I usually can. I am still the same: if something interests me, I
-build it at home, break it and build it again. If anything defines me, it is the *DIY* (*Do it
-yourself*) culture.
+put it back together; now I usually can. I am still the same, just with better tools: if
+something interests me, I learn to do it myself. If anything defines me, it is the *DIY* (*Do
+it yourself*) culture.
+
+- I design PCBs and solder my own circuits.
+- I make my own furniture and built my barbecue.
+- Building work at home: the concrete floor slab and the wall plastering are mine too.
+- I tend a vegetable garden and go climbing whenever I can.
 
 ## Contact
 
