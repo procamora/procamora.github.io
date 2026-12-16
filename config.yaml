@@ -74,6 +74,13 @@ permalinks:
 
 
 params:
+  # Custom: author for the structured data (JSON-LD) in layouts/_partials/head/custom.html
+  author:
+    name: Pablo Rocamora
+    sameAs:
+      - https://github.com/procamora
+      - https://es.linkedin.com/in/pablo-rocamora
+
   # Custom: "Edit this page on GitHub" button (layouts/_partials/article/components/actions.html)
   GithubEdit: "https://github.com/procamora/procamora.github.io/edit/main/content/"
 

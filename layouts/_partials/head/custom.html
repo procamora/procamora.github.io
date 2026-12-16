@@ -13,3 +13,26 @@
 {{- with site.Params.cloudflareAnalytics.token }}
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ . }}"}'></script>
 {{- end }}
+
+{{- /* Structured data (schema.org) so search engines know the author, dates and
+       language. jsonify escapes <, > and & so no value can break out of the tag. */ -}}
+{{- $author := dict "@type" "Person" "name" site.Params.author.name "sameAs" site.Params.author.sameAs "url" site.Home.Permalink -}}
+{{- if and .IsPage (eq .Section "post") }}
+    {{- $ld := dict
+        "@context" "https://schema.org"
+        "@type" "BlogPosting"
+        "headline" .Title
+        "description" .Description
+        "url" .Permalink
+        "mainEntityOfPage" .Permalink
+        "inLanguage" .Language.Lang
+        "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+        "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+        "author" $author
+        "keywords" (delimit (.Params.tags | default slice) ", ")
+    -}}
+    {{- with .Params.image }}{{ $ld = merge $ld (dict "image" (absURL .)) }}{{ end }}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{- else if .IsHome }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "WebSite" "name" site.Title "url" .Permalink "inLanguage" .Language.Lang "description" site.Params.sidebar.subtitle "author" $author | jsonify | safeJS }}</script>
+{{- end }}
