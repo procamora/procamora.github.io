@@ -31,12 +31,20 @@ languages:
     label: Español
     contentDir: content
     weight: 1
+    params:
+      footer:
+        customText: '<a href="/privacidad/">Privacidad y cookies</a>'
 
 
   en:
     label: English
     contentDir: content
     weight: 2
+    params:
+      footer:
+        customText: '<a href="/en/privacy/">Privacy and cookies</a>'
+      sidebar:
+        subtitle: My wiki where I write articles about Linux, Cybersecurity and related topics.
 #    sidebar:
 #      #      emoji: 🍥
 #      avatar:
@@ -47,8 +55,13 @@ languages:
 services:
   disqus:
     shortname: procamora-github
+  # GA4 only loads after the visitor accepts analytics cookies (params.cookies)
   googleAnalytics:
     id: G-9W65EDE7C7
+
+privacy:
+  googleAnalytics:
+    respectDoNotTrack: true
 
 # Set hasCJKLanguage to true if DefaultContentLanguage is in [zh-cn ja ko]
 # This will make .Summary and .WordCount behave correctly for CJK languages.
@@ -71,7 +84,19 @@ params:
 
   footer:
     since: 2020
-    customText: Esto es el footer
+
+  # Consent banner (Stack): GA4 = analytics, Disqus = functional
+  cookies:
+    enabled: true
+    showSettings: true
+    categories:
+      analytics: true
+      functional: true
+
+  # Cookieless; token set only in production builds (deploy.yml,
+  # HUGO_PARAMS_CLOUDFLAREANALYTICS_TOKEN from Terraform)
+  cloudflareAnalytics:
+    token: ""
 
   dateFormat:
     published: Jan 02, 2006

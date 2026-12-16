@@ -26,6 +26,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    env:
+      # Cloudflare Web Analytics site token (public; repo variable set by Terraform)
+      HUGO_PARAMS_CLOUDFLAREANALYTICS_TOKEN: ${{ vars.CF_WEB_ANALYTICS_TOKEN }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

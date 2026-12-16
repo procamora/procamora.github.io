@@ -1,0 +1,15 @@
+{{- /* Custom (not part of Stack): hreflang and Cloudflare Web Analytics */ -}}
+
+{{- /* hreflang: tell search engines which language version to serve */ -}}
+{{- if .IsTranslated }}
+    {{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+    {{- end }}
+<link rel="alternate" hreflang="x-default" href="{{ (index (where .AllTranslations "Language.Lang" hugo.Sites.Default.Language.Lang) 0 | default .).Permalink }}">
+{{- end }}
+
+{{- /* Cookieless, needs no consent. The token comes from the CF_WEB_ANALYTICS_TOKEN
+       variable (Terraform) and only the production build (deploy.yml) sets it. */ -}}
+{{- with site.Params.cloudflareAnalytics.token }}
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ . }}"}'></script>
+{{- end }}
