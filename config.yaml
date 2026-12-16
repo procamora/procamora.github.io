@@ -234,10 +234,11 @@ menu:
         icon: brand-linkedin
 
     - identifier: mail
-      name: Gmail
-      url: mailto:pablojoserocamora@gmail.com
+      name: Email
+      # Cloudflare Email Routing forward (home_iac terraform/cloudflare), not the personal inbox
+      url: mailto:contact@procamora.com
       params:
-        icon: brand-gmail  # https://fontawesomeicons.com/svg/icons/brand-gmail
+        icon: mail  # Tabler icon in assets/icons/mail.svg
 
 related:
   includeNewer: true
