@@ -1,10 +1,11 @@
-# Preview of the dev branch on Cloudflare Pages (drafts and future posts included).
-# Production stays on GitHub Pages (deploy.yml); this never touches it.
+# Preview of the dev branch on Cloudflare Pages at https://dev.procamora.com
+# (drafts and future posts included). Production stays on GitHub Pages
+# (deploy.yml); this never touches it.
 #
 # Requires, in the GitHub environment "preview" (restricted to the dev branch):
 #   secret   CLOUDFLARE_API_TOKEN   token with only "Account > Cloudflare Pages > Edit"
 #   variable CLOUDFLARE_ACCOUNT_ID
-#   variable CF_PAGES_PROJECT       Pages project (created with Terraform in home_iac)
+#   variable CF_PAGES_PROJECT       procamora-web-dev (home_iac terraform/cloudflare/35_pages_web_preview.tf)
 # The preview is public but not indexed (X-Robots-Tag: noindex).
 name: Preview (dev)
 
@@ -34,7 +35,7 @@ jobs:
       contents: read
     environment:
       name: preview
-      url: ${{ steps.deploy.outputs.deployment-alias-url }}
+      url: https://dev.procamora.com/
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -44,7 +45,7 @@ jobs:
       - name: Build
         uses: ./.github/actions/hugo-build
         with:
-          base-url: https://dev.${{ vars.CF_PAGES_PROJECT }}.pages.dev/
+          base-url: https://dev.procamora.com/
           args: --buildDrafts --buildFuture
 
       - name: Keep the preview out of search engines
