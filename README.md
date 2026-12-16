@@ -56,10 +56,29 @@ Fuera del módulo, para que actualizar Stack no las pise (revisarlas al subir de
 - `layouts/_partials/article/components/actions.html`: "Editar en GitHub" y "Descargar PDF".
 - `layouts/404.html`: gif propio.
 - `assets/scss/custom.scss`: estilos de los botones y de impresión.
+- `layouts/_partials/sidebar/left.html`: copia de la de Stack v4.0.4; cada parte del título
+  separada por ` · ` va en su línea.
+- `layouts/_partials/head/custom.html`: hreflang, Cloudflare Web Analytics, JSON-LD, imagen
+  por defecto al compartir (`static/img/og-default.<idioma>.png`) y la CSP.
 
 **PDF**: el botón usa el "Guardar como PDF" del navegador con estilos de impresión; no se
 genera ni se guarda nada. Los PDF antiguos de `static/pdf/` y el script `generate_pdf/` quedan
 solo para no romper enlaces externos que apunten a ellos.
+
+## Cabeceras de seguridad
+
+Producción sigue en GitHub Pages, que no permite cabeceras propias. No se pasa a Cloudflare
+porque los días de partido las operadoras bloquean rangos de IP de Cloudflare en España y la
+web dejaría de verse. Por eso:
+
+- **Producción**: CSP y `referrer` como `<meta>` (`head/custom.html`). Con 'unsafe-inline' en
+  scripts (el tema los usa en línea), pero ningún script, marco o conexión puede venir de un
+  dominio que no esté en la lista. Al añadir un servicio externo, añadirlo ahí.
+- **Concesión**: sin HSTS, `frame-ancestors`/`X-Frame-Options` ni `X-Content-Type-Options`
+  (solo existen como cabecera). Riesgo bajo: web estática, sin login ni formularios, y GitHub
+  ya redirige a HTTPS.
+- **Vista previa** (`dev.procamora.com`, Cloudflare Pages): además, todas las cabeceras en
+  `_headers`, que escribe `preview.yml`.
 
 ## Configuración en Cloudflare y GitHub (Terraform, repo `home_iac`)
 

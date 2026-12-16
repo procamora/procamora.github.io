@@ -117,7 +117,9 @@ params:
 
 
   article:
-    math: true
+    # No post uses formulas: KaTeX loaded third-party JS on every article.
+    # Enable it per post with `math: true` in the front matter.
+    math: false
     toc: true
     readingTime: true
     license:
