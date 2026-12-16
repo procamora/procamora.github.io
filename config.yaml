@@ -15,7 +15,7 @@ module:
     - path: github.com/CaiJimmy/hugo-theme-stack/v4
 pagination:
   pagerSize: 10
-title: "#> fireroot"
+title: "#> fireroot · Pablo Rocamora"
 enableRobotsTXT: true
 
 outputs:
