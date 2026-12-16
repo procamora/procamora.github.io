@@ -18,7 +18,7 @@ Proceso para instalar el recovery de TWRP en Android debemos hacer lo siguiente:
 * Tener instalados los **drivers** del dispositivo. [Descarga][drivers]
 * Tener instalado **ADB Tools**.
 * Tener habilitada la **depuración USB**.
-    ![usbdebbug.jpg](/images/usbdebbug.jpg){:height="auto" width="100%"}
+    ![usbdebbug.jpg](/images/usbdebbug.jpg)
 * Recomendado: Tener liberado el **bootloader**.
 
 [drivers]: http://developer.android.com/intl/es/sdk/win-usb.html

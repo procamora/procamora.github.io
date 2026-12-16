@@ -1,21 +1,13 @@
-#!/usr/bin/env python
-from pyPdf import PdfFileReader, PdfFileWriter
+#!/usr/bin/env python3
+"""Concatena varios PDF en el orden indicado; el último argumento es el fichero de salida."""
 import sys
-#Fuente: http://stackoverflow.com/questions/3444645/merge-pdf-files
 
+from pypdf import PdfWriter
 
-# Creating a routine that appends files to the output file
-def append_pdf(input,output):
-    [output.addPage(input.getPage(page_num)) for page_num in range(input.numPages)]
-    
-    
-if len(sys.argv) == 3:
-	# Creating an object where pdf pages are appended to
-	output = PdfFileWriter()
+if len(sys.argv) < 4:
+    sys.exit(f"Uso: {sys.argv[0]} entrada1.pdf entrada2.pdf [...] salida.pdf")
 
-	# Appending two pdf-pages from two different files
-	for pdf in sys.argv[1:]:
-		append_pdf(PdfFileReader(file(pdf,"rb")),output)
-
-	# Writing all the collected pages to a file
-	output.write(open("salida.pdf","wb"))
+writer = PdfWriter()
+for pdf in sys.argv[1:-1]:
+    writer.append(pdf)  # copia también el índice (marcadores) de cada PDF
+writer.write(sys.argv[-1])

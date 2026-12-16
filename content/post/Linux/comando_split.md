@@ -2,7 +2,7 @@
 title: Comando Split
 description: El programa split es una utilidad de los sistemas operativos tipo Unix, usada para partir un archivo en uno o más de menor tamaño. De ahí su nombre, que en inglés significa partir.
 date: 2015-12-21
-lastmod: 2015-12-21
+lastmod: 2026-12-17
 slug: comando_split
 image: "/covers/linux.png"
 tags:
@@ -30,13 +30,13 @@ size is 1000 lines, and default PREFIX is `x'.  With no INPUT, or when INPUT
 is -, read standard input.
 
 Mandatory arguments to long options are mandatory for short options too.
-  -a, –suffix-length=N    utiliza sufijos de longitud N (por omisión 2)
-  -b, –bytes=TAMAÑO       escribe TAMAÑO bytes en cada fichero de salida
-  -C, –line-bytes=BYTES   escribe un máximo de BYTES bytes sin cortar líneas
-  -d, –numeric-suffixes   utiliza sufijos numéricos en vez de alfabéticos
+  -a, --suffix-length=N    utiliza sufijos de longitud N (por omisión 2)
+  -b, --bytes=TAMAÑO       escribe TAMAÑO bytes en cada fichero de salida
+  -C, --line-bytes=BYTES   escribe un máximo de BYTES bytes sin cortar líneas
+  -d, --numeric-suffixes   utiliza sufijos numéricos en vez de alfabéticos
   -e, --elide-empty-files do not generate empty output files with `-n'
       --filter=COMMAND    write to shell COMMAND; file name is $FILE
-  -l, –lines=NÚMERO       pone NÚMERO de líneas en cada fichero de salida
+  -l, --lines=NÚMERO       pone NÚMERO de líneas en cada fichero de salida
   -n, --number=CHUNKS     generate CHUNKS output files.  See below
   -u, --unbuffered        immediately copy input to output with `-n r/...'
       --verbose           print a diagnostic just before each
@@ -59,68 +59,73 @@ r/K/N   likewise but only output Kth of N to stdout
 
 
 
-#Dividir
+# Dividir
 
-#####Partir por tamaño de fichero de 20Mb
+##### Partir por tamaño de fichero de 20Mb
 `split dict.lst -b 20MB`
 
 Y el resultado:
 ```
--rw-rw-r-- 1 user user   20000 Mar 12 20:48 xaa
--rw-rw-r-- 1 user user   20000 Mar 12 20:48 xab
--rw-rw-r-- 1 user user   20000 Mar 12 20:48 xac
--rw-rw-r-- 1 user user   20000 Mar 12 20:48 xad
--rw-rw-r-- 1 user user   20000 Mar 12 20:48 xae
--rw-rw-r-- 1 user user   20000 Mar 12 20:48 xaf
+-rw-rw-r-- 1 user user   20000000 Mar 12 20:48 xaa
+-rw-rw-r-- 1 user user   20000000 Mar 12 20:48 xab
+-rw-rw-r-- 1 user user   20000000 Mar 12 20:48 xac
+-rw-rw-r-- 1 user user   20000000 Mar 12 20:48 xad
+-rw-rw-r-- 1 user user   20000000 Mar 12 20:48 xae
+-rw-rw-r-- 1 user user   20000000 Mar 12 20:48 xaf
 ```
 
 
-#####Partir por tamaño de fichero de 20Mb con nombre con letras
+##### Partir por tamaño de fichero de 20Mb con nombre con letras
 `split dict.lst -b 20MB dict_`
 
 Y el resultado:
 ```
--rw-rw-r-- 1 user user   20000 Mar 12 20:48 dict_aa
--rw-rw-r-- 1 user user   20000 Mar 12 20:48 dict_ab
--rw-rw-r-- 1 user user   20000 Mar 12 20:48 dict_ac
--rw-rw-r-- 1 user user   20000 Mar 12 20:48 dict_ad
--rw-rw-r-- 1 user user   20000 Mar 12 20:48 dict_ae
--rw-rw-r-- 1 user user   20000 Mar 12 20:48 dict_af
+-rw-rw-r-- 1 user user   20000000 Mar 12 20:48 dict_aa
+-rw-rw-r-- 1 user user   20000000 Mar 12 20:48 dict_ab
+-rw-rw-r-- 1 user user   20000000 Mar 12 20:48 dict_ac
+-rw-rw-r-- 1 user user   20000000 Mar 12 20:48 dict_ad
+-rw-rw-r-- 1 user user   20000000 Mar 12 20:48 dict_ae
+-rw-rw-r-- 1 user user   20000000 Mar 12 20:48 dict_af
 ```
 
 
-#####Partir por tamaño de fichero de 20Mb con nombre con números
+##### Partir por tamaño de fichero de 20Mb con nombre con números
 `split dict.lst -b 20MB -d dict`
 
 Y el resultado:
 ```
--rw-rw-r-- 1 user user   20000 Mar 12 20:48 dict00
--rw-rw-r-- 1 user user   20000 Mar 12 20:48 dict01
--rw-rw-r-- 1 user user   20000 Mar 12 20:48 dict02
--rw-rw-r-- 1 user user   20000 Mar 12 20:48 dict03
--rw-rw-r-- 1 user user   20000 Mar 12 20:48 dict04
--rw-rw-r-- 1 user user   20000 Mar 12 20:48 dict05
+-rw-rw-r-- 1 user user   20000000 Mar 12 20:48 dict00
+-rw-rw-r-- 1 user user   20000000 Mar 12 20:48 dict01
+-rw-rw-r-- 1 user user   20000000 Mar 12 20:48 dict02
+-rw-rw-r-- 1 user user   20000000 Mar 12 20:48 dict03
+-rw-rw-r-- 1 user user   20000000 Mar 12 20:48 dict04
+-rw-rw-r-- 1 user user   20000000 Mar 12 20:48 dict05
 ```
 
 
 
-#####Partir por cada 20000 lineas
+##### Partir cada 20000 líneas
 `split dict.lst -l 20000`
 
 Y el resultado:
 ```
--rw-rw-r-- 1 user user   2000 Mar 12 20:48 xaa
--rw-rw-r-- 1 user user   2000 Mar 12 20:48 xab
--rw-rw-r-- 1 user user   2000 Mar 12 20:48 xac
--rw-rw-r-- 1 user user   2000 Mar 12 20:48 xad
--rw-rw-r-- 1 user user   2000 Mar 12 20:48 xae
--rw-rw-r-- 1 user user   2000 Mar 12 20:48 xaf
+-rw-rw-r-- 1 user user   1234567 Mar 12 20:48 xaa
+-rw-rw-r-- 1 user user   1234567 Mar 12 20:48 xab
+-rw-rw-r-- 1 user user   1234567 Mar 12 20:48 xac
+-rw-rw-r-- 1 user user   1234567 Mar 12 20:48 xad
+-rw-rw-r-- 1 user user   1234567 Mar 12 20:48 xae
+-rw-rw-r-- 1 user user   1234567 Mar 12 20:48 xaf
 ```
 
 
 # Unir
-`cat dict* > dict.lst`
 
+`cat` concatena los trozos en orden alfabético, que es el orden en que se crearon:
 
+```bash
+cat xa* > dict_unido.lst
+```
 
-https://web.archive.org/web/20160613031039/http://hipertextual.com:80/archivo/2010/04/comando-linux-split
+> Cuidado con que el patrón no coincida también con el fichero de salida: `cat dict* > dict.lst` leería `dict.lst` mientras lo está escribiendo.
+
+Fuente: [hipertextual](https://web.archive.org/web/20160613031039/http://hipertextual.com:80/archivo/2010/04/comando-linux-split)

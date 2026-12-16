@@ -1,5 +1,28 @@
 {{- /* Custom (not part of Stack): hreflang and Cloudflare Web Analytics */ -}}
 
+{{- /* Security policy as <meta>: GitHub Pages cannot send headers, and production
+       stays there because Cloudflare IP ranges get blocked in Spain on match days.
+       A <meta> CSP ignores frame-ancestors and reporting, so there is no clickjacking
+       protection (low risk: no logins or forms). 'unsafe-inline' is needed by the
+       theme's inline scripts (colour scheme, consent, comments); the gain is that no
+       script, frame or connection can come from a host not listed here.
+       No upgrade-insecure-requests: GitHub Pages already forces HTTPS, and it breaks
+       `make serve` over plain http. */ -}}
+{{- $csp := slice
+    "default-src 'self'"
+    "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://giscus.app"
+    "style-src 'self' 'unsafe-inline' https://giscus.app"
+    "font-src 'self'"
+    "img-src 'self' data: https:"
+    "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com"
+    "frame-src https://giscus.app"
+    "object-src 'none'"
+    "base-uri 'self'"
+    "form-action 'self'"
+}}
+<meta http-equiv="Content-Security-Policy" content="{{ delimit $csp "; " }}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
 {{- /* hreflang: tell search engines which language version to serve */ -}}
 {{- if .IsTranslated }}
     {{- range .AllTranslations }}
@@ -12,4 +35,38 @@
        variable (Terraform) and only the production build (deploy.yml) sets it. */ -}}
 {{- with site.Params.cloudflareAnalytics.token }}
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ . }}"}'></script>
+{{- end }}
+
+{{- /* Structured data (schema.org) so search engines know the author, dates and
+       language. jsonify escapes <, > and & so no value can break out of the tag. */ -}}
+{{- $author := dict "@type" "Person" "name" site.Params.author.name "sameAs" site.Params.author.sameAs "url" site.Home.Permalink -}}
+{{- if and .IsPage (eq .Section "post") }}
+    {{- $ld := dict
+        "@context" "https://schema.org"
+        "@type" "BlogPosting"
+        "headline" .Title
+        "description" .Description
+        "url" .Permalink
+        "mainEntityOfPage" .Permalink
+        "inLanguage" .Language.Lang
+        "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+        "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+        "author" $author
+        "keywords" (delimit (.Params.tags | default slice) ", ")
+    -}}
+    {{- with .Params.image }}{{ $ld = merge $ld (dict "image" (absURL .)) }}{{ end }}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{- else if .IsHome }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "WebSite" "name" site.Title "url" .Permalink "inLanguage" .Language.Lang "description" site.Params.sidebar.subtitle "author" $author | jsonify | safeJS }}</script>
+{{- end }}
+
+{{- /* Default sharing image. Stack v4 ignores params.defaultImage, so pages without
+       their own image (home, lists, pages) would be shared with no preview. */ -}}
+{{- if not .Params.image }}
+    {{- $og := printf "img/og-default.%s.png" .Language.Lang | absURL }}
+<meta property="og:image" content="{{ $og }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ $og }}">
 {{- end }}

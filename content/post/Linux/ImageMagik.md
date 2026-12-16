@@ -1,56 +1,68 @@
 ---
-title: Modificar imágenes con ImageMagik
-description: 
+title: Modificar imágenes con ImageMagick
+description: Convertir, redimensionar y reducir imágenes en lote desde la terminal con ImageMagick.
 date: 2015-11-11
-lastmod: 2015-11-11
+lastmod: 2026-12-17
 slug: ImageMagik
 image: "/covers/linux.png"
 tags:
-  - imagemagik
+  - imagemagick
   - console
-  - iamge
+  - image
 categories:
   - Linux
 ---
 
 
-El comando convert nos permite realizar distintos tipos de conversiones en una imagen. La opción -resize sirve cambiar el tamaño. Veamos unos ejemplo sencillos:
+El comando `convert` de ImageMagick nos permite realizar distintos tipos de conversiones en una imagen. La opción `-resize` sirve para cambiar el tamaño. Veamos unos ejemplos sencillos:
 
-`sudo convert elefante.jpg elefante.png`
-`sudo convert elefante.jpg -resize 640×480 elefantemini.jpg`
-`sudo convert elefante.jpg -resize 640×480 elefante.png`
+```bash
+convert elefante.jpg elefante.png
+convert elefante.jpg -resize 640x480 elefantemini.jpg
+convert elefante.jpg -resize 640x480 elefante.png
+```
 
 En el primer ejemplo hemos cambiado de formato, en el segundo de tamaño y en el tercero de formato y tamaño a la vez.
 
+> En ImageMagick 7 el comando principal es `magick` (`magick elefante.jpg elefante.png`); `convert` sigue funcionando, pero está obsoleto. No hace falta `sudo`: basta con tener permiso de escritura en la carpeta.
 
-##Reducir imágenes
 
-######Tenemos varias imágenes. Podemos escribir uno a uno los nombres de cada imagen, pero si son muchas resultaría demasiado lento. Lo mejor es meterlas todas en una misma carpeta. Luego abrimos una terminal, dentro de la carpeta, y escribimos:
+## Reducir imágenes
 
-`sudo convert "*.jpg" -resize 150×150 imagen%02d.png`
+Si tenemos muchas imágenes, en vez de escribir uno a uno sus nombres, lo mejor es meterlas todas en una misma carpeta, abrir una terminal dentro de ella y escribir:
 
->Con "*.jpg" le estamos diciendo al programa que tome como entrada a todos los archivos que terminen en .jpg que hay en ese directorio; con imagen%02d.png estamos diciendo que los archivos de salida serán en formato png y su nombre estará formado por la palabra imagen seguida de un número formado por dos dígitos (imagen00, imagen01, imagen02, imagen03,…); si tenemos más de 100 y necesitamos usar 3 dígitos escribiremos %03d, en lugar de %02d.
+```bash
+convert "*.jpg" -resize 150x150 imagen%02d.png
+```
 
-Aunque le hayamos dicho que las reduzca todas a una tamaño de 150×150 pixeles, convert respetara siempre las proporciones de la imagen original (asignando los 150 pixeles a uno solo de los lados). Si queremos que la anchura sea siempre la misma, y sea la altura lo que varíe, escribiremos solo el primero de los valores (-resize 150). Si, por el contrario, queremos que sea la altura lo que permanezca constante, escribiremos el segundo valor precedido del signo x  (-resize x150). Y si lo que queremos es que se ajuste al ancho y alto que hemos determinado, ignorando las proporciones de la imagen original, añadiremos \! (barra invertida exclamación); ejemplo:  -resize 150×150\!, cuando las proporciones no coincidan la imagen se deformará para ajustarse al tamaño asignado.
+> Con `"*.jpg"` le estamos diciendo al programa que tome como entrada todos los archivos que terminen en .jpg de ese directorio; con `imagen%02d.png`, que los archivos de salida serán png y su nombre estará formado por la palabra imagen seguida de un número de dos dígitos (imagen00, imagen01, imagen02…). Si tenemos más de 100, usaremos 3 dígitos: `%03d` en lugar de `%02d`.
 
-######Si tenemos muchas imágenes puede ser más rápido si escribimos:
+Aunque le hayamos dicho que las reduzca todas a 150x150 píxeles, convert respeta siempre las proporciones de la imagen original (los 150 píxeles se aplican al lado mayor). Si queremos que la anchura sea siempre la misma y varíe la altura, escribimos solo el primer valor (`-resize 150`). Si queremos que la altura sea constante, escribimos el segundo valor precedido de x (`-resize x150`). Y si queremos que se ajuste exactamente al ancho y alto indicados, ignorando las proporciones, añadimos `!` (`-resize '150x150!'`, entre comillas para que el shell no lo interprete); si las proporciones no coinciden, la imagen se deformará.
 
-`sudo convert "*.jpg"[150x150] imagen%02d.png`
+Con muchas imágenes puede ser más rápido escribir:
 
-Esto hará que, en lugar de leer primero todas las imágenes y luego reducirlas, las vaya reduciendo según las va leyendo; con esto el ordenador irá más rápido y consumirá menos recursos.
+```bash
+convert "*.jpg[150x150]" imagen%02d.png
+```
 
-Podemos, también, reducir las imágenes en un tanto por ciento, por ejemplo escribiendo -resize 50% las reduciremos a la mitad.
+Así, en lugar de leer primero todas las imágenes y luego reducirlas, las va reduciendo según las lee, con lo que va más rápido y consume menos memoria.
 
-Ahora vamos a ver otras opciones para reducir imágenes:
+También podemos reducir las imágenes en porcentaje: con `-resize 50%` las reducimos a la mitad.
 
-thumbnail
+Veamos otras opciones para reducir imágenes.
 
-######Esta opción esta pensada para reducir el tamaño de imágenes muy muy grandes. Combina tres opciones: -strip elimina la información adicional que suele acompañar a las fotos de las cámaras digitales y a las imágenes tratadas con algunos programas de retoque fotográfico; -sample reduce varias veces la imagen; y -resize da el tamaño final. Por ejemplo:
+### thumbnail
 
-`sudo convert "*.jpg" -thumbnail 150×150 imagen%02d.png
+Pensada para reducir imágenes muy grandes. Combina tres opciones: `-strip` elimina la información adicional que suelen llevar las fotos de las cámaras digitales y las imágenes tratadas con programas de retoque (metadatos EXIF, incluida a veces la ubicación GPS); `-sample` reduce la imagen varias veces; y `-resize` da el tamaño final. Por ejemplo:
 
-scale
+```bash
+convert "*.jpg" -thumbnail 150x150 imagen%02d.png
+```
 
-######Es una versión simplificada de resize. Es más rápido y ligero, pero la imagen resultante puede perder algo de calidad.
+### scale
 
-`convert "*.jpg" -scale 150×150 imagen%02d.png`
+Es una versión simplificada de resize. Es más rápida y ligera, pero la imagen resultante puede perder algo de calidad.
+
+```bash
+convert "*.jpg" -scale 150x150 imagen%02d.png
+```

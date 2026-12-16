@@ -1,8 +1,8 @@
 ---
-title: "Let's Encrypt Dns Wildcard"
-description: En este post hablaremos de como generar un certificado SSL usando Let's Encrypt con un Wildcard a un dominio y usando como reto DNS.
+title: "Let's Encrypt DNS Wildcard"
+description: Cómo generar con Let's Encrypt un certificado TLS wildcard para un dominio usando el reto DNS.
 date: 2023-03-27T08:57:32+02:00
-lastmod: 2023-03-27T08:57:32+02:00
+lastmod: 2026-12-16T10:00:00+01:00
 slug: "letsencrypt_dns_wildcard"
 image: "/covers/security.png"
 hidden: false
@@ -18,13 +18,13 @@ categories:
 ---
 
 
-En este post hablaremos de como generar un certificado SSL usando Let's Encrypt con un Wildcard a un dominio y usando como reto DNS.
+En este post veremos cómo generar con Let's Encrypt un certificado TLS wildcard para un dominio usando el reto DNS.
 
 
 Usaremos este tipo de configuración por dos motivos:
 
-- Reto DNS: Debido a que en nuestro router no tenemos capacidad de abrir los puertos WEB necesarios por certbot (80 y 443).
-- Wildcard: Debido a que tenemos control total en el dominio, lo que nos permitirá tener todos nuestros servicios con el mismo certificado y añadir la entrada TXT que requiere esta configuración.
+- Reto DNS: en nuestro router no podemos abrir los puertos que necesita certbot para el reto HTTP (80 y 443).
+- Wildcard: un único certificado `*.procamora.com` sirve para todos nuestros servicios, sin emitir uno por cada nombre. Let's Encrypt solo emite certificados wildcard con el reto DNS, así que necesitamos poder crear registros TXT en el dominio.
 
 
 
@@ -32,7 +32,7 @@ Usaremos este tipo de configuración por dos motivos:
 
 - Fedora: `sudo dnf install certbot`
 
-- MacOs: `brew install certbot`
+- macOS: `brew install certbot`
 
 Podemos encontrar el resto de documentación sobre instalación y uso en la [documentación oficial][certbot_eff].
 
@@ -53,7 +53,7 @@ El comando a ejecutar sería el siguiente:
 
 
 ```bash
-sudo certbot certonly --manual --preferred-challenges=dns --email tu_correo_electronico --server https://acme-v02.api.letsencrypt.org/directory --agree-tos -d *.procamora.com
+sudo certbot certonly --manual --preferred-challenges=dns --email tu_correo_electronico --server https://acme-v02.api.letsencrypt.org/directory --agree-tos -d '*.procamora.com'
 ```
 
 En el caso de que se quiera ejecutar sin ser root, se deben pasar estos parámetros:
@@ -63,8 +63,7 @@ En el caso de que se quiera ejecutar sin ser root, se deben pasar estos parámet
 ```
 
 
-> En mi caso, al usar zsh el dominio debe de ir entrecomillado o fallará con el error:
- zsh: no matches found: *.procamora.com
+> El dominio va entre comillas: sin ellas, zsh intenta expandir el `*` como un patrón de ficheros y falla con el error `zsh: no matches found: *.procamora.com`.
 
 Este comando es interactivo y nos hará una serie de preguntas, una de ellas es que creemos un registro TXT en nuestro dominio, para verificar que somos los dueños de este. Esto lo realizamos con el servicio con el que tengamos comprado el dominio.
 
@@ -101,7 +100,7 @@ This certificate expires on 2023-06-25.
 These files will be updated when the certificate renews.
 ```
 
-Y nos proporciona la información de como renovar el certificado dentro de 3 meses cuando caduque.
+Certbot también nos avisa de que este certificado **no se renovará solo**:
 
 ```
 NEXT STEPS:
@@ -109,19 +108,20 @@ NEXT STEPS:
 ```
 
 
+## Renovación
 
-## Cron
+Con `--manual`, `certbot renew` no puede renovar el certificado: no sabe crear el registro TXT. Hay dos opciones:
 
-Mi recomendación es actualizar el certificado con el siguiente comando dentro de un cron:
+- **Renovarlo a mano**: repetir el mismo comando antes de que caduque (90 días) y volver a crear el registro TXT.
+- **Automatizarlo**: que certbot cree el registro TXT por la API de nuestro proveedor de DNS. Se hace con un plugin de DNS si existe para nuestro proveedor (por ejemplo, `certbot-dns-cloudflare` o `certbot-dns-route53`) o con un script propio en `--manual-auth-hook` (y `--manual-cleanup-hook` para borrarlo después). Certbot guarda el plugin o los hooks en la configuración de renovación, así que basta con emitir el certificado una vez de esta forma.
+
+Con la renovación automatizada, ya podemos programar `certbot renew` en un cron:
 
 ```bash
-echo "0 12 */15 * *   root    cd ~/letsencrypt/ && certbot renew" | sudo tee -a /etc/cron.d/letsencrypt
+echo "0 12 */15 * *   root    certbot renew -q" | sudo tee -a /etc/cron.d/letsencrypt
 ```
 
-> Aunque el certificado caduca en 90 días, yo intento renovarlo cada 15 dias para evitar que me pueda caducar antes de que lo haya renovado, obligandome a volver a generarlo. El cron es cada 15 días debido a que este servidor no siempre está encendido.
-
-
-La documentación oficial recomienda ejecutar el siguiente comando para la renovación automática:
+> `certbot renew` solo renueva los certificados a los que les quedan menos de 30 días, así que se puede lanzar a menudo sin problema. Yo lo ejecuto cada 15 días porque este servidor no siempre está encendido; si el tuyo lo está, mejor dos veces al día, como recomienda la documentación oficial:
 
 ```bash
 echo "0 0,12 * * * root $(command -v python3) -c 'import random; import time; time.sleep(random.random() * 3600)' && sudo $(command -v certbot) renew -q" | sudo tee -a /etc/crontab > /dev/null

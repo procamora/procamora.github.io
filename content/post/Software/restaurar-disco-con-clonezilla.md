@@ -2,7 +2,7 @@
 title: Restaurar disco con Clonezilla
 description: En este ejemplo queremos restaurar la imagen del disco  **sda**  que esta guardada en el disco **sdb**
 date: 2018-02-16
-lastmod: 2018-02-16
+lastmod: 2026-12-17
 slug: restaurar-disco-con-clonezilla
 image: "/covers/software.png"
 tags:
@@ -24,7 +24,9 @@ categories:
 
 
 
-En este ejemplo queremos restaurar la imagen del disco  **sda**  que esta guardada en el disco **sdb**.
+En este ejemplo queremos restaurar la imagen del disco **sda** que está guardada en el disco **sdb**.
+
+> **Cuidado:** restaurar sobrescribe por completo el disco de destino (**sda**). Comprueba bien qué disco eliges antes de confirmar.
 
 
 # Configuración Inicial {#header0}
@@ -115,7 +117,7 @@ Nos saldrá la lista de imágenes disponibles para restaurar en el directorio qu
 
 
 
-Seleccionamos cual es el disco que queremos restaurar, aquí nunca saldrá el disco que hemos montado anteriormente para guardar la copia, en este caso el disco que queremos restaurar es **sda**.
+Seleccionamos cual es el disco que queremos restaurar, aquí nunca saldrá el disco que hemos montado anteriormente, donde está la copia, en este caso el disco que queremos restaurar es **sda**.
 
 ![1][Restaurar12]
 
@@ -164,7 +166,7 @@ Nos muestra lo que se va a hacer y nos pide confirmación 2 veces.
 
 
 
-Empieza el proceso de clonado de cada partición de **sda** en una carpeta de **sdb**.
+Empieza la restauración de la imagen guardada en **sdb** sobre cada partición de **sda**.
 
 ![1][Restaurar18]
 

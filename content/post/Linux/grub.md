@@ -1,8 +1,8 @@
-﻿---
-title: Modificar el grub
-description: 
+---
+title: Modificar y recuperar el grub
+description: Cambiar la imagen de fondo de GRUB y recuperar el arranque desde un USB live cuando otro sistema lo ha sobrescrito.
 date: 2015-11-13
-lastmod: 2015-11-13
+lastmod: 2026-12-17
 slug: grub
 image: "/covers/linux.png"
 tags:
@@ -11,69 +11,75 @@ categories:
   - Linux
 ---
 
-###### instalar paquete de imágenes
-`sudo aptitude install grub2-splashimages`
+> Este artículo es de 2015 (Ubuntu 9.10 y GRUB en el MBR) y lo he actualizado en 2026. Los comandos son de Debian/Ubuntu; en Fedora el equivalente de `update-grub` es `sudo grub2-mkconfig -o /boot/grub2/grub.cfg`.
 
 
-###### carpeta de imágenes del grub
-`/usr/share/images/grub/`
+## Cambiar la imagen de fondo
+
+La configuración de GRUB se edita en `/etc/default/grub`, no en `/boot/grub/grub.cfg`, que se regenera. Para poner una imagen de fondo:
+
+```bash
+GRUB_BACKGROUND="/usr/share/images/grub/fondo.png"
+```
+
+Conviene que la imagen tenga la misma resolución que la pantalla de GRUB (`GRUB_GFXMODE`, por ejemplo `1024x768`).
+
+Después regeneramos la configuración:
+
+```bash
+sudo update-grub
+```
+
+`update-grub` es un atajo de `sudo grub-mkconfig -o /boot/grub/grub.cfg`.
 
 
-###### archivo configuración grub
-`sudo gedit /etc/grub.d/05_debian_theme`
+## Recuperar el arranque de GRUB
 
+El caso típico: instalamos Windows u otro sistema después de Linux y ya no aparece el menú de GRUB. Se arregla desde una distribución en modo live (un USB de Ubuntu, por ejemplo) reinstalando GRUB en el sistema instalado.
 
-###### actualizar grub
-`update-grub2`
+Arrancamos el USB live y abrimos una terminal. Vemos las particiones de los discos:
 
-###### en caso de no ser suficiente
-`sudo grub-mkconfig -o /boot/grub/grub.cfg`
+```bash
+lsblk -f
+```
 
+Localizamos la partición raíz de nuestro Linux (en el ejemplo, `/dev/sda2`) y la montamos en `/mnt`:
 
-las imágenes del grub deben estar a 640x480
+```bash
+sudo mount /dev/sda2 /mnt
+```
 
+Si el equipo arranca en modo **UEFI**, montamos también la partición EFI (una partición FAT32 pequeña, normalmente la primera; aquí `/dev/sda1`):
 
-## RECUPERAR EL ARRANQUE GRUB
-**Método 1**
-Consiste en usar una distribución en modo LiveCD para instalar nuevamente el GRUB. Usaremos el LiveCD de Ubuntu 9.10 o superior (debe ser la versión Live o Desktop), aunque puede ser cualquier otra distribución que use GRUB2 como gestor de arranque y no LILO ni Grub 1.
+```bash
+sudo mount /dev/sda1 /mnt/boot/efi
+```
 
+Montamos los sistemas de ficheros que necesita GRUB y entramos con chroot en nuestro sistema:
 
-###### Lo primero que debemos hacer es arrancar el live-cd y abrir una terminal. Después escribimos los siguiente para ver las particiones de los distintos discos duros:
-`sudo fdisk -l`
+```bash
+for d in dev proc sys run; do sudo mount --rbind /$d /mnt/$d; done
+sudo chroot /mnt
+```
 
+Reinstalamos GRUB. Con **UEFI**:
 
-###### Después vemos cual es la partición donde tenemos Ubuntu y la montamos en /mnt (en la mayoría de los casos esta partición será sda1, el ejemplo lo haré con esa partición pero mira cual es tu partición con el comando fdisk):
-`sudo mount /dev/sda8 /mnt`
+```bash
+grub-install --target=x86_64-efi --efi-directory=/boot/efi
+```
 
+Con **BIOS** (MBR), indicando el disco, no la partición (`/dev/sda`, no `/dev/sda1`):
 
-###### Ahora, monta el resto de los dispositivos:
+```bash
+grub-install --recheck /dev/sda
+```
 
-`sudo mount --bind /dev /mnt/dev`
+Y regeneramos el menú, que detecta también los demás sistemas instalados:
 
-`sudo mount --bind /dev/pts  /mnt/dev/pts`
+```bash
+update-grub
+```
 
-`sudo mount --bind /proc /mnt/proc`
+> Si no detecta Windows, desde GRUB 2.06 hay que activar `os-prober` añadiendo `GRUB_DISABLE_OS_PROBER=false` a `/etc/default/grub` y volver a ejecutar `update-grub`.
 
-`sudo mount --bind /sys  /mnt/sys`
-
-
-###### Y ejecuta el comando chroot de forma que accedemos como root al sistema de archivos de nuestro antiguo Ubuntu:
-`sudo chroot /mnt`
-
-###### Por último cargamos el Grub en el MBR ejecutando el siguiente comando:
-`# grub-install --recheck /dev/sda`
-
-(sda lo debemos substituir por el disco duro que utilizamos para arrancar los sistemas operativos, casi siempre es sda. Ojo!! no poner el número de partición, solo sda).
-
-###### Reiniciamos y cuando vuelva a arrancar Ubuntu (no el del LiveCD), podemos ajustar en el menú del GRUB manualmente para que aparezca en el menú de arranque el nuevo sistema operativo que nos borró el MBR, o dejar que lo haga el automáticamente con el siguiente comando:
-`sudo update-grub2`
-
-###### Si el comando no te funciona, quizás necesites instalar el paquete grub2:
-`sudo apt-get install grub2`
-
-
-
-
-
-
-`
+Salimos del chroot (`exit`) y reiniciamos.

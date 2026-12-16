@@ -2,7 +2,7 @@
 title: Arduino burn bootloader
 description: En ocasiones es necesario instalar un bootloader o actualizarlo en una placa Arduino, para realizar esto podemos usar un programador externo o usar otra placa Arduino como programador.
 date: 2019-10-08
-lastmod: 2019-10-08
+lastmod: 2026-12-17
 slug: arduino-bootloader
 image: "/covers/software.png"
 tags:
@@ -49,7 +49,7 @@ Para preparar la Arduino master como programador, lo único que será necesario 
 
 1. Seleccionamos el programador por defecto:
 
-		Tools > Programmer > "AVRISP mkll"
+		Tools > Programmer > "AVRISP mkII"
 
 
 
@@ -68,22 +68,21 @@ Una vez cargado el Sketch ya podemos proceder a interconectar las Arduinos como 
 Las conexiones se realizan con el protocolo SPI, en la Arduino Uno y Arduino Pro Mini están en los pines 10 al 13, podemos ver las conexión de los pines en la siguiente tabla:
 
 
-[jtable caption="This is caption" th="0"]
-Master (Arduino Uno),Slave (Arduino Pro mini)
-Pin 13 (SCK),Pin 13 (SCK)
-Pin 12 (MISO),Pin 12 (MISO)
-Pin 11 (MOSI),Pin 11 (MOSI)
-Pin 10 (SS),Reset
-5V,5V
-GND,GND
-[/jtable]
+Master (Arduino Uno) | Slave (Arduino Pro Mini)
+-----|-----
+Pin 13 (SCK) | Pin 13 (SCK)
+Pin 12 (MISO) | Pin 12 (MISO)
+Pin 11 (MOSI) | Pin 11 (MOSI)
+Pin 10 (SS) | Reset
+5V | 5V
+GND | GND
 
 
 
 Podemos ver la imagen de las conexiones realizadas a continuación:
 
 
-![Conexiones](/images/2019/burn_bootloader.svg){:height="auto" width="100%"}
+![Conexiones](/images/2019/burn_bootloader.svg)
 
 
 
@@ -95,6 +94,8 @@ Una vez que están realizadas todas las conexiones solo queda quemar el bootload
 1. Seleccionar el tipo de placa del tipo que es el slave:
 
 		Tools > Board > Arduino Pro or Arduino Pro Mini
+
+    Y en `Tools > Processor`, la variante de nuestra placa (5 V/16 MHz o 3,3 V/8 MHz): el bootloader y la configuración (fuses) dependen de ella.
 
 
 
@@ -125,12 +126,10 @@ Veremos como parpadean las luces de la Arduino master durante unos segundos y de
 En el caso de querer quemar el bootloader en una placa microcontroladora ATmega328P, podremos hacerlo siguiendo el siguiente esquema:
 
 
-![Conexiones](/images/2019/BurnBootloaderEsquematic.svg){:height="auto" width="100%"}
+![Conexiones](/images/2019/BurnBootloaderEsquematic.svg)
 
-![Conexiones](/images/2019/BurnBootloaderPCB.png){:height="auto" width="100%"}
+![Conexiones](/images/2019/BurnBootloaderPCB.png)
 
-
-Podemos descargar el esquemático y el PCB de EasyEDA desde aquí: [Esquemático][BurnBootloaderArduino], [PCB][BurnBootloaderArduinoPCB]
 
 
 
@@ -147,7 +146,3 @@ Podemos descargar el esquemático y el PCB de EasyEDA desde aquí: [Esquemático
 Fuentes: [0][0]
 
 [0]: https://www.luisllamas.es/usar-arduino-para-reprogramar-el-bootloader/
-
-
-[BurnBootloaderArduino]: /downloads/easyeda/BurnBootloaderArduino.json
-[BurnBootloaderArduinoPCB]: /downloads/easyeda/BurnBootloaderArduinoPCB.json

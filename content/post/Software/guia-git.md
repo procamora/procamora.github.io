@@ -1,8 +1,8 @@
 ﻿---
-title: Guia git
+title: Guía git
 description: Git es un software de control de versiones diseñado por Linus Torvalds, pensando en la eficiencia y la confiabilidad del mantenimiento de versiones de aplicaciones cuando éstas tienen un gran número de archivos de código fuente.
 date: 2016-02-19
-lastmod: 2016-02-19
+lastmod: 2026-12-17
 slug: guia-git
 image: "/covers/software.png"
 tags:
@@ -12,7 +12,7 @@ tags:
   - consola
   - programacion
   - ramas
-  - reopsitorio
+  - repositorio
   - submodulo
 categories:
   - Software
@@ -21,6 +21,8 @@ categories:
 # Introducción:
 
 Git es un software de control de versiones diseñado por Linus Torvalds, pensando en la eficiencia y la confiabilidad del mantenimiento de versiones de aplicaciones cuando éstas tienen un gran número de archivos de código fuente.
+
+> **Nota (2026):** este artículo es de 2016. Desde entonces hay dos cambios que conviene conocer: desde git 2.28 la rama inicial se puede llamar `main` (`git config --global init.defaultBranch main`), que es el nombre por defecto en GitHub, aunque aquí sigo usando `master` como en el original; y desde git 2.23 existen `git switch` (cambiar o crear ramas) y `git restore` (descartar cambios), más claros que `git checkout`, que hacía las dos cosas.
 
 ## Existen una serie de buenas practicas que son:
 
@@ -45,8 +47,8 @@ Las ordenes básicas que tiene son:
 - [Manejo de ramas](#header1):
     - [Ramas locales](#mark4)
     - [Ramas remotas](#mark5)
-- [Manejo de submodulos](#header2):
-- [Duplicar un repositorio](#header3):
+- [Manejo de submódulos](#header2):
+- [Otras opciones](#header3):
 
 
 
@@ -85,7 +87,7 @@ $ git add .
 Para consolidar el archivo previamente creado y puesto en escenario debemos utilizar el siguiente comando:
 
 ```bash
-$ git commit –m 'versión inicial del proyecto'
+$ git commit -m 'versión inicial del proyecto'
 ```
 
 > La bandera -m indica que se debe consolidar el archivo con un mensaje informativo.
@@ -157,7 +159,7 @@ git diff fichero
 Si quieres ver los cambios que has preparado y que irán en tu próxima confirmación, puedes usar:
 
 ```bash
-git diff –-cached.
+git diff --cached
 ```
 
 
@@ -252,7 +254,7 @@ $ git commit --amend --no-edit # Dejamos el mismo mensaje
 $ git commit --amend -m "Nuevo mensaje para el cambio"
 ```
 
-> Es sumamente importante que si los cambios fueron consolidados y enviados al servidor remoto NO se utilice este comando; ya que se modifica el número de serial único de los cambios hechos y vamos a tener un conflicto difícil de resolver.
+> Es sumamente importante que si los cambios ya se enviaron al servidor remoto NO se utilice este comando, ya que cambia el hash del commit y vamos a tener un conflicto difícil de resolver.
 
 
 
@@ -339,7 +341,7 @@ no changes added to commit (use "git add" and/or "git commit -a")
 
 ## Deshaciendo la modificación de un archivo
 
-Si queremos desechar todos los cambios que hemos hecho a un fichero desde el ultimo commit tendremos la opcion `git checkout fichero`
+Si queremos desechar todos los cambios que hemos hecho a un fichero desde el ultimo commit tendremos la opción `git checkout fichero` (o, desde git 2.23, `git restore fichero`)
 
 
 ```bash
@@ -384,7 +386,7 @@ origin  git@github.com:procamora/Wiki-Personal.git (push)
 Para añadir un nuevo repositorio Git remoto, asignándole un nombre con el que referenciarlo fácilmente, ejecuta `git remote add [nombre] [url]`:
 
 ```bash
-git remote add wiki git://github.com/procamora/Wiki-Personal.git
+git remote add wiki https://github.com/procamora/Wiki-Personal.git
 ```
 
 
@@ -499,9 +501,18 @@ Date:   Sun Feb 8 19:02:46 2009 -0800
 
 ## Ignorando ficheros
 
+Los ficheros que git no debe seguir (binarios compilados, dependencias, ficheros con secretos…) se listan en un fichero `.gitignore` en la raíz del repositorio, un patrón por línea:
+
+```
+*.log
+build/
+.env
+```
+
+Si el fichero ya estaba bajo seguimiento, añadirlo a `.gitignore` no basta: hay que dejar de seguirlo con `git rm --cached fichero`.
 
 
-#####################################################################################
+## Otros comandos útiles
 
 Actualiza tu repositorio remoto en caso que algún otro desarrollador haya eliminado alguna rama remota.
 
@@ -510,7 +521,7 @@ $ git remote prune origin
 ```
 
 
-Elimina los cambios realizados que aún no se hayan hecho commit.
+Elimina los cambios realizados que aún no se hayan hecho commit (no se pueden recuperar).
 
 ```
 $ git reset --hard HEAD
@@ -557,7 +568,7 @@ Switched to a new branch 'sbrk'
 
 El comando `git branch` se usa para el manejo de ramas, tiene múltiples parámetros pero los mas usados por mi son:
 
-Para ver en que rama nos encontramos en este momento habría que usar el comando `git branch`, como resultado obtendremos todas las ramas locales y con un asterisco (*) y en verde la rama en la que nos encontramos actualmente.
+Para ver en que rama nos encontramos en este momento habría que usar el comando `git branch`, como resultado obtendremos todas las ramas locales, con un asterisco (*) y en verde la rama en la que nos encontramos actualmente.
 
 ```bash
 $ git branch
@@ -583,12 +594,13 @@ $ git branch -a
   remotes/origin/master
 
 ```
-REPASAR git branch -r
+
+Con `git branch -r` se listan solo las ramas remotas.
 
 
 ### Cambiar entre ramas
 
-Para cambiar de una rama a otra usaremos el comando `git checkout nombre_rama`
+Para cambiar de una rama a otra usaremos el comando `git checkout nombre_rama` (o `git switch nombre_rama`)
 
 ```bash
 $ git checkout master
@@ -637,7 +649,7 @@ Deleted branch sbrk (was bc8fc31).
 
 ### Resolver conflictos
 
-Cuando unimos dos ramas (merge) en ocasiones produciremos conflictos entre ficheros por tener el mismo fichero modificado en ramas diferentes. Cuando ocurre eso git nos abrirá con el editor que tengamos configurado por defecto el fichero que tenga el conflicto, tendremos que buscar las lineas que nos introduce git para indicarnos donde esta el problema que son: `<<<<`, `>>>>>` y `======` eliminarlas y después procederemos a arreglar el código o texto adecuadamente, después ya podremos hacer el commit y el push.
+Cuando unimos dos ramas (merge) en ocasiones produciremos conflictos entre ficheros por tener las mismas líneas modificadas en ramas diferentes. Cuando ocurre, git deja la unión a medias y marca en cada fichero con conflicto dónde está el problema, con las líneas `<<<<<<<`, `=======` y `>>>>>>>`. Abrimos el fichero, dejamos el código o texto como debe quedar, eliminamos esas marcas y, después, hacemos `git add fichero`, `git commit` y el push.
 
 ```bash
 $ git checkout master
@@ -682,18 +694,19 @@ To git@github.com:codeheroco/tutorial-git.git
 
 ### Eliminar una rama remota
 
-Cuando queremos borrar una rama remota ubicada en el servidor lo haremos con `git push origin :nombre_rama`.
+Cuando queremos borrar una rama remota ubicada en el servidor lo haremos con `git push origin --delete nombre_rama` o con la forma antigua `git push origin :nombre_rama`.
 
 Esto lo que realiza es decirle al servidor que deseche la rama sbrk. El comando es prácticamente idéntico al que utilizamos para crear la rama remota, la única diferencia es que le pasamos el prefijo `:` antes del nombre de la rama.
 
 ```bash
-$ git push origin :sbrk
+$ git push origin --delete sbrk
+$ git push origin :sbrk      # equivalente
 ```
 
 
 ### Seguimiento de una rama remota
 
-Cuando clonamos un repositorio solo se clona la rama principal `master`, si queremos seguir tambien alguna rama adicional, tendremos que hacerlo manualmente con el comando `git checkout --track origin/<nombre_rama>` o la opcion corta `git checkout -t origin/<nombre_rama>`, si existe una rama remota de nombre `nombre_rama`, al ejecutar este comando se crea una rama local con el nombre `nombre_rama` para hacer un seguimiento de la rama remota con el mismo nombre.
+Cuando clonamos un repositorio se descargan todas las ramas, pero solo se crea una rama local para la principal (`master`); el resto quedan como ramas remotas (`origin/...`). Si queremos trabajar también en alguna de ellas, tendremos que crear su rama local con el comando `git checkout --track origin/<nombre_rama>` o la opcion corta `git checkout -t origin/<nombre_rama>`, si existe una rama remota de nombre `nombre_rama`, al ejecutar este comando se crea una rama local con el nombre `nombre_rama` para hacer un seguimiento de la rama remota con el mismo nombre.
 
 ```bash
 $ git checkout --track origin/sbrk
@@ -709,11 +722,26 @@ Switched to a new branch 'nueva_rama'
 ```
 
 
-# Manejo de submodulos {#header2}
+# Manejo de submódulos {#header2}
+
+Un submódulo es otro repositorio git incluido dentro del nuestro en un directorio, fijado a un commit concreto. Para añadir uno:
+
+```bash
+git submodule add git@github.com:procamora/procamora.github.io.git output
+```
+
+Al clonar un repositorio con submódulos hay que usar `git clone --recursive` o, si ya está clonado, descargarlos con:
+
+```bash
+git submodule update --init --recursive
+```
+
+Fuente [1][submodulos]
+
+[submodulos]: https://chrisjean.com/git-submodules-adding-using-removing-and-updating/
 
 
-
-# Otras opciones
+# Otras opciones {#header3}
 
 ## Cambiar la URI (URL) para un repositorio git remoto
 
@@ -728,6 +756,8 @@ Fuente [1][delete]
 ## Borrar un commit
 
 `git reset --hard HEAD~1`
+
+> Borra el último commit y sus cambios. Igual que con `--amend`, no lo hagas si ya lo has enviado al servidor: en ese caso usa `git revert`.
 
 
 
@@ -754,16 +784,7 @@ rm -rf old-repository.git
 
 Fuente [1][duplicar]
 
-[duplicar]: https://help.github.com/articles/duplicating-a-repository/
-
-
-## Trabajar con submodulos
-
-`git submodule add git@github.com:procamora/procamora.github.io.git output`
-
-Fuente [1][submodulos]
-
-[submodulos]: https://chrisjean.com/git-submodules-adding-using-removing-and-updating/
+[duplicar]: https://docs.github.com/en/repositories/creating-and-managing-repositories/duplicating-a-repository
 
 
 Fuentes usadas: [wikipedia][wikipedia], [librosweb][librosweb], [codehero][codehero]

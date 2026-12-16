@@ -22,7 +22,7 @@ when you visit it.
 | Category | Service | Purpose |
 |----------|---------|---------|
 | Analytics | Google Analytics 4 | More detailed usage statistics. If your browser sends *Do Not Track*, it is not loaded even if you accept. [Google's policy](https://policies.google.com/privacy) |
-| Functional | Disqus | Comments on articles. [Disqus' policy](https://help.disqus.com/en/articles/1717103-disqus-privacy-policy) |
+| Functional | giscus | Comments on articles, stored in GitHub Discussions. Reading them needs no account; to write you sign in with GitHub. [giscus' policy](https://github.com/giscus/giscus/blob/main/PRIVACY-POLICY.md) and [GitHub's](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) |
 
 If you reject them, the site works the same (except for comments). You can change your choice at
 any time from the cookie settings link or by deleting this site's cookies.

@@ -28,8 +28,10 @@
         {{ end }}
     </div>
 
-    {{ $showReadingTime := $Page.Params.readingTime | default ($Page.Site.Params.article.readingTime) }}
-    {{ $showDate := not $Page.Date.IsZero }}
+    {{- /* Custom: hideMeta in the front matter hides date, reading time and buttons (About) */ -}}
+    {{ $hideMeta := $Page.Params.hideMeta }}
+    {{ $showReadingTime := and (not $hideMeta) ($Page.Params.readingTime | default ($Page.Site.Params.article.readingTime)) }}
+    {{ $showDate := and (not $hideMeta) (not $Page.Date.IsZero) }}
     {{ $showTime := or $showDate $showReadingTime }}
     {{ $showTranslations := $Page.IsTranslated }}
     {{ $showTags := and $Page.Site.Params.Article.List.ShowTags ($Page.GetTerms "tags") $IsList }}
@@ -75,5 +77,5 @@
     {{ end }}
 
     {{- /* Custom (not in Stack): edit and print buttons */ -}}
-    {{ if not $IsList }}{{ partial "article/components/actions" $Page }}{{ end }}
+    {{ if not (or $IsList $hideMeta) }}{{ partial "article/components/actions" $Page }}{{ end }}
 </div>

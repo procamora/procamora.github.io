@@ -16,7 +16,6 @@ categories:
 ---
 
 
-![img.png](img.png)
 
 La descripción del reto es la siguiente:
 
@@ -24,7 +23,7 @@ _Some underground hackers are developing a new command and control server. Can y
 
 
 
-![Login](/images/2019/cartographer_login.png){:height="auto" width="100%"}
+![Login](/images/2019/cartographer_login.png)
 
 
 
@@ -147,10 +146,10 @@ Si usamos comandos como _dirb_ para buscar ficheros y directorios en la web, no 
 Jugando con el parámetro _info=_ vemos que obtenemos un _Not Found!_, por lo que puede que estemos acercándonos al objetivo.
 
 
-![error](/images/2019/cartographer_error.png){:height="auto" width="100%"}
+![error](/images/2019/cartographer_error.png)
 
 
 Dado que es un CTF y se busca un flag, se prueba a poner _info=flag_ y justamente obtenemos el flag.
 
 
-![flag](/images/2019/cartographer_flag.png){:height="auto" width="100%"}
+![flag](/images/2019/cartographer_flag.png)

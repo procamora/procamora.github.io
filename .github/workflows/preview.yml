@@ -51,9 +51,19 @@ jobs:
           base-url: https://dev.procamora.com/
           args: --buildDrafts --buildFuture
 
-      - name: Keep the preview out of search engines
+      # Production (GitHub Pages) cannot send headers; the preview gets the full set
+      - name: Security headers and keep the preview out of search engines
         run: |
-          printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > public/_headers
+          cat > public/_headers <<'EOF'
+          /*
+            X-Robots-Tag: noindex, nofollow
+            Strict-Transport-Security: max-age=31536000
+            X-Content-Type-Options: nosniff
+            X-Frame-Options: DENY
+            Content-Security-Policy: frame-ancestors 'none'
+            Referrer-Policy: strict-origin-when-cross-origin
+            Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+          EOF
           printf 'User-agent: *\nDisallow: /\n' > public/robots.txt
 
       - name: Deploy to Cloudflare Pages

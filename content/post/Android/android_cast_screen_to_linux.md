@@ -32,7 +32,7 @@ Sus características son:
 
 
 
-![android_cast](/images/2020/20200510_android_cast.png){:height="auto" width="100%"}
+![android_cast](/images/2020/20200510_android_cast.png)
 
 
 

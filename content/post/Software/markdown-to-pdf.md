@@ -1,8 +1,8 @@
 ﻿---
 title: markdown to pdf
-description: A la hora de crear un fichero pdf a través de un fichero markdown tenemos múltiples opciones, las mas personalizada es *pandoc* aunque otros conversores también son muy personalizables.
+description: Comparativa de conversores de markdown a pdf; el más personalizable es pandoc.
 date: 2017-01-27
-lastmod: 2017-01-27
+lastmod: 2026-12-17
 slug: markdown-to-pdf
 image: "/covers/software.png"
 tags:
@@ -22,7 +22,9 @@ categories:
 
 # Introducción:
 
-A la hora de crear un fichero pdf a través de un fichero markdown tenemos múltiples opciones, las mas personalizada es *pandoc* aunque otros conversores también son muy personalizables.
+A la hora de crear un fichero pdf a través de un fichero markdown tenemos múltiples opciones, la más personalizable es *pandoc*, aunque otros conversores también son muy personalizables.
+
+> **Nota (2026):** este artículo es de 2017. Desde entonces Atom se retiró (2022) y los repositorios de markdown-themeable-pdf y de wkhtmltopdf, en el que se apoya gimli, están archivados; gimli no se actualiza desde 2019. Pandoc sigue mantenido y es la opción que recomiendo; he actualizado sus comandos a pandoc 2 o posterior.
 
 Tenemos distintos tipos de conversores de markdown a pdf:
 
@@ -40,7 +42,7 @@ Tenemos distintos tipos de conversores de markdown a pdf:
 
 
 
-> Puede asegurarse de que ciertas cosas, como las comillas y los guiones en em, se leen y formateen correctamente especificando el conmutador "Smart" (un mayúscula -S o -smart):
+> En pandoc 1 había que pasar `-S` (`--smart`) para que las comillas y los guiones largos salieran bien; desde pandoc 2 está activado por defecto.
 
 
 # Conversores por linea de comandos {#header1}
@@ -52,7 +54,6 @@ Tenemos distintos tipos de conversores de markdown a pdf:
 
 [Pandoc][pandoc] es una herramienta que te permite a través de un fichero markdown generar otro con múltiples formatos, como por ejemplo PDF, HTML o DOCX. Los pasos a realizar son los siguientes:
 
-> Mejora a conseguir: que cada inicio de apartado empiece en una nueva pagina
 
 [pandoc]: http://pandoc.org/MANUAL.html
 
@@ -60,7 +61,7 @@ Tenemos distintos tipos de conversores de markdown a pdf:
 
 La instalación en Fedora es muy simple:
 
-`dnf install pandoc pandoc-citeproc texlive texlive-collection-langspanish.noarch`
+`dnf install pandoc texlive texlive-collection-langspanish`
 
 
 ### Paso 2: Añadir cabecera yaml al fichero markdown.
@@ -68,11 +69,10 @@ La instalación en Fedora es muy simple:
 Una vez instalado pandoc mas todas las librerías necesarias de texlive con latex tendremos que añadir una cabecera yaml para indicarle a pandoc una serie de directrices a la hora de generar el pdf.
 
 Los parámetros a tener en cuenta son:
-- geometry: modificamos la alineación aumentándola
-- toc: Indicamos con true que queremos una tabla de contenidos
-- documentclass: pone en negrita el texto del los metadatos, visualmente queda mejor
 
-### MODIFICAR
+- geometry: márgenes de la página.
+- toc: con true, genera una tabla de contenidos.
+- documentclass: clase de documento de LaTeX; `scrartcl` (KOMA-Script) queda visualmente mejor que la clase por defecto.
 
 ```yaml
 ---
@@ -82,8 +82,6 @@ author:
 - nombre 1
 - nombre 2
 date: September 6, 2016
-header: dsad
-footer: So is this
 geometry: margin=1in
 toc: true
 documentclass:
@@ -135,7 +133,7 @@ documentclass:
 [fuente1]: https://github.com/jgm/pandoc-templates/issues/221
 [Fuente2]: http://stackoverflow.com/questions/16965490/pandoc-markdown-page-break
 
-4. Añadir bibliografia: hay que crear la biblioagria que tendra este formato: 
+4. Añadir bibliografía: hay que crear un fichero de bibliografía con este formato:
 
 Fichero bibliografia.bib:
 
@@ -160,7 +158,7 @@ Codigo del .md
 This is a test2 [@fenner2012a].
 ```
 
-Despues se compilara con: `pandoc  --bibliography=bibliografia.bib ....`
+Después se compila con: `pandoc --citeproc --bibliography=bibliografia.bib memoria.md -o memoria.pdf` (antes de pandoc 2.11 se usaba el filtro `pandoc-citeproc`).
 
 
 ### Paso 4: Generación del pdf.
@@ -168,11 +166,12 @@ Despues se compilara con: `pandoc  --bibliography=bibliografia.bib ....`
 Teniendo esa cabecera yaml en el fichero y generada la plantilla modificada para general el pdf con nuestro formato ya solo falta llamar al comando pandoc.
 
 Los parámetros a tener en cuenta son:
-- --template:
 
+- `--template`: la plantilla de LaTeX a usar (la del paso 3).
 
 Otros parámetros interesantes:
-- --number-sections:
+
+- `--number-sections`: numera los apartados.
 
 El comando final resultante seria:
 
@@ -182,7 +181,7 @@ pandoc --template=plantilla.tex memoria.md -o output.pdf
 
 
 #### Opción 2:
-En ocasiones el código a mostrar tiene lineas muy largas y pandoc no las parte adecuadamente, hay una opción para hacer que markdown corte las lineas de código pero tiene ciertas desventajas como son: no resalta el código y necesita el motor de `xelatex`
+En ocasiones el código a mostrar tiene lineas muy largas y pandoc no las parte adecuadamente, hay una opción para hacer que se corten las líneas de código pero tiene ciertas desventajas como son: no resalta el código y necesita el motor de `xelatex`
 
 Para usar esta opción solo habría que añadir un nuevo parámetro a la cabecera, que sera `header-includes` quedando así la cabecera yaml:
 
@@ -191,10 +190,8 @@ Para usar esta opción solo habría que añadir un nuevo parámetro a la cabecer
 title: Recorrido de un paquete
 subtitle: Redes de Comunicaciones
 author:
-    - Pablo José Rocamora Zamora
-¡date: Enero 30, 2017
-header: dsad
-footer: So is this
+    - Nombre Apellido
+date: Enero 30, 2017
 geometry: margin=1in
 toc: true
 documentclass:
@@ -248,11 +245,11 @@ Si no tenemos el motor de `xelatex` instalado tendremos que instalarlo antes de 
 El comando final resultante seria:
 
 ```
-pandoc --template=plantilla.tex  --listings --latex-engine=xelatex memoria.md -o memoria.pdf
+pandoc --template=plantilla.tex --listings --pdf-engine=xelatex memoria.md -o memoria.pdf
 ```
 
 
-Portada | Indice | tabla de contenidos | resaltado de sintaxis | tablas markdown | Separar por pagina distintos apartados | Optimización del espacio | Corta lineas de cdigo largas
+Portada | Indice | tabla de contenidos | resaltado de sintaxis | tablas markdown | Separar por pagina distintos apartados | Optimización del espacio | Corta lineas de código largas
 -----|-----|-------|----|----|-----|------|-------
 &#10004; | &#10004; | &#10004; | &#10004; | &#10004; | &#10004; | &#10004; | &#10004;
 
@@ -325,7 +322,6 @@ Se puede modificar el css, el pie de pagina y la cabecera resultante, los ficher
 - ~/.atom/markdown-themeable-pdf/header.js
 - ~/.atom/markdown-themeable-pdf/footer.js
 
-### ACORDARME DE SUBIR MIS FICHEROS MODIFICADOS A CODE
 
 Portada | Indice | tabla de contenidos | resaltado de sintaxis | tablas markdown | Separar por pagina distintos apartados | Optimización del espacio | Corta lineas de codigo largas
 -----|-----|-------|----|----|-----|------|-------
@@ -336,13 +332,7 @@ Portada | Indice | tabla de contenidos | resaltado de sintaxis | tablas markdown
 
 ## Markdown Pad {#mark3}
 
-Markdown Pad es el único de todos los conversores que salen aquí que esta unicamente para Windows y que ademas es de pago, teniendo una versión gratuita bastante limitada.
-
-### PONERLO CUANDO ESTE EN WINDOWS YA QUE NO SE PUEDE USAR EN LINUX
-
-Portada | Indice | tabla de contenidos | resaltado de sintaxis | tablas markdown | Separar por pagina distintos apartados | Optimizacion del espacio | Corta lineas de codigo largas
------|-----|-------|----|----|-----|------|-------
-&#10060; | &#10060; | &#10060; | &#10060; | &#10060; | &#10060; | &#10060; | &#10060;
+Markdown Pad es el único de todos los conversores que salen aquí que funciona únicamente en Windows y que además es de pago, con una versión gratuita bastante limitada. No lo he llegado a probar, por eso no aparece en el resumen.
 
 
 # Conversores Online {#header3}
@@ -365,20 +355,19 @@ Portada | Indice | tabla de contenidos | resaltado de sintaxis | tablas markdown
 
 Portada | Indice | tabla de contenidos | resaltado de sintaxis | tablas markdown | Separar por pagina distintos apartados | Optimización del espacio | Corta lineas de código largas
 -----|-----|-------|----|----|-----|------|-------
-&#10060; | &#10060; | &#10060; | &#10060; | &#10004; | &#10060; | &#10004; |
+&#10060; | &#10060; | &#10060; | &#10060; | &#10004; | &#10060; | &#10004; | &#10004;
 
-http://www.markdowntopdf.com/
+[markdowntopdf.com](http://www.markdowntopdf.com/)
 
 # Resumen general {#header4}
 
 Programa | Portada | Indice | tabla de contenidos | resaltado de sintaxis | tablas markdown | Separar por pagina distintos apartados | Optimización del espacio | Corta lineas de código largas
------|-----|-------|----|----|-----|------|-------|--------|--------
-Pandoc | &#10004; | &#10004; | &#10004; | &#10004; | &#10004; | &#10004; | &#10004; | &#10004; | |
-Gimli | &#10004;\* | &#10060; | &#10004; | &#10004; | &#10004; | &#10060; | &#10004; | &#10004; | |
-Atom | &#10060; | &#10060; | &#10060; | &#10004; | &#10004; | &#10060; | &#10004; | &#10004; | |
-Markdown Pad | &#10060; | &#10060; | &#10060; | &#10060; | &#10060; | &#10060; | &#10060; | &#10060; | |
-Cloudconvert | &#10060; | &#10004; | &#10060; | &#10004; | &#10004; | &#10060; | &#10060; | &#10060; | |
-Markdowntopdf | &#10060; | &#10060; | &#10060; | &#10060; | &#10004; | &#10060; | &#10004; | &#10004; | |
+-----|-----|-------|----|----|-----|------|-------|--------
+Pandoc | &#10004; | &#10004; | &#10004; | &#10004; | &#10004; | &#10004; | &#10004; | &#10004;
+Gimli | &#10004;\* | &#10060; | &#10004; | &#10004; | &#10004; | &#10060; | &#10004; | &#10004;
+Atom | &#10060; | &#10060; | &#10060; | &#10004; | &#10004; | &#10060; | &#10004; | &#10004;
+Cloudconvert | &#10060; | &#10004; | &#10060; | &#10004; | &#10004; | &#10060; | &#10060; | &#10060;
+Markdowntopdf | &#10060; | &#10060; | &#10060; | &#10060; | &#10004; | &#10060; | &#10004; | &#10004;
 
 > \* Puede generar una portada pero tiene que estar hecha en markdown y no suelen quedar muy bien visualmente.
 
@@ -386,4 +375,4 @@ Markdowntopdf | &#10060; | &#10060; | &#10060; | &#10060; | &#10004; | &#10060; 
 
 ## Conclusión final {#header5}
 
-Creo que en este caso la mejor opción es pandoc ya que es la único que puede hacer todo con un mínimo esfuerzo, como por ejemplo la portada y la toc.
+Creo que en este caso la mejor opción es pandoc, ya que es el único que puede hacer todo con un mínimo esfuerzo, como por ejemplo la portada y la tabla de contenidos.

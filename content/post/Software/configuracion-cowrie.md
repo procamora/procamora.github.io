@@ -2,7 +2,7 @@
 title: Configuración Cowrie
 description: Configuración básica de cowrie en docker
 date: 2018-10-29
-lastmod: 2018-10-29
+lastmod: 2026-12-17
 slug: configuracion-cowrie
 image: "/covers/software.png"
 tags:
@@ -13,6 +13,7 @@ categories:
   - Software
 ---
 
+> **Nota (2026):** la imagen `ouspg/cowrie` que uso en este artículo no se actualiza desde 2016. Hoy la imagen oficial del proyecto es [`cowrie/cowrie`](https://hub.docker.com/r/cowrie/cowrie) y su configuración ha cambiado; consulta la [documentación de Cowrie](https://docs.cowrie.org/) antes de desplegarlo.
 
 
 # Requisitos
@@ -52,7 +53,7 @@ docker start [CONTAINER_ID]
 
 # Configuración de log en la base de datos sqlite
 
-Para guardar los log en una base de datos sqlite necesitamos tenemos que conectarnos al contenedor y descomentar las lineas 348 y 348 aproximadamente del fichero _cowrie.cfg_. Hay que acceder el contendedor para hacer este paso
+Para guardar los log en una base de datos sqlite tenemos que conectarnos al contenedor y descomentar la sección `[output_sqlite]` del fichero _cowrie.cfg_ (en mi versión, hacia la línea 348):
 
 ```bash
 [output_sqlite]                                                   

@@ -22,7 +22,7 @@ datos cuando la visitas.
 | Categoría | Servicio | Para qué |
 |-----------|----------|----------|
 | Analítica | Google Analytics 4 | Estadísticas de uso más detalladas. Si tu navegador envía *Do Not Track*, no se carga aunque aceptes. [Política de Google](https://policies.google.com/privacy) |
-| Funcional | Disqus | Comentarios en los artículos. [Política de Disqus](https://help.disqus.com/en/articles/1717103-disqus-privacy-policy) |
+| Funcional | giscus | Comentarios en los artículos, guardados en GitHub Discussions. Leerlos no necesita cuenta; para escribir hay que entrar con GitHub. [Política de giscus](https://github.com/giscus/giscus/blob/main/PRIVACY-POLICY.md) y [de GitHub](https://docs.github.com/es/site-policy/privacy-policies/github-general-privacy-statement) |
 
 Si las rechazas, la web funciona igual (salvo los comentarios). Puedes cambiar tu elección cuando
 quieras desde el enlace de configuración de cookies o borrando las cookies de este sitio.

@@ -28,7 +28,7 @@ Netplan es la nueva utilidad de Linux para la configuración de red de los siste
 También indicar que permite un formato amplio a la hora de especificar las configuraciones, muchas veces se pueden indicar en formato lineal o multi-lineal.
 
 
-![netplan](/images/2019/netplan_design_overview.svg){:height="auto" width="50%"}
+![netplan](/images/2019/netplan_design_overview.svg)
 
 
 
