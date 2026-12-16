@@ -33,6 +33,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    env:
+      # The preview must not send visits to the production analytics
+      HUGO_PRIVACY_GOOGLEANALYTICS_DISABLE: "true"
     environment:
       name: preview
       url: https://dev.procamora.com/

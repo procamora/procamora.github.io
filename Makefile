@@ -14,7 +14,7 @@ setup:
 	@test -f $(HOME)/.config/gitleaks/homelab.toml || echo "Optional: ~/.config/gitleaks/homelab.toml (exact homelab data, local only)"
 
 serve:
-	hugo server --buildDrafts --buildFuture --bind 127.0.0.1
+	HUGO_PRIVACY_GOOGLEANALYTICS_DISABLE=true hugo server --buildDrafts --buildFuture --bind 127.0.0.1
 
 build:
 	hugo --gc --minify --cleanDestinationDir
