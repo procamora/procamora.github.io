@@ -80,5 +80,6 @@ antes de actualizar.
 ## Aviso
 
 Todo lo que escribo aquí es a título personal: son mis opiniones y mis pruebas, no las de mi
-empresa ni las de ningún cliente. El código y las configuraciones se comparten tal cual;
-revísalos antes de llevarlos a producción.
+empresa ni las de ningún cliente. El código y las configuraciones se comparten tal cual: en mi
+homelab funcionan, pero revísalos antes de llevarlos a producción. Y si es viernes por la tarde,
+mejor espera al lunes.

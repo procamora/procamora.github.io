@@ -80,5 +80,6 @@ upgrade.
 ## Disclaimer
 
 Everything I write here is personal: my own opinions and experiments, not those of my employer
-or any client. Code and configuration are shared as is; review them before taking them to
-production.
+or any client. Code and configuration are shared as is: they work in my homelab, but review
+them before taking them to production. And if it is Friday afternoon, better wait until
+Monday.

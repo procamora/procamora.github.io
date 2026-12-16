@@ -33,7 +33,7 @@ languages:
     weight: 1
     params:
       footer:
-        customText: '<a href="/privacidad/">Privacidad y cookies</a>'
+        customText: '<a href="/acerca-de/#aviso">Opiniones personales, no de mi empresa</a> · <a href="/privacidad/">Privacidad y cookies</a>'
 
 
   en:
@@ -42,7 +42,7 @@ languages:
     weight: 2
     params:
       footer:
-        customText: '<a href="/en/privacy/">Privacy and cookies</a>'
+        customText: '<a href="/en/about/#disclaimer">Personal opinions, not my employer''s</a> · <a href="/en/privacy/">Privacy and cookies</a>'
       sidebar:
         subtitle: "From firewall to root: homelab, DevSecOps and security."
       comments:
