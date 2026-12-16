@@ -115,7 +115,7 @@ params:
 
   sidebar:
     #      emoji: 🍥
-    subtitle: "Del firewall al root: homelab, DevSecOps y ciberseguridad."
+    subtitle: "Del firewall a root: homelab, DevSecOps y ciberseguridad."
     # subtitle: My wiki where I write articles about Linux, Cybersecurity and related topics.
     avatar: icons/procamora_30.png
 
