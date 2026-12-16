@@ -1,0 +1,50 @@
+# Secret and homelab-data scanning for this public repository.
+# Used by the pre-commit hook (.githooks/pre-commit) and by CI (checks.yml).
+#
+# Exact home subnets/hostnames are NOT listed here (that would publish them):
+# they live in a local-only config (~/.config/gitleaks/homelab.toml) that the
+# hook also runs when it exists.
+#
+# Examples in articles must use documentation ranges (RFC 5737: 192.0.2.0/24,
+# 198.51.100.0/24, 203.0.113.0/24) and example.com. A deliberate exception can
+# be marked on its line with the comment: gitleaks:allow
+
+title = "procamora.github.io"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "private-ipv4"
+description = "Private or CGNAT IPv4 address (RFC 1918 / RFC 6598)"
+regex = '''\b(10\.\d{1,3}|172\.(1[6-9]|2\d|3[01])|192\.168|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7]))\.\d{1,3}\.\d{1,3}\b'''
+keywords = ["10.", "172.", "192.168", "100."]
+
+[[rules]]
+id = "internal-hostname"
+description = "Internal DNS name (.home, .consul, .lan, .internal, .localdomain)"
+regex = '''\b[a-z0-9][a-z0-9-]*(\.[a-z0-9-]+)*\.(home|consul|lan|internal|localdomain)\b'''
+keywords = [".home", ".consul", ".lan", ".internal", ".localdomain"]
+
+[[rules]]
+id = "vault-kv-path"
+description = "HashiCorp Vault KV path"
+regex = '''\bkv/(data/|metadata/)?[A-Za-z0-9_-]+/[A-Za-z0-9_/-]+'''
+keywords = ["kv/"]
+
+[[rules]]
+id = "vault-token"
+description = "HashiCorp Vault token"
+regex = '''\bhv[sbr]\.[A-Za-z0-9_-]{20,}'''
+keywords = ["hvs.", "hvb.", "hvr."]
+
+[allowlist]
+description = "Generated files and placeholder examples"
+regexTarget = "match"
+# Placeholder used in articles instead of real key material
+regexes = ['''<private key content''']
+paths = [
+    '''^public/''',
+    '''^resources/''',
+    '''^go\.sum$''',
+]

@@ -1,0 +1,9 @@
+# Known broken links in old articles (found on 2026-12-16 when the link check
+# was added). Remove a line once the article is fixed.
+/p/ecartographer-writeup-hackthebox-web-challenge/img\.png
+/descargas/
+/p/monitor/monitor\.py
+/downloads/insync/
+/downloads/easyeda/
+/downloads/rh_ip_command_cheatsheet_1214_jcs_print\.pdf
+/static/images/crearmenucrearfichero\.jpeg

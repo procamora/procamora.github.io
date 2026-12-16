@@ -1,0 +1,17 @@
+#!/bin/sh
+# Blocks commits that add secrets or homelab data (this repository is public).
+# Enable once per clone: git config core.hooksPath .githooks  (or: make setup)
+set -eu
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+    echo "pre-commit: gitleaks is not installed (brew install gitleaks)" >&2
+    exit 1
+fi
+
+gitleaks git --pre-commit --staged --redact --no-banner --config .gitleaks.toml
+
+# Exact subnets/hostnames, kept outside the repository on purpose.
+extra="${GITLEAKS_HOMELAB_CONFIG:-$HOME/.config/gitleaks/homelab.toml}"
+if [ -f "$extra" ]; then
+    gitleaks git --pre-commit --staged --redact --no-banner --config "$extra"
+fi
