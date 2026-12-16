@@ -45,6 +45,9 @@ languages:
         customText: '<a href="/en/privacy/">Privacy and cookies</a>'
       sidebar:
         subtitle: "From firewall to root: homelab, DevSecOps and security."
+      comments:
+        giscus:
+          lang: en
 #    sidebar:
 #      #      emoji: 🍥
 #      avatar:
@@ -53,8 +56,9 @@ languages:
 #        src: icons/procamora_30.png
 
 services:
-  disqus:
-    shortname: procamora-github
+  # Replaced by giscus (2026-12-16): Disqus added affiliate tracking. Old comments not migrated.
+  # disqus:
+  #   shortname: procamora-github
   # GA4 only loads after the visitor accepts analytics cookies (params.cookies)
   googleAnalytics:
     id: G-9W65EDE7C7
@@ -128,7 +132,25 @@ params:
 
   comments:
     enabled: true
-    provider: disqus  # set disqusShortname
+    # giscus: comments stored in GitHub Discussions of this repository (category
+    # Announcements: only maintainers and giscus open discussions). Needs the giscus
+    # GitHub App installed on the repository. Loads only with functional consent.
+    provider: giscus
+    giscus:
+      repo: procamora/procamora.github.io
+      repoID: MDEwOlJlcG9zaXRvcnk4Mzk2ODk1NQ==
+      category: Announcements
+      categoryID: DIC_kwDOBQFDu84DNplf
+      # pathname + strict: one discussion per URL (es and en apart), exact match
+      mapping: pathname
+      strict: 1
+      lightTheme: light
+      darkTheme: dark_dimmed
+      reactionsEnabled: 1
+      emitMetadata: 0
+      inputPosition: top
+      lang: es
+      loading: lazy
 
 #    provider: utterances  # https://utteranc.es/ and https://github.com/apps/utterances
 #    utterances:

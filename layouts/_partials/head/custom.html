@@ -4,18 +4,18 @@
        stays there because Cloudflare IP ranges get blocked in Spain on match days.
        A <meta> CSP ignores frame-ancestors and reporting, so there is no clickjacking
        protection (low risk: no logins or forms). 'unsafe-inline' is needed by the
-       theme's inline scripts (colour scheme, consent, Disqus); the gain is that no
+       theme's inline scripts (colour scheme, consent, comments); the gain is that no
        script, frame or connection can come from a host not listed here.
        No upgrade-insecure-requests: GitHub Pages already forces HTTPS, and it breaks
        `make serve` over plain http. */ -}}
 {{- $csp := slice
     "default-src 'self'"
-    "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://disqus.com https://*.disqus.com https://*.disquscdn.com"
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.disquscdn.com"
+    "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://giscus.app"
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://giscus.app"
     "font-src 'self' https://fonts.gstatic.com"
     "img-src 'self' data: https:"
-    "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com https://*.disqus.com"
-    "frame-src https://disqus.com https://*.disqus.com"
+    "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com"
+    "frame-src https://giscus.app"
     "object-src 'none'"
     "base-uri 'self'"
     "form-action 'self'"
