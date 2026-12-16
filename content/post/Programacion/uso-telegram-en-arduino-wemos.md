@@ -2,7 +2,7 @@
 title: Uso telegram en Arduino WeMos
 description: Instalar la tarjeta *esp8266* en el IDE de arduino para poder configurar una placa Wemos con la que tener un bot de telegram. 
 date: 2016-09-06
-lastmod: 2016-09-06
+lastmod: 2026-12-17
 slug: uso-telegram-en-arduino-wemos
 image: "/covers/programming.png"
 tags:
@@ -23,7 +23,7 @@ Instalar la tarjeta *esp8266* en el IDE de arduino para poder configurar una pla
 
 ## Requisitos previos:
 
-Tener instalado Arduino IDE
+Tener instalado Arduino IDE. Los paquetes de las distribuciones suelen traer la versión 1.x; la 2.x está en la página oficial (AppImage) o en Flathub.
 
 - Linux:
 
@@ -39,7 +39,7 @@ sudo apt-get install arduino
 
 	- [Pagina oficial de arduino][arduino]
 
-[arduino]: https://www.arduino.cc/en/Main/Software
+[arduino]: https://www.arduino.cc/en/software
 
 
 
@@ -47,9 +47,9 @@ sudo apt-get install arduino
 
 1. En el IDE de arduino vamos a *Archivo/Preferencias* y añadimos una nueva tarjeta en el Gestor de URLs Adicionales de Tarjetas.
 
-La tarjeta que hay que añadir es:
+La URL que hay que añadir es:
 
-`http://arduino.esp8266.com/stable/package_esp8266com_index.json`
+`https://arduino.esp8266.com/stable/package_esp8266com_index.json`
 
 ![preferencias](/images/2017/preferencias.png)
 
@@ -64,7 +64,7 @@ La tarjeta que hay que añadir es:
 3. Una vez instalada ya podemos seleccionar la placa y configurarla.
 
 ```
-Seleccionamos la placa: WeMos D1 R2 & mini
+Seleccionamos la placa: WeMos D1 R2 & mini (en las versiones actuales: LOLIN(WEMOS) D1 R2 & mini)
 
 Upload Using:
 Serial – Use USB port on board to upload flash
@@ -113,7 +113,9 @@ Upload Speed:
 
 #### IMPORTANTE:
 
-A la hora de hacer la conexión WIFI los ejemplos por defecto no funcionan correctamente
+A la hora de hacer la conexión WIFI los ejemplos por defecto no funcionaban correctamente: llaman a `WiFi.begin()` en cada vuelta del bucle, lo que reinicia el intento de conexión. Hay que llamarlo una sola vez y después esperar a que el estado sea `WL_CONNECTED`. En el código, `bien()` es la forma correcta y `mal()` la incorrecta.
+
+> Las credenciales de la wifi y el token del bot van en `credentials.h`: no subas ese fichero a un repositorio (añádelo a `.gitignore`).
 
 ```c
 void bien() {

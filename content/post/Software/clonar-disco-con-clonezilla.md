@@ -2,7 +2,7 @@
 title: Clonar disco con Clonezilla
 description: En este ejemplo queremos hacer una copia del disco **sda** en el directorio raíz del disco **sdb**
 date: 2018-02-16
-lastmod: 2018-02-16
+lastmod: 2026-12-17
 slug: clonar-disco-con-clonezilla
 image: "/covers/software.png"
 tags:
@@ -142,7 +142,7 @@ Seleccionamos cual es el disco que queremos clonar, aquí nunca saldrá el disco
 
 
 
-Aquí nos empezara a pedir unas configuraciones básicas, mi recomendación es dejarlas todas por defecto, la opción por defecto es **-sfsck** para saltar la revisión y reparación de la copia una vez que se ha hecho.
+Aquí nos empezara a pedir unas configuraciones básicas, mi recomendación es dejarlas todas por defecto, la opción por defecto es **-sfsck**, que se salta la revisión y reparación del sistema de ficheros de origen antes de copiarlo.
 
 ![1][Clonar14]
 

@@ -2,11 +2,10 @@
 title: Concatenar pdf
 description: El objetivo es concatenar múltiples pdf en un único pdf, intentando mantener la estructura interna de los pdf a unir.
 date: 2016-05-11
-lastmod: 2016-05-11
+lastmod: 2026-12-17
 slug: concatenar-pdf
 image: "/covers/software.png"
 tags:
-  - markdown
   - pdf
   - pdfunite
   - gs
@@ -17,7 +16,7 @@ tags:
   - imagemagick
   - smallpdf
   - python
-  - pypdf2
+  - pypdf
 categories:
   - Software
 ---
@@ -35,7 +34,7 @@ Para hacer esto tenemos múltiples opciones:
     - [pdfunite](#mark0)
     - [ImageMagick](#mark1)
     - [pdfjam](#mark2)
-    - [Ghostscript Pad](#mark3)
+    - [Ghostscript](#mark3)
 - [Concatenar con librerias externas](#header2):
     - [Python](#mark4)
 - [Concatenar Online](#header3):
@@ -50,15 +49,15 @@ Para hacer esto tenemos múltiples opciones:
 - [pdfunite](#mark0)
 - [ImageMagick](#mark1)
 - [pdfjam](#mark2)
-- [Ghostscript Pad](#mark3)
+- [Ghostscript](#mark3)
 
 
 ## Pdfunite {#mark0}
 
-[Pdfunite][pdfunite] es una herramienta muy simple excrita en ruby para unir pdf, se instala rápido, funciona bien pero el indice de los pdf se lo carga.
+[Pdfunite][pdfunite] es una herramienta muy simple de poppler para unir pdf, se instala rápido, funciona bien pero el índice de los pdf se lo carga.
 
 
-[pdfunite]: https://github.com/mtgrosser/pdfunite
+[pdfunite]: https://poppler.freedesktop.org/
 
 ### Instalación.
 
@@ -81,7 +80,7 @@ Como inconveniente el indice que traigan otros pdf se lo carga.
 
 ## ImageMagick (no recomendado) {#mark1}
 
-Este método funciona pero reduce la calidad (resolucion) del pdf un poco y aumenta bastante el tamaño del pdf resultante, su uso seria el siguiente:
+Este método funciona pero convierte cada página en imagen: reduce un poco la calidad, aumenta bastante el tamaño del pdf resultante y el texto deja de poderse seleccionar. Su uso sería el siguiente (en ImageMagick 7 el comando es `magick`):
 
 ```
 convert -density 300x300 -quality 100 pdf1.pdf pdf2.pdf output.pdf
@@ -92,7 +91,7 @@ convert -density 300x300 -quality 100 pdf1.pdf pdf2.pdf output.pdf
 [Pdfjam][pdfjam] es un conjunto de pequeños script para hacer modificaciones a pdf, pero a nosotros la única herramienta que nos interesa ahora mismo es pdfjam que es la principal, ya que es la que usaremos para unir los pdf.
 
 
-[pdfjam]: https://web.archive.org/web/20200930133209/https://warwick.ac.uk/fac/sci/statistics/staff/academic-research/firth/software/pdfjam/
+[pdfjam]: https://github.com/pdfjam/pdfjam
 
 ### Instalación.
 
@@ -114,7 +113,7 @@ Como inconveniente el indice que traigan otros pdf se lo carga.
 
 
 ## Ghostscript {#mark3}
-Ghostscript es un paquete que te permite ver o imprimir archivos PostScript y PDF en otros formatos o a partir de estos a otros formatos, pero a demás de todo eso también te permite unir archivos pdf. La instalación no es necesaria al menos en Fedora 24 ya que venia instalado por defecto.
+Ghostscript es un paquete que te permite ver o imprimir archivos PostScript y PDF en otros formatos o a partir de estos a otros formatos, pero a demás de todo eso también te permite unir archivos pdf. En Fedora suele venir instalado; si no, está en el paquete `ghostscript`.
 
 ### Unión de pdf.
 En este apartado al ser una herramienta bastante completa podríamos hacerlo de múltiples formas, antes de ponerla pondré algunos parámetros importantes que pasaremos a Ghostscript:
@@ -159,45 +158,38 @@ Fuentes: [stackoverflow][stackoverflow], [linux.com][linux]
 
 ## Python {#mark4}
 
-En python podemos usar la librería pyPdf2 que depende de la librería pdf. El resultado es un pdf con el nombre `salida.pdf` que tiene buena calidad pero no mantiene los indices
+En python podemos usar la librería [pypdf][pypdf] (la sucesora de PyPDF2, que ya no se mantiene). El resultado tiene buena calidad y, desde las versiones actuales, mantiene el índice de cada pdf.
 
-
-> IMPORTANTE: Actualizar el script para pasarle distintos argumentos como -o para hacerlo dinamico y que no tenga un fichero de salida statico
+[pypdf]: https://pypi.org/project/pypdf/
 
 
 ### Instalación.
 
 ```bash
-[sudo] pip install pdf pyPdf2
+pip install --user pypdf
 ```
 
 #### Unir varios pdf.
 
 
-Uso: `python concatena_pdf.py portada.pdf memoria.pdf`
+Uso (el último argumento es el pdf de salida): `python3 concatena_pdf.py portada.pdf memoria.pdf salida.pdf`
 
 [Descargar script][python]
 
 ```python
-#!/usr/bin/env python
-from pyPdf import PdfFileReader, PdfFileWriter
+#!/usr/bin/env python3
+"""Concatena varios PDF en el orden indicado; el último argumento es el fichero de salida."""
 import sys
-#Fuente: http://stackoverflow.com/questions/3444645/merge-pdf-files
 
-# Creating a routine that appends files to the output file
-def append_pdf(input,output):
-    [output.addPage(input.getPage(page_num)) for page_num in range(input.numPages)]
+from pypdf import PdfWriter
 
-if len(sys.argv) == 3:
-	# Creating an object where pdf pages are appended to
-	output = PdfFileWriter()
+if len(sys.argv) < 4:
+    sys.exit(f"Uso: {sys.argv[0]} entrada1.pdf entrada2.pdf [...] salida.pdf")
 
-	# Appending two pdf-pages from two different files
-	for pdf in sys.argv[1:]:
-		append_pdf(PdfFileReader(file(pdf,"rb")),output)
-
-	# Writing all the collected pages to a file
-	output.write(open("salida.pdf","wb"))
+writer = PdfWriter()
+for pdf in sys.argv[1:-1]:
+    writer.append(pdf)  # copia también el índice (marcadores) de cada PDF
+writer.write(sys.argv[-1])
 ```
 
 [python]: /code/concatena_pdf.py
@@ -225,13 +217,13 @@ pdfunite | &#10060; | &#10004;
 ImageMagick | &#10060; | &#10060;
 pdfjam | &#10060; | &#10004;
 Ghostscript |  &#10004; |  &#10004;
-pyPdf2 | &#10060; | &#10004;
+pypdf | &#10004; | &#10004;
 smallpdf | &#10060; | &#10004;
 
 
 # Conclusión final {#header5}
 
-Creo que en este caso la mejor opción es Ghostscript ya que es la unica que mantiene el indice después de la unión.
+Las mejores opciones son Ghostscript y pypdf, ya que son las únicas que mantienen el índice después de la unión. Las pruebas originales son de 2016; las de pdfunite y pypdf las he repetido en 2026.
 
 
 Fuente: [0][0], [1][1]
