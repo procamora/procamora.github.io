@@ -1,0 +1,13 @@
+{{- /*
+  Custom (not in Stack): Stack crops the cover to other shapes (square thumbnails, tiles,
+  social previews). For a cover banner (/covers/<name>.png) return the variant drawn for that
+  shape, /covers/<Variant>/<name>.png, when scripts/covers.py has generated it; otherwise the
+  image unchanged.
+  Input: dict "Image" (string or nil) "Variant" (thumb | tile | og)
+*/ -}}
+{{- $src := .Image -}}
+{{- with .Image -}}
+    {{- $v := replace . "/covers/" (printf "/covers/%s/" $.Variant) -}}
+    {{- if and (hasPrefix . "/covers/") (fileExists (printf "static%s" $v)) }}{{ $src = $v }}{{ end -}}
+{{- end -}}
+{{- return $src -}}

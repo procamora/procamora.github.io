@@ -3,6 +3,10 @@
 - Post banners, static/covers/<name>.png (2400x467): dark background, network mesh and a
   centred icon + title + subtitle. Stack crops the sides (object-fit: cover), so the group is
   kept narrow and centred.
+- Variants of each banner for the places where Stack crops it to another shape
+  (layouts/_partials override them): static/covers/thumb/ (240x240, icon only: archives and
+  search results), static/covers/tile/ (500x300, icon only: related articles) and
+  static/covers/og/ (1200x630, icon + title: social preview).
 - Category cards, content/categories/<Name>/cover.png (1200x630), in the terminal style of
   the sharing image.
 
@@ -16,12 +20,14 @@ Both are drawn at 2x and downscaled for antialiasing. Needs Pillow and the macOS
 Then run `make check`: the images must not carry metadata.
 """
 import math
+import os
 import random
 import sys
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 K = 2
+SC = 1.0  # drawing scale of the current variant
 W, H = 2400 * K, 467 * K
 FONT = "/System/Library/Fonts/Avenir Next.ttc"
 BG_TOP, BG_BOT = (6, 17, 26), (11, 32, 45)
@@ -51,7 +57,7 @@ def font(style, size):
 
 
 def u(v):
-    return v * K
+    return max(1, round(v * K * SC)) if v > 0 else round(v * K * SC)
 
 
 def box(dx0, dy0, dx1, dy1):
@@ -236,50 +242,80 @@ COVERS = {
 # Category cards: folder in content/categories -> (prompt path, title, subtitle)
 CARDS = {
     "TryHackMe": ("~/tryhackme", "TryHackMe", "writeups · rooms · ctf"),
+    "Linux": ("~/linux", "Linux", "console · networking · fedora · debian"),
+    "Software": ("~/software", "Software", "git · python · pdf · backups"),
+    "Pentesting": ("~/pentesting", "Pentesting", "wi-fi · meterpreter · sql"),
+    "Prometeo": ("~/prometeo", "Prometeo", "pentesting lab · proxmox · terraform"),
+    "Android": ("~/android", "Android", "adb · twrp · lineageos"),
+    "HTB": ("~/htb", "Hack The Box", "writeups · web · burp suite"),
+    "Security": ("~/security", "Security", "let's encrypt · tls · ecdsa"),
+    "Windows": ("~/windows", "Windows", "console · steganography"),
+    "Programacion": ("~/programming", "Programming", "python · arduino · esp8266"),
 }
 
 
-def render(name, out_dir):
+# variant folder -> (width, height, scale, with text, vertical centre as a fraction of height)
+VARIANTS = {
+    "": (2400, 467, 1.0, True, 0.5),
+    "og": (1200, 630, 0.8, True, 0.5),
+    "tile": (500, 300, 0.5, False, 0.4),
+    "thumb": (240, 240, 0.6, False, 0.5),
+}
+
+
+def render(name, variant=""):
+    global W, H, CX, CY, SC
+    vw, vh, SC, with_text, cy = VARIANTS[variant]
+    W, H = vw * K, vh * K
     title_text, subtitle, icon = COVERS[name]
     img = Image.new("RGB", (W, H))
     d = ImageDraw.Draw(img)
     for y in range(H):
         t = y / (H - 1)
         d.line([(0, y), (W, y)], fill=tuple(int(a + (b - a) * t) for a, b in zip(BG_TOP, BG_BOT)))
-    mesh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    m = ImageDraw.Draw(mesh)
-    rnd = random.Random(42)
-    pts = []
-    while len(pts) < 140:
-        x, y = rnd.uniform(0, W), rnd.uniform(0, H)
-        if rnd.random() > min(x, W - x) / (W / 2) * 1.3:
-            pts.append((x, y))
-    for a in pts:
-        for b in sorted(pts, key=lambda b: (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2)[1:3]:
-            m.line([a, b], fill=CYAN + (38,), width=K)
-    for x, y in pts:
-        r = rnd.choice([3, 4, 6]) * K // 2
-        m.ellipse([x - r, y - r, x + r, y + r], fill=CYAN + (90,))
-    img.paste(mesh, (0, 0), mesh)
-    title_font = font("Medium", u(120))
-    while title_font.getlength(title_text) > u(MAX_TEXT_W):
-        title_font = font("Medium", title_font.size - u(4))
-    sub_font = font("Regular", u(34))
-    text_w = max(title_font.getlength(title_text), sub_font.getlength(subtitle))
-    left = W / 2 - (u(ICON_W + GAP) + text_w) / 2
-    global CX
-    CX = left + u(ICON_W) / 2
-    d = ImageDraw.Draw(img)
-    icon(img, d)
-    d = ImageDraw.Draw(img)
-    tx = left + u(ICON_W + GAP)
-    d.text((tx, H / 2 - u(10)), title_text, font=title_font, fill=TEXT, anchor="ls")
-    d.text((tx + u(6), H / 2 + u(52)), subtitle, font=sub_font, fill=MUTED, anchor="ls")
-    img.resize((2400, 467), Image.LANCZOS).save(f"{out_dir}/{name}.png", optimize=True)
+    if vw > 300:  # faint network mesh, denser at the edges
+        mesh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        m = ImageDraw.Draw(mesh)
+        rnd = random.Random(42)
+        pts = []
+        while len(pts) < int(140 * vw * vh / (2400 * 467)) + 20:
+            x, y = rnd.uniform(0, W), rnd.uniform(0, H)
+            if rnd.random() > min(x, W - x) / (W / 2) * 1.3:
+                pts.append((x, y))
+        for a in pts:
+            for b in sorted(pts, key=lambda b: (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2)[1:3]:
+                m.line([a, b], fill=CYAN + (38,), width=K)
+        for x, y in pts:
+            r = rnd.choice([3, 4, 6]) * K // 2
+            m.ellipse([x - r, y - r, x + r, y + r], fill=CYAN + (90,))
+        img.paste(mesh, (0, 0), mesh)
+    CY = H * cy
+    if with_text:
+        title_font = font("Medium", round(u(120)))
+        while title_font.getlength(title_text) > u(MAX_TEXT_W):
+            title_font = font("Medium", title_font.size - K * 4)
+        sub_font = font("Regular", round(u(34)))
+        text_w = max(title_font.getlength(title_text), sub_font.getlength(subtitle))
+        left = W / 2 - (u(ICON_W + GAP) + text_w) / 2
+        CX = left + u(ICON_W) / 2
+    else:
+        CX = W / 2
+    icon(img, ImageDraw.Draw(img))
+    if with_text:
+        d = ImageDraw.Draw(img)
+        tx = left + u(ICON_W + GAP)
+        d.text((tx, CY - u(10)), title_text, font=title_font, fill=TEXT, anchor="ls")
+        d.text((tx + u(6), CY + u(52)), subtitle, font=sub_font, fill=MUTED, anchor="ls")
+    out = "static/covers" + (f"/{variant}" if variant else "")
+    os.makedirs(out, exist_ok=True)
+    img.resize((vw, vh), Image.LANCZOS).save(f"{out}/{name}.png", optimize=True)
+    SC = 1.0
 
 
 def render_card(folder, out_path):
     """Terminal-style category card (1200x630)."""
+    global SC
+    SC = 1.0
     path, title_text, subtitle = CARDS[folder]
     cw, ch = 1200 * K, 630 * K
     mono = "/System/Library/Fonts/SFNSMono.ttf"
@@ -312,7 +348,8 @@ if __name__ == "__main__":
     names = sys.argv[1:]
     for n in names or COVERS:
         if n in COVERS:
-            render(n, "static/covers")
+            for variant in VARIANTS:
+                render(n, variant)
     for folder in names or CARDS:
         if folder in CARDS:
             render_card(folder, f"content/categories/{folder}/cover.png")
