@@ -68,8 +68,8 @@ Fuera del módulo, para que actualizar Stack no las pise (revisarlas al subir de
   por defecto al compartir (`static/img/og-default.<idioma>.png`) y la CSP.
 
 **PDF**: el botón usa el "Guardar como PDF" del navegador con estilos de impresión; no se
-genera ni se guarda nada. Los PDF antiguos de `static/pdf/` y el script `generate_pdf/` quedan
-solo para no romper enlaces externos que apunten a ellos.
+genera ni se guarda nada. Los PDF antiguos de `static/pdf/` se borraron (2026-12-17) porque nada los enlazaba; el
+script `generate_pdf/` se conserva solo como referencia.
 
 ## Cabeceras de seguridad
 
