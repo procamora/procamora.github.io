@@ -4,7 +4,7 @@ description: El comando ip se utiliza para asignar una dirección a una interfaz
 date: 2020-03-15
 lastmod: 2020-03-15
 slug: linux_troubleshooting
-image: "/covers/draft.png"
+image: "/covers/linux.png"
 tags:
   - ip
   - arp
@@ -166,7 +166,7 @@ También puede ser muy interesante poner fija la tabla ARP para evitar que nos p
 sudo ip addr flush dev enp0s3
 
 # Asignamos la MAC asociada a la IP
-sudo ip neigh add 192.168.1.1 lladdr d0:6e:d5:54:3d:a4 nud permanent dev enp0s3
+sudo ip neigh add 192.168.1.1 lladdr 00:00:5e:00:53:01 nud permanent dev enp0s3
 
 # Volvemos a solicitar las IPs
 sudo netplan apply
@@ -279,10 +279,10 @@ Por ejemplo a continuación se puede ver como se enruta el trafico de una red po
 
 ```bash
 # RED
-sudo ip route add 192.168.20.0/24 via 192.168.10.10 dev vlan.100
+sudo ip route add 10.0.3.0/24 via 10.0.1.1 dev vlan.100
 
 # HOST
-sudo ip route add 192.168.20.5 via 192.168.10.10 dev enp0s3
+sudo ip route add 10.0.3.5 via 10.0.1.1 dev enp0s3
 ```
 
 
@@ -299,7 +299,7 @@ La sintaxis para añadir rutas estáticas es la siguiente:
 
 
 ```bash
-sudo ip route del 192.168.20.0/24 via 192.168.10.10 dev vlan.100
+sudo ip route del 10.0.3.0/24 via 10.0.1.1 dev vlan.100
 
 sudo ip route del default
 ```
@@ -324,8 +324,8 @@ En el directorio /etc/sysconfig/network-scripts/ hay que crear un fichero por ca
 En nuestro caso hay que añadir al fichero _/etc/sysconfig/network-scripts/route-enps03_ las siguientes lineas:
 
 ```
-10.0.2.0/32 via 192.168.43.1
-10.0.2.15  via 192.168.43.1
+10.0.2.0/32 via 192.168.0.1
+10.0.2.15  via 192.168.0.1
 ```
 
 

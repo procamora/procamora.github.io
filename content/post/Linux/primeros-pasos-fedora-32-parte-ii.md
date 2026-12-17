@@ -4,7 +4,7 @@ description: En esta segunda parte, haré una configuración del entorno de trab
 date: 2020-06-21T01:07:00
 lastmod: 2020-06-21T01:07:00
 slug: primeros-pasos-fedora-32-parte-ii
-image: "/covers/draft.png"
+image: "/covers/linux.png"
 tags:
   - fedora
   - consola

@@ -4,7 +4,7 @@ description:
 date: 2020-09-11
 lastmod: 2020-09-11
 slug: configuracion_de_la_raspberry_pi_4
-image: "/covers/draft.png"
+image: "/covers/linux.png"
 tags:
   - debian
   - raspbian
@@ -528,7 +528,7 @@ curl -L https://install.pivpn.io | bash
 
 sudo su -c "echo 1 > /proc/sys/net/ipv4/ip_forward"
 sudo sysctl -w net.ipv4.ip_forward=1
-sudo iptables -t nat -A POSTROUTING -s 10.6.0.0/24 -o eth0 -j MASQUERADE
+sudo iptables -t nat -A POSTROUTING -s 10.6.0.0/24 -o eth0 -j MASQUERADE  # gitleaks:allow (PiVPN default subnet)
 
 
 ### En caso de fallo por actualización del Kernel

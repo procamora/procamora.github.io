@@ -4,7 +4,7 @@ description: Netplan es la nueva utilidad de Linux para la configuración de red
 date: 2020-03-15
 lastmod: 2020-03-15
 slug: netplan
-image: "/covers/draft.png"
+image: "/covers/linux.png"
 tags:
   - netplan
   - network
@@ -74,7 +74,7 @@ A continuación se muestra un ejemplo de un fichero de configuración con tres i
 | INTERFAZ | IP | VLAN 
 |----------|----------|------
 | enp0s3 | 10.0.2.16 | No
-| enp0s8 | 192.168.10.11 | 100
+| enp0s8 | 10.0.1.11 | 100
 | enp0s9 | DHCP | No
 
 
@@ -118,7 +118,7 @@ network:
     vlans.100:
       ip: 100
       link: enp0s8
-      addresses: [192.168.10.11/24]
+      addresses: [10.0.1.11/24]
 ```
 
 
@@ -172,7 +172,7 @@ network:
     vlans.100:
       ip: 100
       link: enp0s8
-      addresses: [192.168.10.11/24]
+      addresses: [10.0.1.11/24]
 ```
 
 
@@ -221,7 +221,7 @@ network:
     vlans.100:
       ip: 100
       link: enp0s8
-      addresses: [192.168.10.11/24]
+      addresses: [10.0.1.11/24]
 ```
 
 

@@ -3,6 +3,7 @@ title: Tareas Pendientes
 description: 
 date: 2020-03-31
 lastmod: 2020-03-31
+draft: true
 slug: tareas_pendientes
 image: "/covers/draft.png"
 tags:
