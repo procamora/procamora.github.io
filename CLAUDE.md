@@ -14,6 +14,10 @@ Web personal en Hugo + Stack v4 (módulo de Hugo). Cómo está montada, ramas y 
 - Excepción (decisión del usuario, 2026-12-17): los nombres de servicio `<x>.service.consul` y el <!-- gitleaks:allow (describes the rule) -->
   dominio `procamora.home` sí pueden salir (ya hay CNAME públicos hacia ellos); `.gitleaks.toml`
   los permite.
+- Credenciales de ejemplo (decisión del usuario, 2026-12-17): siempre los mismos marcadores en
+  mayúsculas y sin adornos (`USERNAME`, `PASSWORD`, `TOKEN`, `DOMAIN`, `HOST`, `API_KEY`…), nunca
+  `<PASSWORD>` ni `tu_contraseña`: así se copia el comando o el fichero y se sustituye sin borrar
+  caracteres de más.
 - Direcciones de ejemplo (decisión del usuario, 2026-12-17): toda la serie del homelab usa un plan
   inventado dentro de `10.0.0.0/16` (el tercer octeto es el nodo `xxN`; `10.0.100.0/24` es la LAN
   física del CPD); la LAN de casa es `192.168.0.0/24` y la de IoT `192.168.1.0/24`. Las IP
