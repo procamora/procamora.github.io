@@ -3,6 +3,7 @@ title: Primeros pasos OSMC
 description: En esta primera parte pondré todos las librerías y programas que suelo instalar en Fedora 32 con KDE, en la segunda parte haré una configuración del entorno de trabajo (fstab, crontab, .ssh, etc)
 date: 2017-07-06
 lastmod: 2017-07-06
+draft: true
 slug: primeros-pasos-osmc
 image: "/covers/draft.png"
 tags:

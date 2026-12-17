@@ -3,6 +3,7 @@ title: chrome en kali linux
 description: 
 date: 2016-01-16
 lastmod: 2016-01-16
+draft: true
 slug: chrome-en-kali-linux
 image: "/covers/draft.png"
 tags:
