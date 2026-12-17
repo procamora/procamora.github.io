@@ -3,9 +3,8 @@ title: Cascos bluetooth en Kali
 description: 
 date: 2016-02-23
 lastmod: 2016-02-23
-draft: true
 slug: cascos-bluetooth-en-kali
-image: "/covers/draft.png"
+image: "/covers/linux.png"
 tags:
   - bluetooth
   - kali

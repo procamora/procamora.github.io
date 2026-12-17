@@ -3,9 +3,8 @@ title: Usar tecla windows como para abrir menu
 description: 
 date: 2016-04-19
 lastmod: 2016-04-19
-draft: true
 slug: usar-tecla-windows-como-para-abrir-menu
-image: "/covers/draft.png"
+image: "/covers/linux.png"
 tags:
   - fedora
 categories:

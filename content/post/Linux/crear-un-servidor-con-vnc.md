@@ -3,9 +3,8 @@ title: Crear un servidor con vnc
 description: 
 date: 2016-01-15
 lastmod: 2016-01-15
-draft: true
 slug: crear-un-servidor-con-vnc
-image: "/covers/draft.png"
+image: "/covers/linux.png"
 tags:
   - vnc
 categories:

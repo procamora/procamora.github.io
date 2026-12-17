@@ -3,9 +3,8 @@ title: Guia Básica Pelican
 description: 
 date: 2015-11-30
 lastmod: 2015-11-30
-draft: true
 slug: guiabasicapelican
-image: "/covers/draft.png"
+image: "/covers/software.png"
 tags:
   - pelican
   - python

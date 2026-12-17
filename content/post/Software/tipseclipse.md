@@ -3,9 +3,8 @@ title: Tips de Eclipse
 description: 
 date: 2015-11-30
 lastmod: 2015-11-30
-draft: true
 slug: tipseclipse
-image: "/covers/draft.png"
+image: "/covers/software.png"
 tags:
   - eclipse
 categories:
