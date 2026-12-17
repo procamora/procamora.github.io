@@ -240,6 +240,13 @@ menu:
       params:
         icon: mail  # Tabler icon in assets/icons/mail.svg
 
+# Default taxonomies plus "series": ordered reading path (seriesWeight in the
+# front matter) shown in a box at the top of each article of the series.
+taxonomies:
+  category: categories
+  tag: tags
+  series: series
+
 related:
   includeNewer: true
   threshold: 60

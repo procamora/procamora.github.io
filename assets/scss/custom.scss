@@ -37,6 +37,7 @@
     .left-sidebar,
     .right-sidebar,
     .article-actions,
+    .series-box,
     .article-toc,
     .related-content,
     .giscus,
@@ -70,3 +71,48 @@
         word-break: break-word;
     }
 }
+
+// Series box (layouts/_partials/article/components/series.html)
+.series-box {
+    margin: 0 var(--card-padding) 1.5em;
+    padding: 1em 1.2em;
+    border-left: var(--blockquote-border-size) solid var(--accent-color);
+    border-radius: 0 var(--tag-border-radius) var(--tag-border-radius) 0;
+    background: var(--card-background-selected);
+    font-size: 1.5rem;
+    color: var(--card-text-color-secondary);
+
+    a { color: var(--card-text-color-main); }
+
+    .series-box__head a { font-weight: bold; }
+
+    .series-box__badge {
+        margin-left: .5em;
+        padding: .1em .6em;
+        border-radius: var(--tag-border-radius);
+        background: var(--accent-color);
+        color: var(--accent-color-text);
+        font-size: 1.2rem;
+    }
+
+    .series-box__list {
+        margin-top: .5em;
+        summary { cursor: pointer; }
+        ol { margin: .5em 0 0; }
+    }
+
+    .series-box__nav {
+        display: flex;
+        justify-content: space-between;
+        gap: 1em;
+        margin-top: .5em;
+        .series-box__next { margin-left: auto; text-align: right; }
+    }
+
+    .series-box__companion {
+        display: block;
+        margin-top: .8em;
+        font-weight: bold;
+    }
+}
+

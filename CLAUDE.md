@@ -5,12 +5,19 @@ Web personal en Hugo + Stack v4 (módulo de Hugo). Cómo está montada, ramas y 
 
 ## Repositorio público: seguridad primero
 
-- **Nada del homelab real**: ni IPs internas, ni dominios `.home`/`.consul`, ni nombres de
-  hosts, rutas `kv/...` de Vault, tokens, IDs de cuentas/túneles/zonas de Cloudflare o NetBird,
+- **Nada del homelab real**: ni IPs internas, ni nombres de máquinas (`*.node.consul`, hosts <!-- gitleaks:allow (describes the rule) -->
+  concretos), ni nombres DDNS de casa, rutas `kv/...` de Vault, tokens, IDs de cuentas/túneles/zonas de Cloudflare o NetBird,
   correos, IP pública de casa ni capturas con esos datos (revisar también las imágenes).
 - Ejemplos: `192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24` (RFC 5737), `example.com`,
   `nas01`, `node1`… El diseño sí se cuenta (tiers, VXLAN, Vault como fuente de secretos); los
   identificadores reales no.
+- Excepción (decisión del usuario, 2026-12-17): los nombres de servicio `<x>.service.consul` y el <!-- gitleaks:allow (describes the rule) -->
+  dominio `procamora.home` sí pueden salir (ya hay CNAME públicos hacia ellos); `.gitleaks.toml`
+  los permite.
+- Direcciones de ejemplo (decisión del usuario, 2026-12-17): toda la serie del homelab usa un plan
+  inventado dentro de `10.0.0.0/16` (el tercer octeto es el nodo `xxN`; `10.0.100.0/24` es la LAN
+  física del CPD); la LAN de casa es `192.168.0.0/24` y la de IoT `192.168.1.0/24`. Las IP
+  públicas, de RFC 5737. `.gitleaks.toml` permite `10.0.x.x`, `192.168.0.x` y `192.168.1.x`.
 - Excepción: los nombres de los nodos de Proxmox (`xx0N`) se dejan tal cual en ejemplos y fotos
   (decisión del usuario, no son secretos). Al publicar fotos: fuera pizarras, papeles y lo
   personal, tapado de forma irreversible (mosaico + difuminado + ruido, no solo difuminado) y

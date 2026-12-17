@@ -1,0 +1,66 @@
+{{- /*
+  Custom (not in Stack): box at the top of an article that belongs to a series
+  and/or has a companion version.
+
+  Front matter:
+    series: [Homelab]         taxonomy term (only the first one is used)
+    seriesWeight: 10          order inside the series
+    variant: deep             in-depth companion: not listed, takes its summary's position
+    companion: /post/Homelab/<bundle>   the other version (summary <-> in-depth)
+*/ -}}
+{{- $p := . -}}
+{{- $isDeep := eq $p.Params.variant "deep" -}}
+{{- $companion := false -}}
+{{- with $p.Params.companion }}{{ $companion = site.GetPage . }}{{ end -}}
+{{- $term := false -}}
+{{- range first 1 ($p.GetTerms "series") }}{{ $term = . }}{{ end -}}
+
+{{- if or $term $companion -}}
+<aside class="series-box">
+    {{- if $term -}}
+        {{- $list := slice -}}
+        {{- range sort $term.Pages "Params.seriesWeight" -}}
+            {{- if ne .Params.variant "deep" }}{{ $list = $list | append . }}{{ end -}}
+        {{- end -}}
+        {{- $anchor := cond (and $isDeep $companion) $companion $p -}}
+        {{- $pos := 0 -}}
+        {{- range $i, $e := $list }}{{ if eq $e.RelPermalink $anchor.RelPermalink }}{{ $pos = add $i 1 }}{{ end }}{{ end }}
+
+        <div class="series-box__head">
+            <a href="{{ $term.RelPermalink }}">{{ $term.LinkTitle }}</a>
+            {{ if $pos }}<span>· {{ T "series.part" (dict "Pos" $pos "Total" (len $list)) }}</span>{{ end }}
+            {{ if $isDeep }}<span class="series-box__badge">{{ T "series.deepBadge" }}</span>{{ end }}
+        </div>
+
+        <details class="series-box__list">
+            <summary>{{ T "series.all" }}</summary>
+            <ol>
+                {{- range $list }}
+                <li>{{ if eq .RelPermalink $anchor.RelPermalink }}<strong>{{ .Title }}</strong>{{ else }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</li>
+                {{- end }}
+            </ol>
+        </details>
+
+        {{- if $pos }}
+        {{- /* From an in-depth page, go to the neighbour's in-depth version when it has one */ -}}
+        {{- $prev := false }}{{ $next := false -}}
+        {{- if gt $pos 1 }}{{ $prev = index $list (sub $pos 2) }}{{ end -}}
+        {{- if lt $pos (len $list) }}{{ $next = index $list $pos }}{{ end -}}
+        {{- if $isDeep -}}
+            {{- with $prev }}{{ with .Params.companion }}{{ with site.GetPage . }}{{ $prev = . }}{{ end }}{{ end }}{{ end -}}
+            {{- with $next }}{{ with .Params.companion }}{{ with site.GetPage . }}{{ $next = . }}{{ end }}{{ end }}{{ end -}}
+        {{- end }}
+        <nav class="series-box__nav">
+            {{- with $prev }}<a href="{{ .RelPermalink }}">← {{ T "series.prev" }}: {{ .Title }}</a>{{ end }}
+            {{- with $next }}<a class="series-box__next" href="{{ .RelPermalink }}">{{ T "series.next" }}: {{ .Title }} →</a>{{ end }}
+        </nav>
+        {{- end }}
+    {{- end }}
+
+    {{- with $companion }}
+    <a class="series-box__companion" href="{{ .RelPermalink }}">
+        {{- if $isDeep }}← {{ T "series.toSummary" }}{{ else }}{{ T "series.toDeep" }} →{{ end -}}
+    </a>
+    {{- end }}
+</aside>
+{{- end -}}
