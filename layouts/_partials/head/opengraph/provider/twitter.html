@@ -1,0 +1,17 @@
+{{- /* Custom (not in Stack): 1200x630 variant of the cover banner for social previews (helper/cover-variant). */ -}}
+{{- with .Site.Params.opengraph.twitter.site -}}
+    <meta name="twitter:site" content="@{{ . }}">
+    <meta name="twitter:creator" content="@{{ . }}">
+{{- end -}}
+
+{{- $title := partialCached "data/title" . .RelPermalink -}}
+{{- $description := partialCached "data/description" . .RelPermalink -}}
+
+<meta name="twitter:title" {{ printf "content=%q" $title | safeHTMLAttr }}>
+<meta name="twitter:description" {{ printf "content=%q" $description | safeHTMLAttr }}>
+
+{{- $image := partial "helper/image" (dict "Image" (partial "helper/cover-variant" (dict "Image" .Params.image "Variant" "og")) "Resources" .Resources "Context" .) -}}
+{{- if $image -}}
+    <meta name="twitter:card" content="{{ .Site.Params.opengraph.twitter.card }}">
+    <meta name="twitter:image" content='{{ absURL $image.Permalink }}' />
+{{- end -}}

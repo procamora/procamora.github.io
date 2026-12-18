@@ -9,6 +9,7 @@ tags:
   - pdf
   - pdfunite
   - gs
+  - markdown
   - linux
   - ghostscript
   - pdfjam

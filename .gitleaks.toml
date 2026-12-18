@@ -19,12 +19,27 @@ id = "private-ipv4"
 description = "Private or CGNAT IPv4 address (RFC 1918 / RFC 6598)"
 regex = '''\b(10\.\d{1,3}|172\.(1[6-9]|2\d|3[01])|192\.168|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7]))\.\d{1,3}\.\d{1,3}\b'''
 keywords = ["10.", "172.", "192.168", "100."]
+# Allowed by the owner's decision (2026-12-17): the made-up address plan used in
+# every homelab article (10.0.0.0/16 for the cluster, 192.168.0.0/24 home LAN,
+# 192.168.1.0/24 IoT). No real network uses them.
+[[rules.allowlists]]
+description = "Example address plan of the homelab series"
+regexTarget = "match"
+regexes = ['''^10\.0\.\d{1,3}\.\d{1,3}$''', '''^192\.168\.[01]\.\d{1,3}$''']
 
 [[rules]]
 id = "internal-hostname"
 description = "Internal DNS name (.home, .consul, .lan, .internal, .localdomain)"
 regex = '''\b[a-z0-9][a-z0-9-]*(\.[a-z0-9-]+)*\.(home|consul|lan|internal|localdomain)\b'''
 keywords = [".home", ".consul", ".lan", ".internal", ".localdomain"]
+
+# Allowed by the owner's decision (2026-12-17): Consul service names (the
+# standard <service>.service.consul form) and the procamora.home domain, which
+# already appears in public CNAMEs. Host names (*.node.consul) stay blocked.
+[[rules.allowlists]]
+description = "Consul service names and the procamora.home domain"
+regexTarget = "match"
+regexes = ['''(?i)\.service\.consul$''', '''(?i)(^|\.)procamora\.home$''']
 
 [[rules]]
 id = "vault-kv-path"

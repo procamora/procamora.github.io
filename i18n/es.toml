@@ -1,3 +1,12 @@
 [article]
 editOnGitHub = "Editar en GitHub"
 downloadPDF = "Descargar PDF"
+
+[series]
+part = "Parte {{ .Pos }} de {{ .Total }} de la serie"
+all = "Todos los artículos de la serie"
+prev = "Anterior"
+next = "Siguiente"
+toDeep = "Versión a fondo: configuración completa, decisiones y riesgos"
+toSummary = "Versión resumida de este artículo"
+deepBadge = "A fondo"
