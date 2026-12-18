@@ -1,6 +1,6 @@
 ---
 title: Install Phoenix OS on the Nexus 9
-description: "Uso de adb"
+description: "Using adb"
 date: 2016-01-19
 slug: instalar-phoenix-os
 image: "/covers/android.png"

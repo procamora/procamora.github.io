@@ -25,6 +25,7 @@ In this first part I will list all the libraries and programs I usually install 
 - [Basic libraries](#mark1)
 - [Compilation](#mark2)
 - [Compression](#mark3)
+- [Codecs](#mark4)
 - [DVDs](#mark5)
 - [Basic programs](#mark6)
 - [HP](#mark7)
