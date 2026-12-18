@@ -67,3 +67,4 @@ assets/jsconfig.json
 
 # Claude Code local settings
 .claude/settings.local.json
+.DS_Store
