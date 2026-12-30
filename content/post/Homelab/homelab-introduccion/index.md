@@ -81,21 +81,33 @@ Por qué se eligió cada una frente a sus alternativas lo veremos en el siguient
 
 Mini PC y equipos de sobremesa pequeños de distintas generaciones:
 
-| Nodo | CPU | Núcleos | RAM | SSD |
-|---|---|---|---|---|
-| pve00 | Intel Pentium Silver N6005 | 4 | 16 GB | 500 GB |
-| pve01 | Intel Core i7-10710U (NUC) | 6 | 32 GB | 500 GB |
-| pve02 | Intel Core i5-8500 | 6 | 32 GB | 500 GB |
-| pve03 | Intel N100 | 4 | 16 GB | 1 TB |
-| pve04 | Intel Core i5-6500 | 4 | 32 GB | 500 GB |
-| pve05 | Intel Core i5-8500T | 6 | 32 GB | 500 GB |
+| Nodo | CPU | Núcleos | RAM | SSD | Consumo en reposo |
+|---|---|---|---|---|---|
+| pve00 | Intel Pentium Silver N6005 | 4 | 16 GB | 500 GB | ~8 W |
+| pve01 | Intel Core i7-10710U (NUC) | 6 | 32 GB | 500 GB | ~10 W |
+| pve02 | Intel Core i5-8500 | 6 | 32 GB | 500 GB | ~18 W |
+| pve03 | Intel N100 | 4 | 16 GB | 1 TB | ~10 W |
+| pve04 | Intel Core i5-6500 | 4 | 32 GB | 500 GB | ~13 W |
+| pve05 | Intel Core i5-8500T | 6 | 32 GB | 500 GB | ~12 W |
 
-En total son 30 núcleos y 160 GB de RAM. Además:
+En total son 30 núcleos y 160 GB de RAM.
+
+| Bloque | Consumo medio |
+|---|---|
+| Mini PC, PBS y SAI | ~215 W |
+| NAS | ~35 W |
+| Red (router y switches) | ~25 W |
+| Raspberry Pi 4 | ~4 W |
+| **Total** | **~280 W** |
+
+Con la luz a 0,15 €/kWh son unos **31 €** al mes. Es uno de los motivos por los que uso mini PC y equipos pequeños en lugar de servidores de rack.
+
+Además de los nodos:
 
 - **2 NAS**: uno siempre encendido, con servidores de Consul, Vault y Nomad y el NFS de Proxmox. El otro solo se enciende un par de horas al día, a modo de backup frío: se añaden ficheros nuevos, pero no se borra nada.
 - **Raspberry Pi 4**: servidores de Consul, Vault y Nomad, y qdevice de Proxmox.
 - **Proxmox Backup Server** en una máquina aparte.
-- **Red**: un router MikroTik y tres switches, uno central de 2,5 Gbit/s y dos de 1 Gbit/s para los nodos.
+- **Red**: un router MikroTik y cuatro switches, uno central de 2,5 Gbit/s y tres de 1 Gbit/s.
 - **2 SAI**, que se reparten el clúster, el router y los NAS.
 - **Coral TPU** para la detección de objetos en Frigate.
 
