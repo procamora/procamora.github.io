@@ -10,8 +10,8 @@
 - Category cards, content/categories/<Name>/cover.png (1200x630), in the terminal style of
   the sharing image.
 
-Both are drawn at 2x and downscaled for antialiasing. Needs Pillow and the macOS fonts
-(Avenir Next, SF Mono). Run from the repository root:
+Both are drawn at 2x and downscaled for antialiasing. Needs Pillow; the fonts (Nunito Sans and
+JetBrains Mono, SIL Open Font License) are in design/fonts/. Run from the repository root:
 
     python3 -m venv /tmp/covers-venv && /tmp/covers-venv/bin/pip install pillow
     /tmp/covers-venv/bin/python scripts/covers.py            # every banner and card
@@ -29,7 +29,9 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 K = 2
 SC = 1.0  # drawing scale of the current variant
 W, H = 2400 * K, 467 * K
-FONT = "/System/Library/Fonts/Avenir Next.ttc"
+FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "design", "fonts")
+FONT = os.path.join(FONTS, "NunitoSans.ttf")
+MONO = os.path.join(FONTS, "JetBrainsMono.ttf")
 BG_TOP, BG_BOT = (6, 17, 26), (11, 32, 45)
 CYAN = (94, 214, 230)
 GREEN = (80, 230, 140)
@@ -46,14 +48,15 @@ ICON_W, GAP, MAX_TEXT_W = 300, 90, 640  # 1x units
 
 
 def font(style, size):
-    for i in range(12):
-        try:
-            f = ImageFont.truetype(FONT, size, index=i)
-        except OSError:
-            break
-        if f.getname()[1] == style:
-            return f
-    raise SystemExit(f"font style not found: {style}")
+    f = ImageFont.truetype(FONT, size)
+    f.set_variation_by_name(style)
+    return f
+
+
+def mono_font(size, style="Regular"):
+    f = ImageFont.truetype(MONO, size)
+    f.set_variation_by_name(style)
+    return f
 
 
 def u(v):
@@ -79,7 +82,7 @@ def icon_homelab(img, d):
     r = box(-150, -163, 150, 164)
     glow(img, r)
     d.rounded_rectangle(r, u(16), fill=PANEL, outline=CYAN, width=u(3))
-    label = font("Demi Bold", u(20))
+    label = font("SemiBold", u(20))
     pad, gap = u(18), u(9)
     uh = (r[3] - r[1] - 2 * pad - 5 * gap) / 6
     for i in range(6):
@@ -87,7 +90,7 @@ def icon_homelab(img, d):
         x0, x1 = r[0] + pad, r[2] - pad
         d.rounded_rectangle([x0, y0, x1, y0 + uh], u(7), fill=INNER, outline=DIM, width=u(2))
         cy = y0 + uh / 2
-        d.text((x0 + u(16), cy), f"xx0{i}", font=label, fill=TEXT, anchor="lm")
+        d.text((x0 + u(16), cy), f"pve0{i}", font=label, fill=TEXT, anchor="lm")
         for j in range(5):
             vx = x0 + u(105) + j * u(18)
             d.line([(vx, cy - u(9)), (vx, cy + u(9))], fill=(45, 95, 110), width=u(4))
@@ -109,7 +112,7 @@ def window(img, d, w=150, h=120):
 
 def icon_linux(img, d):
     r = window(img, d)
-    mono = ImageFont.truetype("/System/Library/Fonts/SFNSMono.ttf", u(64))
+    mono = mono_font(u(64))
     d.text((r[0] + u(36), r[1] + u(80)), ">_", font=mono, fill=GREEN, anchor="lt")
     for i, w in enumerate([170, 120]):
         y = r[1] + u(175) + i * u(26)
@@ -188,7 +191,7 @@ def icon_security(img, d):
 
 def icon_programming(img, d):
     r = window(img, d)
-    mono = ImageFont.truetype("/System/Library/Fonts/SFNSMono.ttf", u(110))
+    mono = mono_font(u(110))
     d.text((CX, (r[1] + u(42) + r[3]) / 2), "</>", font=mono, fill=GREEN, anchor="mm")
 
 
@@ -318,7 +321,6 @@ def render_card(folder, out_path):
     SC = 1.0
     path, title_text, subtitle = CARDS[folder]
     cw, ch = 1200 * K, 630 * K
-    mono = "/System/Library/Fonts/SFNSMono.ttf"
     img = Image.new("RGB", (cw, ch), (13, 17, 23))
     shadow = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
     ImageDraw.Draw(shadow).rounded_rectangle([u(60), u(70), u(1140), u(580)], u(14), fill=(0, 0, 0, 160))
@@ -331,13 +333,12 @@ def render_card(folder, out_path):
     for j, col in enumerate([(255, 95, 87), (254, 188, 46), (40, 200, 64)]):
         x = u(89) + j * u(25)
         d.ellipse([x - u(7), u(76), x + u(7), u(90)], fill=col)
-    small = ImageFont.truetype(mono, u(18))
+    small = mono_font(u(18))
     d.text((u(600), u(83)), "procamora@fireroot: ~", font=small, fill=(139, 148, 158), anchor="mm")
-    prompt = ImageFont.truetype(mono, u(28))
+    prompt = mono_font(u(28))
     d.text((u(130), u(215)), "#>", font=prompt, fill=(63, 185, 80), anchor="ls")
     d.text((u(130) + prompt.getlength("#> "), u(215)), f"cd {path}", font=prompt, fill=(139, 148, 158), anchor="ls")
-    big = ImageFont.truetype(mono, u(96))
-    big.set_variation_by_name("Bold")
+    big = mono_font(u(96), "Bold")
     d.text((u(128), u(345)), title_text, font=big, fill=(240, 246, 252), anchor="ls")
     d.text((u(130), u(425)), subtitle, font=prompt, fill=(88, 166, 255), anchor="ls")
     d.rectangle([u(130), u(442), u(146), u(472)], fill=(63, 185, 80))
