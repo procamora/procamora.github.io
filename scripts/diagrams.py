@@ -78,7 +78,7 @@ def tier(y, h, name, label, items, dash=False):
         text(cx, y + h / 2 + 30, t, 14)
 
 tier(408, 92, "tier0", "outside Nomad", [("bind", "DNS"), ("consul", "Consul"), ("vault", "Vault"),
-     ("nomad", "Nomad"), ("traefik", "Traefik"), ("authentik", "Authentik")], True)
+     ("nomad", "Nomad"), ("traefik", "Traefik"), ("authentik", "Authentik"), ("glusterfs", "GlusterFS")], True)
 tier(510, 82, "tier1", "ingress", [("traefik", "Traefik"), ("registry", "Registry"),
      ("prometheus", "Prometheus"), ("grafana", "Grafana"), ("semaphore", "Semaphore")])
 tier(598, 82, "tier2", "databases", [("mariadb", "MariaDB"), ("postgresql", "PostgreSQL"),

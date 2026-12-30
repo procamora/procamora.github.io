@@ -6,4 +6,5 @@ identify each service.
   homeassistant, mqtt, frigate, raspberry-pi, nas.
 - NetBird dashboard repository: netbird.
 - https://bind.isc.org/ (trimmed): bind.
+- https://www.gluster.org/ (trimmed): glusterfs.
 - homarr-labs/dashboard-icons: the rest.
