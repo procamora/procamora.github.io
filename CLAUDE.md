@@ -19,10 +19,10 @@ Web personal en Hugo + Stack v4 (módulo de Hugo). Cómo está montada, ramas y 
   `<PASSWORD>` ni `tu_contraseña`: así se copia el comando o el fichero y se sustituye sin borrar
   caracteres de más.
 - Direcciones de ejemplo (decisión del usuario, 2026-12-17): toda la serie del homelab usa un plan
-  inventado dentro de `10.0.0.0/16` (el tercer octeto es el nodo `xxN`; `10.0.100.0/24` es la LAN
+  inventado dentro de `10.0.0.0/16` (el tercer octeto es el nodo `pve0N`; `10.0.100.0/24` es la LAN
   física del CPD); la LAN de casa es `192.168.0.0/24` y la de IoT `192.168.1.0/24`. Las IP
   públicas, de RFC 5737. `.gitleaks.toml` permite `10.0.x.x`, `192.168.0.x` y `192.168.1.x`.
-- Excepción: los nombres de los nodos de Proxmox (`xx0N`) se dejan tal cual en ejemplos y fotos
+- Excepción: los nombres de los nodos de Proxmox (`pve0N`) se dejan tal cual en ejemplos y fotos
   (decisión del usuario, no son secretos). Al publicar fotos: fuera pizarras, papeles y lo
   personal, tapado de forma irreversible (mosaico + difuminado + ruido, no solo difuminado) y
   sin metadatos.
@@ -56,7 +56,7 @@ anonimizado, nunca se enlaza a `home_iac`.
 
 - Estructura: problema → diseño y alternativas descartadas → pasos → fallos encontrados →
   resultado y siguientes pasos. Para quien quiera montar algo parecido: requisitos y versiones.
-- Diagramas en Mermaid (el tema los renderiza) mejor que imágenes.
+- Diagramas en SVG generados con `scripts/diagrams.py` (la CSP no permite Mermaid).
 
 ## Antes de dar algo por terminado
 

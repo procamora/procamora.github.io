@@ -1,5 +1,6 @@
 public/
 resources/_gen/
+*.pdf
 
 .hugo_build.lock
 *.pid
@@ -68,3 +69,7 @@ assets/jsconfig.json
 # Claude Code local settings
 .claude/settings.local.json
 .DS_Store
+
+# Personal documents, never publish
+/Universidad/
+
