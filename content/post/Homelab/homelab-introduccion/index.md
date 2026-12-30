@@ -5,7 +5,7 @@ date: 2026-12-17T10:00:00+01:00
 lastmod: 2026-12-18T10:00:00+01:00
 slug: "homelab-introduccion"
 image: /covers/homelab.png
-draft: true
+draft: false
 categories: [Homelab]
 tags: [homelab, proxmox, nomad, vault, consul, devsecops]
 series: [Homelab]
@@ -14,7 +14,7 @@ seriesWeight: 10
 
 Mi homelab empezó con la idea de tener domótica en casa. Pronto quise poder reiniciar o actualizar un servicio sin llevarme por delante a los demás (y sin que mi mujer me matara), así que separé las bases de datos, repartí la carga entre varios equipos y empecé a diseñar contando con que las cosas fallan (y me han fallado mucho).
 
-Por el camino descubrí que tenía en casa el sitio perfecto para practicar lo que uso en mi trabajo (infrastructure security en un banco) y para probar lo que quería aprender. Hoy, como la domótica de casa ya funciona bien, su objetivo principal ha cambiado a: aprender a diseñar, operar, romper y recuperar una infraestructura de principio a fin.
+Por el camino descubrí que tenía en casa el sitio perfecto para practicar lo que uso en mi trabajo (infrastructure security en un banco) y para probar lo que quería aprender. Hoy, como la domótica de casa ya funciona bien, su objetivo principal ha cambiado: ahora es aprender a diseñar, operar, romper y recuperar una infraestructura de principio a fin.
 
 Escribo esta serie como una bitácora: qué decidí, por qué y qué falló. No es una guía para copiar y pegar, pero si te sirve para montar algo parecido o te ahorra algún tropiezo, el tiempo que le he dedicado habrá merecido la pena.
 
@@ -24,7 +24,7 @@ Las direcciones IP y los datos sensibles que aparecen en la serie son de ejemplo
 
 Empecé con una Raspberry Pi, luego tuve dos, más adelante me compré un Intel NUC, después añadí otro mini PC y, al final, no dejaba de comprar hardware.
 
-En software pasé de Raspbian a Fedora Server, con los servicios en Docker Compose. Más tarde migré a Proxmox, con un LXC por servicio y Docker dentro de cada uno. Finalmente di el salto a Nomad: los LXC son ahora los clientes de Nomad, que decide dónde se despliega cada servicio. Aunque esto ultimo me obligo a disponibilizar de un file system en red con GLusterFS.
+En software pasé de Raspbian a Fedora Server, con los servicios en Docker Compose. Más tarde migré a Proxmox, con un LXC por servicio y Docker dentro de cada uno. Finalmente di el salto a Nomad: los LXC son ahora los clientes de Nomad, que decide dónde se despliega cada servicio. Eso sí, me obligó a montar un file system en red con GlusterFS.
 
 ## Objetivos
 
@@ -35,7 +35,7 @@ Voy a partir de la premisa de que la infraestructura core, las bases de datos y 
 - **Seguridad por ambos lados**: aplicar hardening, comprobar atacando que de verdad funciona y aprender a generar las métricas y alertas que delatan el ataque.
 - **Servicios para casa**: smarthome, cámaras de seguridad, fotos, música, tareas, notas, etc.
 
-Es la misma idea que la serie [Escenario para Pentesting](/p/escenario_para_pentesting_i_introduccion/), con Red Team y Blue Team sobre los mismos servicios, pero con servicios que se usan a diario en lugar de un laboratorio desechable comn datos sinteticos. Esto me permite tener servicios y datos reales a la vez que entiendo la dificultad de aplicar hardening sin interrumpir el servicio y con aceptacion de usarlo por parte de mi familia.
+Es la misma idea que la serie [Escenario para Pentesting](/p/escenario_para_pentesting_i_introduccion/), con Red Team y Blue Team sobre los mismos servicios, pero con servicios que se usan a diario en lugar de un laboratorio desechable con datos sintéticos. Así trabajo con datos reales y entiendo lo difícil que es aplicar hardening sin interrumpir nada y sin que mi familia deje de usarlo.
 
 ## Principios de diseño
 
@@ -112,7 +112,7 @@ se ve afectado cuando cae un grupo.
 
 Fuera de casa, NetBird enlaza además otra vivienda y dos clientes de Nomad en la nube, en proveedores
 distintos, uno en Europa y otro en EE. UU. Así, si el fin de semana hay partido y las operadoras
-bloquean rangos de IP de Cloudflare (por peticion de cierto señor), puedo salir por EE. UU.
+bloquean rangos de IP de Cloudflare (por petición de cierto señor), puedo salir por EE. UU.
 
 ## IA en el homelab
 
